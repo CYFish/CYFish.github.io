@@ -11,13 +11,18 @@ theme:
   favicon: images/favicon/fish-text.ico
   font: false
   features:
-    - navigation.tabs
-    - navigation.indexes
-    - navigation.footer
     - search.highlight
 
+extra:
+  clean_blog:
+    cover: images/home-bg-aping.jpg
+
+hooks:
+  - hooks/clean_blog.py
+
 nav:
-  - 部落格: blog/index.md
+  - 部落格:
+      - blog/index.md
   - 標籤: tags.md
 
 plugins:

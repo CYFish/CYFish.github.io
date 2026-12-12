@@ -24,9 +24,12 @@ class LocalReferences(HTMLParser):
     def __init__(self):
         super().__init__()
         self.references = []
+        self.ids = set()
 
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
+            if key == "id" and value:
+                self.ids.add(value)
             if value and ((tag == "a" and key == "href") or key == "src"
                           or (tag == "link" and key == "href")):
                 self.references.append(value)
@@ -57,15 +60,23 @@ def check_site():
             errors.append(f"Missing published post: {url}")
 
     html_files = list(SITE.rglob("*.html"))
+    html_info = {}
     for page in html_files:
         parser = LocalReferences()
         parser.feed(page.read_text(encoding="utf-8"))
+        html_info[page.resolve()] = parser
+
+    for page in html_files:
+        parser = html_info[page.resolve()]
         for value in parser.references:
             parsed = urlsplit(value)
-            if parsed.scheme or parsed.netloc or not parsed.path:
+            if parsed.scheme or parsed.netloc or not (parsed.path or parsed.fragment):
                 continue
-            target = ((SITE / unquote(parsed.path).lstrip("/")) if parsed.path.startswith("/")
-                      else page.parent / unquote(parsed.path))
+            if not parsed.path:
+                target = page
+            else:
+                target = ((SITE / unquote(parsed.path).lstrip("/")) if parsed.path.startswith("/")
+                          else page.parent / unquote(parsed.path))
             target = target.resolve()
             if not target.is_relative_to(SITE.resolve()):
                 errors.append(f"Reference outside site: {page.relative_to(SITE)} → {value}")
@@ -74,6 +85,9 @@ def check_site():
                 target /= "index.html"
             if not target.is_file():
                 errors.append(f"Broken local reference: {page.relative_to(SITE)} → {value}")
+            elif parsed.fragment and target in html_info:
+                if unquote(parsed.fragment) not in html_info[target].ids:
+                    errors.append(f"Missing anchor: {page.relative_to(SITE)} → {value}")
 
     searchable_files = html_files + [SITE / "sitemap.xml", SITE / "search/search_index.json"]
     published_text = "\n".join(p.read_text(encoding="utf-8") for p in searchable_files if p.exists())

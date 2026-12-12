@@ -1,6 +1,165 @@
-.md-typeset img {
-  display: block;
-  max-width: 100%;
+/* Clean Blog-inspired presentation, using the original site's cover and sizing.
+   MkDocs Material supplies generation, tags, pagination, and search behavior. */
+:root {
+  --md-primary-fg-color: #0085a1;
+  --md-accent-fg-color: #0057a2;
+  --md-default-bg-color: #fff;
+  --md-default-fg-color: #404040;
+  --md-text-font: "Open Sans", "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
+}
+html { scroll-padding-top: 1rem; }
+body { color: #404040; background: #fff; font-size: 18px; }
+a:focus-visible, label:focus-visible { outline: 2px solid #0085a1; outline-offset: 5px; }
+::selection { color: #fff; background: #0085a1; }
+
+/* Transparent navigation over the original cover photograph. */
+.md-header.clean-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.clean-nav__inner.md-header__inner {
+  max-width: none;
+  min-height: 68px;
   height: auto;
-  margin: 1rem auto;
+  padding: 12px 24px;
+  gap: 24px;
+}
+.clean-brand { flex: 1; font-size: 18px; font-weight: 800; white-space: nowrap; }
+.clean-links { display: flex; align-items: center; gap: 26px; }
+.clean-links a { font-size: 12px; font-weight: 800; letter-spacing: 1px; white-space: nowrap; }
+.clean-nav a:hover { color: rgba(255, 255, 255, .8); }
+.clean-nav .md-search { margin-left: 0; }
+.clean-nav .md-search__form { background-color: rgba(0, 0, 0, .18); }
+.clean-nav .md-search__input::placeholder { color: rgba(255, 255, 255, .85); }
+#__search:checked ~ .clean-nav .md-search__form { color: #404040; background: #fff; }
+#__search:checked ~ .clean-nav .md-search__input::placeholder { color: #808080; }
+.clean-search-trigger { display: none; }
+
+.intro-header {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background: #626c64;
+  margin-bottom: 50px;
+}
+.intro-header__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+.intro-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, .24);
+}
+.intro-header__content {
+  width: min(100% - 40px, 750px);
+  margin: 0 auto;
+  padding: 150px 0;
+  text-align: center;
+}
+.intro-header h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 80px;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.clean-rule { width: 100px; margin: 20px auto 0; border: 0; border-top: 4px solid #fff; }
+.intro-header--post .intro-header__content { text-align: left; }
+.intro-header--post h1 { font-size: 55px; line-height: 1.2; }
+.intro-header .clean-meta { margin: 24px 0 0; color: #fff; font-size: 20px; }
+
+/* One reading column on lists, article pages, tags, and archives. */
+.md-container { padding-top: 0; }
+.md-main { flex: 1; }
+.md-main__inner.md-grid {
+  display: block;
+  width: min(100% - 40px, 750px);
+  max-width: none;
+  margin: 0 auto 50px;
+}
+.md-content { min-width: 0; margin: 0; }
+.md-typeset { color: #404040; font-size: 18px; line-height: 1.65; }
+.md-typeset p { margin: 30px 0; }
+.md-typeset a, .clean-meta a, .clean-browse a, .clean-back a { color: #0085a1; }
+.md-typeset a:hover, .clean-meta a:hover, .clean-browse a:hover, .clean-back a:hover { color: #0057a2; }
+.md-typeset h2, .md-typeset h3 { color: #404040; font-weight: 800; }
+.md-typeset img { display: block; max-width: 100%; height: auto; margin: 30px auto; }
+.md-typeset blockquote { color: #808080; font-style: italic; }
+.md-typeset pre { font-size: 15px; }
+.md-typeset .md-tag { font-size: 14px; }
+.clean-post { padding: 0 0 30px; margin: 0 0 30px; border-bottom: 1px solid #eee; }
+.clean-post > a { color: #404040; text-decoration: none; }
+.clean-post > a:hover { color: #0085a1; }
+.clean-post h2 { margin: 0 0 10px; font-size: 36px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.clean-summary { margin: 16px 0; line-height: 1.6; }
+.clean-meta { margin: 0; color: #808080; font-family: "Lora", Georgia, "Times New Roman", serif; font-size: 18px; font-style: italic; line-height: 1.5; }
+.clean-post-tags { margin: 40px 0; }
+.clean-back { padding-top: 20px; margin-top: 40px; border-top: 1px solid #eee; }
+.md-pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+.md-pagination__link, .md-pagination__current {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  font-weight: 800;
+}
+.md-pagination__link svg { width: 20px; height: 20px; }
+.md-pagination__current, .md-pagination__link:hover { color: #fff; background: #0085a1; border-color: #0085a1; }
+.clean-browse {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px 60px;
+  width: min(100% - 40px, 750px);
+  margin: 0 auto;
+  padding: 25px 0 35px;
+  text-align: center;
+}
+.clean-browse h2 { margin: 0 0 12px; font-size: 15px; font-weight: 800; }
+.clean-browse section > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 20px; font-size: 14px; }
+.clean-footer { padding: 40px 20px 55px; border-top: 1px solid #eee; color: #808080; text-align: center; font-size: 14px; }
+.clean-footer p { margin: 8px 0; }
+.clean-footer a { color: #404040; }
+
+@media (max-width: 959px) {
+  .clean-search-trigger { display: block; }
+  .clean-nav__inner.md-header__inner { gap: 16px; }
+  .clean-nav .md-search__input::placeholder { color: inherit; }
+}
+@media (max-width: 767px) {
+  .intro-header__content { padding: 125px 0 70px; }
+  .intro-header h1 { font-size: 50px; }
+  .intro-header--post h1 { font-size: 35px; }
+  .intro-header .clean-meta { font-size: 18px; }
+  .intro-header { margin-bottom: 35px; }
+  .clean-post h2 { font-size: 30px; }
+  .clean-meta { font-size: 16px; }
+}
+@media (max-width: 479px) {
+  .clean-nav__inner.md-header__inner { flex-wrap: wrap; gap: 4px 16px; padding: 12px 20px; }
+  .clean-brand { flex-basis: 100%; }
+  .clean-links { flex: 1; gap: 22px; }
+  .intro-header__content { padding-top: 140px; }
+  .intro-header h1 { font-size: 42px; }
+  .intro-header--post h1 { font-size: 32px; }
+  .md-typeset, .clean-summary { font-size: 17px; }
 }

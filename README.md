@@ -1,6 +1,6 @@
 # 廢文記錄生活
 
-閱讀心得與生活記錄，使用 **MkDocs + Material** 產生網站，以 **uv** 管理 Python 環境。
+閱讀心得與生活記錄，使用 **MkDocs + Material** 產生網站，以 **uv** 管理 Python 環境。外觀以自訂模板重現原本 **Clean Blog** 的大圖封面、標題與單欄文章列表。
 
 - 網站：<https://cyfish.github.io/>
 - `main` 保存原始碼；推送後由 GitHub Actions 自動建置與發布。
@@ -46,10 +46,11 @@ docs/
     posts/novel/              已完成的閱讀心得
     posts/travel/             已完成的遊記（需要時建立）
   images/                     圖片與 favicon
-  stylesheets/                少量圖片樣式
+  stylesheets/                Clean Blog 外觀與手機版樣式
   tags.md                     標籤索引
 drafts/                       未完成文章，不參與網站建置
-overrides/                    首頁導向使用的主題模板
+overrides/                    Clean Blog 外觀、文章列表與首頁導向模板
+hooks/clean_blog.py            摘要與文章標題的顯示處理
 scripts/check_site.py         網站產出檢查
 mkdocs.yml                    網站與主題設定
 pyproject.toml                套件需求
@@ -172,6 +173,14 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 授權後重新推送 `git push -u origin main`。不要把權杖寫入專案、README 或對話中。這是本機推送的權限，與 workflow 執行時自動取得的 `GITHUB_TOKEN` 不同。
 
 ## 維護與排錯
+
+### 外觀調整
+
+封面沿用原本的照片 `docs/images/home-bg-aping.jpg`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
+
+文章頁的標題顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。分類與年份封存放在頁尾，搜尋與標籤保留。
+
+### 套件更新
 
 Material 官方公告將於 **2027-05-05** 結束維護，屆時不再提供安全修補。請在此前評估遷移至其後繼工具或其他受維護主題；這次仍依原方案使用 MkDocs 與 Material。詳見[官方公告](https://github.com/squidfunk/mkdocs-material/issues/8523)。建置時的生命週期提示不代表建置失敗。
 

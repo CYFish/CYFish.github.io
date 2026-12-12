@@ -1,0 +1,15 @@
+{% extends "main.html" %}
+
+{% block container %}
+  <div class="md-content" data-md-component="content">
+    <article class="clean-post-content md-typeset">
+      {{ page.content | clean_body }}
+      <div class="clean-post-tags">
+        {% include "partials/tags.html" %}
+      </div>
+    </article>
+    <nav class="clean-back" aria-label="文章導覽">
+      <a href="{{ 'blog/' | url }}">← 返回文章列表</a>
+    </nav>
+  </div>
+{% endblock %}
