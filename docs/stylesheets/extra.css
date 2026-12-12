@@ -109,7 +109,9 @@ a:focus-visible, label:focus-visible { outline: 2px solid #0085a1; outline-offse
 .clean-post-content,
 .clean-summary {
   font-family: "Source Han Serif TC", "Noto Serif TC", "Songti TC", serif;
+  font-weight: 500;
 }
+.clean-post-content :is(b, strong) { font-weight: 700; }
 .clean-summary { margin: 16px 0; line-height: 1.6; }
 .clean-meta { margin: 0; color: #808080; font-family: "Lora", Georgia, "Times New Roman", serif; font-size: 18px; font-style: italic; line-height: 1.5; }
 .clean-post-tags { margin: 40px 0; }
