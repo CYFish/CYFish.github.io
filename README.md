@@ -8,7 +8,7 @@
 
 ## 第一次使用
 
-先安裝 [uv](https://docs.astral.sh/uv/getting-started/installation/)。macOS 若使用 Homebrew：
+先安裝 [uv 0.13.15 或更新版本](https://docs.astral.sh/uv/getting-started/installation/)。macOS 若使用 Homebrew：
 
 ```bash
 brew install uv
@@ -17,7 +17,9 @@ cd CYFish.github.io
 uv sync --locked
 ```
 
-uv 會依 `.python-version` 下載並管理 Python 3.13，在 `.venv/` 安裝 `uv.lock` 鎖定的套件。專案設定為只使用 uv 管理的 Python，避免沿用依賴舊 Homebrew OpenSSL 的 pyenv 環境；不用手動啟用虛擬環境。
+若已用 Homebrew 安裝舊版 uv，先執行 `brew upgrade uv`。
+
+uv 會依 `.python-version` 下載並管理 Python 3.15.3，在 `.venv/` 安裝 `uv.lock` 鎖定的套件。專案使用 uv 管理的 Python，直接執行 `uv run` 即可使用虛擬環境。
 
 ## 本機預覽與檢查
 
