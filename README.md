@@ -1,0 +1,192 @@
+# 廢文記錄生活
+
+閱讀心得與生活記錄，使用 **MkDocs + Material** 產生網站，以 **uv** 管理 Python 環境。
+
+- 網站：<https://cyfish.github.io/>
+- `main` 保存原始碼；推送後由 GitHub Actions 自動建置與發布。
+- 不需要 Make、手動提交 HTML，或在本機執行發布指令。
+
+## 第一次使用
+
+先安裝 [uv](https://docs.astral.sh/uv/getting-started/installation/)。macOS 若使用 Homebrew：
+
+```bash
+brew install uv
+git clone https://github.com/CYFish/CYFish.github.io.git
+cd CYFish.github.io
+uv sync --locked
+```
+
+uv 會依 `.python-version` 使用 Python 3.13，必要時下載 Python，並在 `.venv/` 安裝 `uv.lock` 鎖定的套件。不用手動啟用虛擬環境。
+
+## 本機預覽與檢查
+
+```bash
+uv run mkdocs serve
+```
+
+開啟 <http://127.0.0.1:8000/>；儲存文章後會自動更新。按 `Ctrl+C` 停止。
+
+發布前可自行檢查；GitHub Actions 也會執行相同檢查：
+
+```bash
+uv run mkdocs build --strict
+uv run python scripts/check_site.py
+```
+
+`site/` 是自動產生的網站，不要編輯或提交。檢查會確認文章網址、站內連結、圖片，以及草稿未混入產出。外部網站是否在線不在這項檢查範圍內。
+
+## 專案結構
+
+```text
+docs/
+  index.md                    網站入口，自動導向文章列表
+  blog/
+    index.md                  文章列表
+    posts/novel/              已完成的閱讀心得
+    posts/travel/             已完成的遊記（需要時建立）
+  images/                     圖片與 favicon
+  stylesheets/                少量圖片樣式
+  tags.md                     標籤索引
+drafts/                       未完成文章，不參與網站建置
+overrides/                    首頁導向使用的主題模板
+scripts/check_site.py         網站產出檢查
+mkdocs.yml                    網站與主題設定
+pyproject.toml                套件需求
+uv.lock                       鎖定套件版本，必須提交
+.python-version               Python 版本，必須提交
+.github/workflows/pages.yml   自動檢查與發布
+```
+
+## 寫草稿與發布文章
+
+未完成的文章先放在 `drafts/novel/` 或 `drafts/travel/`，**不用填日期**。範例：
+
+```markdown
+---
+title: "我的閱讀心得"
+categories:
+  - Reading Reflections
+tags:
+  - 推理小說
+slug: my-reading-notes
+---
+
+# 我的閱讀心得
+
+還在撰寫的內容。
+```
+
+草稿不會出現在預覽網站或正式網站，可以先用編輯器的 Markdown 預覽閱讀。`drafts/` 會提交至 Git，因此在公開儲存庫中仍能看到原稿；它只是不會成為網站頁面。
+
+寫完後：
+
+1. 加上 `date`。可以只填 `2026-12-12`，要保留時間則用 `2026-12-12T16:30:00+08:00`（台北時區）。
+2. 將文章移到 `docs/blog/posts/novel/` 或 `docs/blog/posts/travel/`。
+3. 修正圖片相對路徑，並在摘要後加上 `<!-- more -->`。
+4. 預覽、提交並推送至 `main`。
+
+正式文章範例：
+
+```markdown
+---
+title: "我的閱讀心得"
+date: 2026-12-12T16:30:00+08:00
+categories:
+  - Reading Reflections
+tags:
+  - 推理小說
+slug: my-reading-notes
+---
+
+# 我的閱讀心得
+
+這一段會顯示在文章列表，作為摘要。
+
+<!-- more -->
+
+這裡開始是其餘正文。
+```
+
+`title` 與正文標題請保持一致。分類、標籤使用 YAML 清單；文字包含冒號時，使用引號包住整段。
+
+`slug` 使用小寫英文、數字與連字號，例如 `copycat-killer`。同一天的文章不能使用相同 slug。
+
+文章採用 Material blog 預設網址，例如：
+
+```text
+/blog/2026/12/12/my-reading-notes/
+```
+
+日期或 slug 改變，網址也會改變；來源檔案的主題資料夾不會加入網址。首頁自動導向 `/blog/`。首頁列表每頁 10 篇，分類、年份封存與標籤會依文章資料產生。
+
+### 插入圖片
+
+將圖片放在 `docs/images/`，例如 `docs/images/novel/My-Book/cover.jpg`。從 `docs/blog/posts/novel/` 的文章引用：
+
+```markdown
+![書封說明](../../../images/novel/My-Book/cover.jpg)
+```
+
+若還在 `drafts/novel/`，編輯器預覽使用 `../../docs/images/novel/My-Book/cover.jpg`；移入正式文章區後改為上面的路徑。
+
+檔名大小寫必須完全一致。圖片會自動置中並限制在內容寬度內，不需要 `<center>`。
+
+## 日常發布
+
+可以使用編輯器的 Git 功能，或在專案目錄執行：
+
+```bash
+git switch main
+git status
+git add docs drafts
+git commit -m "新增閱讀心得"
+git push origin main
+```
+
+若也修改設定或套件，記得加入相應檔案；先看 `git status` 確認這次要提交的內容。
+
+推送後至儲存庫的 [Actions](https://github.com/CYFish/CYFish.github.io/actions) 查看 **Check and publish site**。`build` 與 `deploy` 都成功後，再開網站確認。PR 只檢查，不會發布；不用額外執行 `mkdocs gh-deploy` 或 `uv publish`。
+
+需要重試時，可在 Actions 中重新執行失敗工作，或選擇 **Run workflow → main**。手動執行其他分支不會部署。
+
+## GitHub 一次性設定
+
+新建或重新設定儲存庫時：
+
+1. 將預設分支設成 `main`，啟用 GitHub Actions。
+2. **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions**。
+3. 如果 `github-pages` environment 有部署分支限制，允許 `main`。
+4. 推送至 `main` 或手動觸發 workflow。
+
+Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write` 與 `id-token: write` 權限，不需要設定個人權杖。
+
+## 維護與排錯
+
+Material 官方公告將於 **2027-05-05** 結束維護，屆時不再提供安全修補。請在此前評估遷移至其後繼工具或其他受維護主題；這次仍依原方案使用 MkDocs 與 Material。詳見[官方公告](https://github.com/squidfunk/mkdocs-material/issues/8523)。建置時的生命週期提示不代表建置失敗。
+
+更新目前允許範圍內的套件：
+
+```bash
+uv lock --upgrade
+uv sync --locked
+uv run mkdocs build --strict
+uv run python scripts/check_site.py
+```
+
+確認預覽正常後，提交 `uv.lock`；若調整套件需求，也提交 `pyproject.toml`。不要手動修改鎖定檔。升級 Python 時同步更新 `.python-version` 與 `requires-python`；CI 使用相同設定。
+
+- **無法安裝套件**：確認 uv 可執行及網路正常。若鎖定檔與需求不同步，執行 `uv lock` 並提交結果。
+- **文章沒有顯示**：確認已從 `drafts/` 移到正式文章區，日期格式正確，且不含 `draft: true`。
+- **建置失敗**：查看 Actions 的 `build` 日誌，先在本機執行相同檢查。常見原因是 YAML 格式、缺少日期或圖片路徑錯誤。
+- **部署失敗**：查看 `deploy` 日誌，核對 Pages 來源、environment 分支限制，以及 workflow 是否從 `main` 執行。
+- **網站仍是舊內容**：確認推送到 `main` 且最新工作全部成功，再重新整理瀏覽器。建置失敗不會更新現有網站。
+
+## 遷移紀錄與復原
+
+2026-12-12 從 Pelican 遷移；原始碼歷史延續至 `main`，舊文章網址不保留，Atom／RSS 已移除。
+
+- `pre-mkdocs-source-20261212`：遷移前原始碼。
+- `pre-mkdocs-site-20261212`：遷移前已發布的 HTML。
+
+需要暫時恢復舊網站時，從 `pre-mkdocs-site-20261212` 建立 `legacy-site` 分支並推送，再將 Pages 來源改為 **Deploy from a branch → legacy-site → /(root)**。同時停用新的發布 workflow，避免後續推送再次覆蓋。

@@ -1,0 +1,6 @@
+{% extends "main.html" %}
+
+{% block site_meta %}
+  {{ super() }}
+  <meta http-equiv="refresh" content="0; url={{ 'blog/' | url }}">
+{% endblock %}
