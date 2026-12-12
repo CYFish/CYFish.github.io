@@ -17,7 +17,7 @@ cd CYFish.github.io
 uv sync --locked
 ```
 
-uv 會依 `.python-version` 使用 Python 3.13，必要時下載 Python，並在 `.venv/` 安裝 `uv.lock` 鎖定的套件。不用手動啟用虛擬環境。
+uv 會依 `.python-version` 下載並管理 Python 3.13，在 `.venv/` 安裝 `uv.lock` 鎖定的套件。專案設定為只使用 uv 管理的 Python，避免沿用依賴舊 Homebrew OpenSSL 的 pyenv 環境；不用手動啟用虛擬環境。
 
 ## 本機預覽與檢查
 
