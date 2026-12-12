@@ -6,7 +6,3 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .env
-
-# Legacy local artifacts (removed after migration).
-gitpage-env/
-output/

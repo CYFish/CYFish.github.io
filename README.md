@@ -161,6 +161,16 @@ git push origin main
 
 Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write` 與 `id-token: write` 權限，不需要設定個人權杖。
 
+### 首次推送遇到 workflow 權限錯誤
+
+本機 Git 的登入憑證仍需有權限推送儲存庫。如果 GitHub 拒絕建立 `.github/workflows/pages.yml`，並顯示 `without workflow scope`，請由帳號持有人調整登入授權：
+
+- 使用 fine-grained personal access token 時，針對這個儲存庫授予 **Contents: Read and write**、**Workflows: Read and write**。
+- 使用 classic token 時，需有適用於儲存庫的存取權限及 `workflow` scope。
+- 若要透過 API 一併切換預設分支及 Pages，還需要 **Administration: Read and write** 與 **Pages: Read and write**；也可以自行在 GitHub 網頁完成上方的一次性設定。
+
+授權後重新推送 `git push -u origin main`。不要把權杖寫入專案、README 或對話中。這是本機推送的權限，與 workflow 執行時自動取得的 `GITHUB_TOKEN` 不同。
+
 ## 維護與排錯
 
 Material 官方公告將於 **2027-05-05** 結束維護，屆時不再提供安全修補。請在此前評估遷移至其後繼工具或其他受維護主題；這次仍依原方案使用 MkDocs 與 Material。詳見[官方公告](https://github.com/squidfunk/mkdocs-material/issues/8523)。建置時的生命週期提示不代表建置失敗。
