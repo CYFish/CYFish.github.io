@@ -106,6 +106,10 @@ a:focus-visible, label:focus-visible { outline: 2px solid #0085a1; outline-offse
 .clean-post > a { color: #404040; text-decoration: none; }
 .clean-post > a:hover { color: #0085a1; }
 .clean-post h2 { margin: 0 0 10px; font-size: 36px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.clean-post-content,
+.clean-summary {
+  font-family: "Source Han Serif TC", "Noto Serif TC", "Songti TC", serif;
+}
 .clean-summary { margin: 16px 0; line-height: 1.6; }
 .clean-meta { margin: 0; color: #808080; font-family: "Lora", Georgia, "Times New Roman", serif; font-size: 18px; font-style: italic; line-height: 1.5; }
 .clean-post-tags { margin: 40px 0; }

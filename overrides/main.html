@@ -2,6 +2,13 @@
 {% set is_post = page.config is defined and page.config.date is defined %}
 {% set is_blog_home = page.url == 'blog/' or page.is_homepage %}
 
+{% block extrahead %}
+  {{ super() }}
+  {% if is_post or posts is defined %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;display=swap">
+  {% endif %}
+{% endblock %}
+
 {% block header %}
   <header class="md-header clean-nav" data-md-component="header">
     <nav class="md-header__inner clean-nav__inner" aria-label="主要導覽">

@@ -29,6 +29,7 @@ plugins:
   - search:
       lang: zh
   - blog:
+      post_date_format: "yyyy 年 M 月 d 日"
       post_readtime: false
       pagination_per_page: 10
       archive_name: 年份封存
