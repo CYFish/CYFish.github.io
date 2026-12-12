@@ -1,4 +1,4 @@
-site_name: 廢文記錄生活
+site_name: 看完再說
 site_url: https://cyfish.github.io/
 site_author: 🐟
 site_description: 閱讀心得與生活記錄
@@ -16,6 +16,7 @@ theme:
 extra:
   clean_blog:
     cover: images/home-bg-aping.jpg
+    subtitle: 看完也不一定會說😌
 
 hooks:
   - hooks/clean_blog.py

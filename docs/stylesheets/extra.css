@@ -79,6 +79,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid #0085a1; outline-offse
   overflow-wrap: anywhere;
 }
 .clean-rule { width: 100px; margin: 20px auto 0; border: 0; border-top: 4px solid #fff; }
+.clean-subtitle { margin: 16px 0 0; font-size: clamp(18px, 3vw, 24px); line-height: 1.5; }
 .intro-header--post .intro-header__content { text-align: left; }
 .intro-header--post h1 { font-size: 55px; line-height: 1.2; }
 .intro-header .clean-meta { margin: 24px 0 0; color: #fff; font-size: 20px; }

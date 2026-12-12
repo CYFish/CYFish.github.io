@@ -37,6 +37,9 @@
         <p class="clean-meta">Posted by {{ config.site_author }} on <time datetime="{{ page.config.date.created.isoformat() }}">{{ page.config.date.created | date }}</time></p>
       {% elif is_blog_home %}
         <hr class="clean-rule">
+        {% if config.extra.clean_blog.subtitle %}
+          <p class="clean-subtitle">{{ config.extra.clean_blog.subtitle | e }}</p>
+        {% endif %}
       {% endif %}
     </div>
   </header>
