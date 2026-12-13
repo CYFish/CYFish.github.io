@@ -42,6 +42,9 @@
         {% endif %}
       {% endif %}
     </div>
+    {% if is_blog_home %}
+      <img class="clean-home-seal" src="{{ 'images/fish-wax-seal.png' | url }}" alt="" width="68" height="68">
+    {% endif %}
   </header>
 {% endblock %}
 
