@@ -15,7 +15,7 @@ theme:
 
 extra:
   clean_blog:
-    cover: images/home-bg-aping.jpg
+    cover: images/blog-cover.png
     subtitle: 看完也不一定會說😌
 
 hooks:

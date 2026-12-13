@@ -178,7 +178,7 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 
 ### 外觀調整
 
-封面沿用原本的照片 `docs/images/home-bg-aping.jpg`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
+封面使用 `docs/images/blog-cover.png`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
 
 文章頁的標題顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。頁尾提供分類與歷年文章，也可以用搜尋和標籤找文章。
 

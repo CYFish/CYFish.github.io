@@ -80,6 +80,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid #0085a1; outline-offse
 }
 .clean-rule { width: 100px; margin: 20px auto 0; border: 0; border-top: 4px solid #fff; }
 .clean-subtitle { margin: 16px 0 0; font-size: clamp(18px, 3vw, 24px); line-height: 1.5; }
+.intro-header--home :is(h1, .clean-subtitle) { text-shadow: 0 2px 5px rgba(0, 0, 0, .55); }
 .clean-home-seal {
   position: absolute;
   left: 50%;

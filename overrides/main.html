@@ -29,7 +29,7 @@
 {% endblock %}
 
 {% block hero %}
-  <header class="intro-header{% if is_post %} intro-header--post{% endif %}">
+  <header class="intro-header{% if is_post %} intro-header--post{% elif is_blog_home %} intro-header--home{% endif %}">
     <img class="intro-header__image" src="{{ config.extra.clean_blog.cover | url }}" alt="" fetchpriority="high">
     <div class="intro-header__content">
       <h1 id="{% if page and page.toc %}{{ (page.toc | first).id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
