@@ -15,7 +15,7 @@
       <a class="clean-brand" href="{{ 'blog/' | url }}">{{ config.site_name }}</a>
       <div class="clean-links">
         <a href="{{ 'blog/' | url }}">首頁</a>
-        <a href="{{ 'blog/' | url }}#archives">封存</a>
+        <a href="{{ 'blog/' | url }}#archives">歷年文章</a>
         <a href="{{ 'tags/' | url }}">標籤</a>
       </div>
       {% if 'material/search' in config.plugins %}
@@ -62,8 +62,8 @@
   {% macro browse_sections(items) %}
     {% for item in items %}
       {% if item.children %}
-        {% if item.title in ['年份封存', '分類'] %}
-          <section{% if item.title == '年份封存' %} id="archives"{% endif %}>
+        {% if item.title in ['歷年文章', '分類'] %}
+          <section{% if item.title == '歷年文章' %} id="archives"{% endif %}>
             <h2>{{ item.title }}</h2>
             <div>
               {% for link in item.children %}
