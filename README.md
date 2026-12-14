@@ -245,3 +245,21 @@ volumes:
 ```sh
 uv run --no-project --with fonttools --with pyyaml python scripts/subset_handwriting.py /path/to/ChenYuluoyan-2.0-Thin.ttf
 ```
+
+### 心得頁首與防雷段落
+
+書籍資料可填在文章 front matter 的 `book_author`、`book_translator`、`book_publisher`。選填的欄位留空就會略過。若要同時顯示發佈與更新日期，使用以下格式：
+
+```yaml
+date:
+  created: 2022-09-10
+  updated: 2026-12-14
+```
+
+把要遮住的句子放在防雷按鈕內。讀者點文字即可顯示，再點一次會重新遮住。長段落可分成多個按鈕，各自換行。
+
+```html
+<p>他走到門口，<button type="button" class="spoiler"
+  aria-expanded="false" aria-label="點擊顯示防雷內容"
+  title="點擊顯示防雷內容"><span data-spoiler-text aria-hidden="true">才發現門一直沒有鎖。</span></button></p>
+```

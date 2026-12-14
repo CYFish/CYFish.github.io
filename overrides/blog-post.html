@@ -3,6 +3,19 @@
 {% block container %}
   <div class="md-content" data-md-component="content">
     <article class="clean-post-content md-typeset">
+      <header class="review-opening">
+        {% if page.meta.subtitle %}<h2>{{ page.meta.subtitle | e }}</h2>{% endif %}
+        <dl class="book-facts">
+          {% for key, label in [('book_author', '作者'), ('book_translator', '譯者'), ('book_publisher', '出版社')] %}
+            {% if page.meta[key] %}<div><dt>{{ label }}</dt><dd>{{ page.meta[key] | e }}</dd></div>{% endif %}
+          {% endfor %}
+        </dl>
+        <div class="review-dates">
+          {% for label, day in [('發佈', page.config.date.created), ('更新', page.config.date.updated)] %}
+            {% if day %}<span>{{ label }} <time datetime="{{ day.isoformat() }}">{{ day.strftime('%Y.%m.%d') }}</time></span>{% endif %}
+          {% endfor %}
+        </div>
+      </header>
       {{ page.content | clean_body }}
       <div class="clean-post-tags">
         {% include "partials/tags.html" %}

@@ -11,16 +11,21 @@ class Paragraphs(HTMLParser):
         super().__init__()
         self.paragraphs = []
         self.current = None
+        self.details_depth = 0
 
     def handle_starttag(self, tag, attrs):
-        if tag == "p":
+        if tag == "details":
+            self.details_depth += 1
+        if tag == "p" and not self.details_depth:
             self.current = []
 
     def handle_data(self, data):
-        if self.current is not None:
+        if self.current is not None and not self.details_depth:
             self.current.append(data)
 
     def handle_endtag(self, tag):
+        if tag == "details" and self.details_depth:
+            self.details_depth -= 1
         if tag == "p" and self.current is not None:
             text = " ".join("".join(self.current).split())
             if text:

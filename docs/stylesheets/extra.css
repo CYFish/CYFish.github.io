@@ -5,6 +5,7 @@
   --paper: #F7F5EF;
   --paper-texture-opacity: 0.075;
   --panel: #F2EFE9;
+  --quote-bg: #8c5a3c0d;
   --ink: #2C2A29;
   --muted: #6E6A65;
   --accent: #8C5A3C;
@@ -25,10 +26,12 @@
   --md-code-fg-color: var(--ink);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    --paper-texture-opacity: 0.045;
     color-scheme: dark;
     --paper: #1C1B1A;
     --panel: #262422;
+    --quote-bg: #e6e2dc0d;
     --ink: #E6E2DC;
     --muted: #9E9890;
     --accent: #C89674;
@@ -36,20 +39,30 @@
     --divider: rgba(158, 152, 144, 0.22);
   }
 }
-@media (prefers-color-scheme: light) {
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    /* Short embossed grain over a finer layer of horizontal pulp fibers. */
-    opacity: var(--paper-texture-opacity);
-    background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.34 .48' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2.2' diffuseConstant='1' lighting-color='white'%3E%3CfeDistantLight azimuth='225' elevation='32'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='pulp' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.095 .34' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pulp)'/%3E%3C/svg%3E");
-    background-blend-mode: soft-light;
-  }
+:root[data-theme="dark"] {
+  --paper-texture-opacity: 0.045;
+  color-scheme: dark;
+  --paper: #1C1B1A;
+  --panel: #262422;
+  --quote-bg: #e6e2dc0d;
+  --ink: #E6E2DC;
+  --muted: #9E9890;
+  --accent: #C89674;
+  --warning: #372B20;
+  --divider: rgba(158, 152, 144, 0.22);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Short embossed grain over a finer layer of horizontal pulp fibers. */
+  opacity: var(--paper-texture-opacity);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.34 .48' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='2.2' diffuseConstant='1' lighting-color='white'%3E%3CfeDistantLight azimuth='225' elevation='32'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='pulp' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.095 .34' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pulp)'/%3E%3C/svg%3E");
+  background-blend-mode: soft-light;
 }
 html { scroll-padding-top: 1rem; }
 body {
@@ -82,7 +95,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 .clean-brand, .intro-header h1 { font-family: var(--reading-serif); }
 .clean-brand { flex: 1; font-size: 18px; font-weight: 700; white-space: nowrap; }
 .clean-links { display: flex; align-items: center; gap: 26px; }
-.clean-links a { font-size: 12px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
+.clean-links a { font-size: 16px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
 .clean-nav a:hover { color: rgba(255, 255, 255, .8); }
 .clean-nav .md-search { margin-left: 0; }
 .clean-nav .md-search__form { background-color: rgba(0, 0, 0, .18); }
@@ -140,8 +153,8 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   transform: translate(-50%, 50%);
   filter: drop-shadow(0 2px 4px rgba(65, 38, 16, .28));
 }
-.intro-header--post .intro-header__content { text-align: left; }
-.intro-header--post h1 { font-size: 55px; line-height: 1.2; }
+.intro-header--post .intro-header__content { width: min(100% - 40px, 680px); text-align: left; }
+.intro-header--post h1 { font-size: 60px; line-height: 1.2; }
 .intro-header .clean-meta { margin: 24px 0 0; color: #FAF8F5; font-size: 20px; }
 
 /* One reading column on lists, article pages, tags, and archives. */
@@ -166,9 +179,9 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   border: 0;
   border-radius: 8px;
   padding: 1.5em 1.8em 1.2em 2.4em;
-  background: var(--panel);
+  background: var(--quote-bg);
   color: var(--ink);
-  font: 500 1em/1.85 var(--reading-serif);
+  font: 500 22px/1.85 var(--reading-serif);
 }
 .md-typeset blockquote::before {
   content: "❝";
@@ -197,7 +210,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 .clean-post > a { display: block; color: var(--accent); text-decoration: none; }
 .clean-post h2 {
   margin: 0 0 6px;
-  font: 700 20px/1.5 var(--reading-serif);
+  font: 700 28px/1.5 var(--reading-serif);
   overflow-wrap: anywhere;
 }
 .clean-post > a:hover h2, .clean-meta a:hover, .clean-browse a:hover,
@@ -216,7 +229,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 .clean-post-content {
   max-width: 680px;
   margin-inline: auto;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.85;
   letter-spacing: 0.04em;
 }
@@ -262,20 +275,74 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 @media (max-width: 767px) {
   .intro-header__content { padding: 125px 0 70px; }
   .intro-header h1 { font-size: 50px; }
-  .intro-header--post h1 { font-size: 35px; }
+  .intro-header--post h1 { font-size: 42px; }
   .intro-header .clean-meta { font-size: 18px; }
   .intro-header { margin-bottom: 35px; }
   .intro-header:has(.clean-home-seal) { margin-bottom: 46px; }
-  .clean-post-content { font-size: 16px; }
+
 }
 @media (max-width: 479px) {
   .clean-nav__inner.md-header__inner { flex-wrap: wrap; gap: 4px 16px; padding: 12px 20px; }
   .clean-brand { flex-basis: 100%; }
-  .clean-links { flex: 1; gap: 22px; }
+  .clean-links { flex: 1; gap: 12px; }
   .intro-header__content { padding-top: 140px; }
   .intro-header h1 { font-size: 42px; }
-  .intro-header--post h1 { font-size: 32px; }
+  .intro-header--post h1 { font-size: 38px; }
   .clean-page { font-size: 16px; }
 }
 
 .intro-header .clean-subtitle { text-shadow: 0 2px 5px #000a; }
+
+#theme-toggle {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 24px;
+  color: inherit;
+}
+#theme-toggle:focus-visible { outline: 2px solid currentColor; }
+#theme-toggle .theme-sun, #theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
+#theme-toggle[aria-pressed="true"] .theme-sun { display: inline; }
+
+.intro-header--post { margin-bottom: 0; }
+.intro-header--post .intro-header__content { padding-bottom: 32px; }
+.review-opening { padding: 26px 0; }
+.md-typeset .review-opening h2 { margin: 0 0 12px; font: 500 clamp(25px, 3.7vw, 33px)/1.55 var(--reading-serif); }
+.review-opening .book-facts, .review-dates { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-size: 16px; }
+.review-opening .book-facts div { display: flex; gap: 8px; }
+.review-opening .book-facts :is(dt, dd) { margin: 0; }
+.review-opening dt, .review-dates { color: var(--muted); }
+.review-dates { margin-top: 6px; }
+/* Spoiler text keeps its line wrapping while it is concealed. */
+.md-typeset button.spoiler {
+  display: inline;
+  appearance: none;
+  padding: 0 .1em;
+  border: 0;
+  border-radius: .2em;
+  background: var(--quote-bg);
+  color: transparent;
+  text-shadow: 0 0 .38em var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  white-space: normal;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.md-typeset button.spoiler:hover,
+.md-typeset button.spoiler:focus-visible {
+  background: var(--panel);
+}
+.md-typeset button.spoiler[aria-expanded="true"] {
+  color: var(--ink);
+  text-shadow: none;
+  background: var(--quote-bg);
+}
+.md-typeset button.spoiler:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

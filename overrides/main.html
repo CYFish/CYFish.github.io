@@ -4,6 +4,8 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script src="{{ 'javascripts/theme.js' | url }}"></script>
+  <script src="{{ 'javascripts/spoiler.js' | url }}" defer></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
 {% endblock %}
 
@@ -16,6 +18,9 @@
         <a href="{{ 'blog/' | url }}#archives">歷年文章</a>
         <a href="{{ 'tags/' | url }}">標籤</a>
       </div>
+      <button type="button" id="theme-toggle" aria-label="深色模式" title="深色模式" aria-pressed="false" hidden>
+        <span aria-hidden="true" class="theme-moon">☾</span><span aria-hidden="true" class="theme-sun">☀</span>
+      </button>
       {% if 'material/search' in config.plugins %}
         <label class="md-header__button md-icon clean-search-trigger" for="__search" aria-label="搜尋文章">
           {% include ".icons/material/magnify.svg" %}
@@ -30,13 +35,8 @@
   <header class="intro-header{% if is_post %} intro-header--post{% elif is_blog_home %} intro-header--home{% endif %}">
     <img class="intro-header__image" src="{{ config.extra.clean_blog.cover | url }}" alt="" fetchpriority="high">
     <div class="intro-header__content">
-      <h1 id="{% if page and page.toc %}{{ (page.toc | first).id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
-      {% if is_post %}
-        {% if page.meta.subtitle %}
-          <p class="clean-subtitle">{{ page.meta.subtitle | e }}</p>
-        {% endif %}
-        <p class="clean-meta">Posted by {{ config.site_author }} on <time datetime="{{ page.config.date.created.isoformat() }}">{{ page.config.date.created.strftime("%Y-%m-%d") }}</time></p>
-      {% elif is_blog_home %}
+      <h1 id="{% if page and page.toc %}{{ (page.toc | first).id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif is_post %}{{ page.title[1:-1] | e if page.title.startswith("《") and page.title.endswith("》") else page.title | e }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
+      {% if is_blog_home %}
         <hr class="clean-rule">
         {% if config.extra.clean_blog.subtitle %}
           <p class="clean-subtitle">{{ config.extra.clean_blog.subtitle | e }}</p>
