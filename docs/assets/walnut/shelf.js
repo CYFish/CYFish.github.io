@@ -109,7 +109,9 @@ function layout(compact) {
         );
       } else {
         book.classList.add("bound");
-        book.style.setProperty("--cloth", colors[id % colors.length]);
+        const { coverCloth, coverInk } = book.dataset;
+        book.style.setProperty("--cloth", coverCloth || colors[id % colors.length]);
+        if (coverInk) book.style.setProperty("--spine-ink", coverInk);
         const label = document.createElement("span");
         label.textContent = book.dataset.title.split("：")[0];
         book.append(label);

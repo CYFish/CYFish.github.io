@@ -21,6 +21,7 @@
            data-date="{{ book.published }}" data-series="{{ book.series | e }}"
            data-subtitle="{{ book.subtitle | e }}"
            {% if book.cover %}data-cover="{{ book.cover | url | e }}"{% endif %}
+           {% if book.cover_cloth %}data-cover-cloth="{{ book.cover_cloth }}" data-cover-ink="{{ book.cover_ink }}"{% endif %}
            data-title="{{ book.title | e }}">{{ book.title | e }}</a>
       {% endfor %}
     </div>

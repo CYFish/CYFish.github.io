@@ -234,12 +234,17 @@
       transparent 92%
     ),
     var(--cloth);
-  color: #fce7bb;
+  color: var(--spine-ink, #fce7bb);
   font:
     600 1.62cqw/1.1 "Noto Serif TC",
     serif;
 }
+.walnut .bound[data-cover-cloth]::after {
+  background: linear-gradient(90deg, #10030040, transparent 24% 76%, #10030040);
+}
 .walnut .bound span {
+  position: relative;
+  z-index: 1;
   writing-mode: vertical-rl;
   text-overflow: ellipsis;
   white-space: nowrap;

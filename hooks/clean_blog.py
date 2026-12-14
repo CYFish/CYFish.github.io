@@ -1,9 +1,11 @@
 """Small presentation filters for the Clean Blog layout."""
 
 from html.parser import HTMLParser
+from pathlib import Path
 import re
 
 from markupsafe import Markup
+from PIL import Image
 
 
 class Paragraphs(HTMLParser):
@@ -51,10 +53,49 @@ def on_env(env, **kwargs):
     return env
 
 
+def luminance(color):
+    channels = [value / 255 for value in color]
+    linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels]
+    return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+
+def contrast(first, second):
+    dark, light = sorted((luminance(first), luminance(second)))
+    return (light + 0.05) / (dark + 0.05)
+
+
+def cover_spine_colors(docs_dir, cover):
+    if not cover:
+        return None, None
+    path = (docs_dir / cover).resolve()
+    if not path.is_relative_to(docs_dir):
+        return None, None
+    try:
+        with Image.open(path) as source:
+            source.thumbnail((48, 48))
+            rgba = source.convert("RGBA")
+            paper = Image.new("RGBA", rgba.size, "white")
+            sample = Image.alpha_composite(paper, rgba).convert("RGB")
+            colors = sample.quantize(colors=8).convert("RGB").getcolors(8)
+    except (OSError, Image.DecompressionBombError):
+        return None, None
+
+    _, cloth = max(colors, key=lambda entry: entry[0] * (255 + max(entry[1]) - min(entry[1])))
+    light_ink, dark_ink = (252, 231, 187), (28, 19, 12)
+    ink = max((light_ink, dark_ink), key=lambda candidate: contrast(cloth, candidate))
+    target = 0 if ink == light_ink else 255
+    # Leave a contrast margin for the book's edge shading.
+    for amount in range(0, 101, 5):
+        adjusted = tuple((channel * (100 - amount) + target * amount) // 100 for channel in cloth)
+        if contrast(adjusted, ink) >= 5.5:
+            return tuple("#%02x%02x%02x" % color for color in (adjusted, ink))
+
+
 # Material's page.posts contains the full view, before pagination.
-def on_page_context(context, page, **kwargs):
+def on_page_context(context, page, config, **kwargs):
     if page.url != "blog/":
         return
+    docs_dir = Path(config.docs_dir).resolve()
     books = []
     for post in page.posts:
         if "Reading Reflections" not in post.config.categories or post.config.draft:
@@ -65,6 +106,8 @@ def on_page_context(context, page, **kwargs):
         volumes = meta.get("volumes") or [{"title": title}]
         single_book = meta if len(volumes) == 1 else {}
         for number, volume in enumerate(volumes):
+            cover = volume.get("cover") or meta.get("book_cover")
+            cloth, ink = cover_spine_colors(docs_dir, cover)
             books.append({
                 "key": f"{post.file.src_uri}#{number}",
                 "section": meta.get("shelf") or "待分類",
@@ -74,7 +117,9 @@ def on_page_context(context, page, **kwargs):
                 "page_count": volume.get("page_count") or single_book.get("page_count"),
                 "subtitle": meta.get("subtitle") or "翻閱手札",
                 "author": meta.get("book_author", ""),
-                "cover": volume.get("cover") or meta.get("book_cover"),
+                "cover": cover,
+                "cover_cloth": cloth,
+                "cover_ink": ink,
                 "published": post.config.date.created.strftime("%Y-%m-%d"),
                 "series": f"{title}　卷 {number + 1}" if len(volumes) > 1 else "",
                 "genre": "、".join(meta.get("tags") or []) or meta.get("shelf", ""),
