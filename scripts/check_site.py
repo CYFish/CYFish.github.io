@@ -51,6 +51,8 @@ def check_site():
     for path in posts:
         meta = read_metadata(path)
         published = meta.get("date")
+        if isinstance(published, dict):
+            published = published.get("created")
         slug = meta.get("slug", "")
         if not isinstance(published, (date, datetime)):
             errors.append(f"Missing or invalid date: {path.relative_to(ROOT)}")
