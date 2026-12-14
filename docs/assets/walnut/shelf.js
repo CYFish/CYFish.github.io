@@ -22,7 +22,7 @@ const spines = {
   "copycat-killer-2": [1, 40, 20.4],
   "the-making-of-an-ordinary-woman-1": [2, 24, 17.8],
   "winternight-trilogy-1": [3, 40, 19],
-  "winternight-trilogy-2": [4, 29, 19],
+  "winternight-trilogy-2": [4, 39, 19],
   "winternight-trilogy-3": [5, 36, 19],
   "eat-the-buddha-1": [6, 44, 20],
   "reality-is-business-1": [7, 28, 19.2],
