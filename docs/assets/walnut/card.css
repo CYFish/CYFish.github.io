@@ -43,8 +43,9 @@
 .stamp-header {
   color: #f5d797;
   text-align: center;
-  font: 600 15px/1.6 "Noto Serif TC", serif;
-  letter-spacing: .13em;
+  font: 400 19px/1.3 "Noto Serif TC", serif;
+  letter-spacing: .12em;
+  white-space: nowrap;
 }
 .stamp-body {
   display: grid;

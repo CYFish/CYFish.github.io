@@ -251,13 +251,25 @@ uv run --no-project --with fonttools --with pyyaml python scripts/subset_handwri
 
 ### 心得頁首與防雷段落
 
-心得頁封面下方依序顯示副標、書籍資料和日期。書籍資料可填在文章 front matter 的 `book_author`、`book_translator`、`book_publisher`；未填的欄位會略過。畫面日期統一使用 `YYYY-MM-DD`，沒有更新日期或更新日期與發佈日期相同時，只顯示 `Posted on`。若要記錄更新日期並顯示 `Updated on`，使用以下格式：
+心得頁封面下方依序顯示副標、書籍資料和日期。若要顯示「作者：宮部美幸 ｜ 譯者：張秋明 ｜ 出版社：臉譜出版」及「Posted on 2023-10-09 · Updated on 2024-02-15」，請在 Markdown 檔案最上方填寫：
 
 ```yaml
+---
+title: "模仿犯"
+book_author: "宮部美幸"
+book_translator: "張秋明"
+book_publisher: "臉譜出版"
+finished: 2023-10-08
 date:
-  created: 2022-09-10
-  updated: 2026-12-14
+  created: 2023-10-09
+  updated: 2024-02-15
+categories:
+  - Reading Reflections
+slug: copycat-killer
+---
 ```
+
+`book_author`、`book_translator`、`book_publisher` 分別對應作者、譯者、出版社，畫面上的「｜」會自動加上，不必寫進 YAML。這三個欄位都可選填；沒有譯者就省略 `book_translator`。`finished` 是閱讀完成日，供書櫃排序使用，不會顯示在心得頁；省略時書櫃改用發佈日期排序。`date.created` 對應 `Posted on`，`date.updated` 對應 `Updated on`，畫面日期統一使用 `YYYY-MM-DD`。沒有更新日期或更新日期與發佈日期相同時，只顯示 `Posted on`；只需發佈日期時，可寫成 `date: 2023-10-09`。
 
 把要遮住的句子放在防雷按鈕內。讀者點文字即可顯示，再點一次會重新遮住。長段落可分成多個按鈕，各自換行。
 
