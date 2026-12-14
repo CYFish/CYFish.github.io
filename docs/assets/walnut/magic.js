@@ -14,6 +14,7 @@ const autoPlay = document.getElementById("walnut-auto"),
   canvas = document.getElementById("walnut-magic"),
   localCtx = canvas.getContext("2d");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const localDuration = 1.9;
 autoPlay.checked = !reduced.matches && recall("walnut.auto") !== "false";
 let trailTimer,
   trailFrame,
@@ -43,45 +44,37 @@ function clearTimers() {
   clearTimeout(trailTimer);
   clearTimeout(localTimer);
 }
-function scheduleMagic(first = false) {
+function canPlayMagic() {
+  return active && autoPlay.checked && !document.hidden;
+}
+function scheduleTrail() {
+  if (!canPlayMagic()) return;
+  trailTimer = setTimeout(
+    () => {
+      if (!playTrail()) scheduleTrail();
+    },
+    3000 + Math.random() * 2000,
+  );
+}
+function scheduleMagic() {
   clearTimers();
-  if (!active || !autoPlay.checked || document.hidden) return;
-  function nextTrail() {
-    trailTimer = setTimeout(
-      () => {
-        if (!document.querySelector("dialog[open]")) playTrail();
-        nextTrail();
-      },
-      22000 + Math.random() * 22000,
-    );
-  }
+  if (!canPlayMagic()) return;
   function nextLocal() {
     localTimer = setTimeout(
       () => {
         playMagic(false);
         nextLocal();
       },
-      13000 + Math.random() * 11500,
+      2400 + Math.random() * 600,
     );
   }
-  if (first) {
-    trailTimer = setTimeout(() => {
-      if (!document.querySelector("dialog[open]")) playTrail();
-      nextTrail();
-    }, 3300);
-    localTimer = setTimeout(() => {
-      playMagic(false);
-      nextLocal();
-    }, 10100);
-  } else {
-    nextTrail();
-    nextLocal();
-  }
+  scheduleTrail();
+  nextLocal();
 }
 autoPlay.onchange = () => {
   remember("walnut.auto", autoPlay.checked);
   stopMagic();
-  scheduleMagic(true);
+  scheduleMagic();
 };
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
@@ -89,7 +82,11 @@ document.addEventListener("visibilitychange", () => {
     clearTimers();
   } else scheduleMagic();
 });
-window.addEventListener("resize", stopMagic);
+window.addEventListener("resize", () => {
+  const trailWasPlaying = trailFrame !== undefined;
+  stopMagic();
+  if (trailWasPlaying) scheduleTrail();
+});
 function glow(x, y, r, c, a, ctx = localCtx) {
   if (a <= 0) return;
   ctx.globalAlpha = Math.min(1, a);
@@ -151,11 +148,13 @@ function playMagic(manual) {
   let start = performance.now();
   playing = true;
   function render(now) {
-    let t = (now - start) / 1000;
-    if (t > 4.3 || !img.isConnected) {
+    const elapsed = (now - start) / 1000;
+    if (elapsed > localDuration || !img.isConnected) {
       stopLocal();
       return;
     }
+    // Keep the existing animation phases within the shorter playback time.
+    const t = elapsed * (4.3 / localDuration);
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     let { x, y, width: w, height: h } = img.getBoundingClientRect(),
       s = Math.max(0.7, w / 150),
@@ -241,6 +240,7 @@ const trail = document.getElementById("walnut-trail"),
   pen = trail.getContext("2d");
 function stopTrail() {
   cancelAnimationFrame(trailFrame);
+  trailFrame = undefined;
   pen.clearRect(0, 0, trail.width, trail.height);
 }
 // Sample by arc length so the comet never stalls at a turn.
@@ -271,23 +271,18 @@ function ribbon(width, height, rows) {
     return [0, 1].map((i) => pts[lo][i] * (1 - f) + pts[hi][i] * f);
   };
 }
-function playTrail(manual = false) {
+function playTrail() {
   const shelf = document.getElementById("walnut-shelves"),
     rows = shelf.children.length;
   const rect = shelf.getBoundingClientRect();
   if (
     !rows ||
     !rect.width ||
-    (!manual && (rect.top >= innerHeight || rect.bottom <= 0))
+    rect.top >= innerHeight ||
+    rect.bottom <= 0 ||
+    document.querySelector("dialog[open]")
   )
-    return;
-  if (
-    manual &&
-    rect.height < innerHeight &&
-    (rect.bottom > innerHeight || rect.top < 0)
-  )
-    shelf.scrollIntoView({ block: "center", behavior: "instant" });
-  stopTrail();
+    return false;
   const scale = Math.min(devicePixelRatio, 2),
     s = Math.max(0.7, Math.min(1.28, rect.width / 680));
   trail.width = innerWidth * scale;
@@ -296,11 +291,12 @@ function playTrail(manual = false) {
   trail.style.height = innerHeight + "px";
   pen.setTransform(scale, 0, 0, scale, 0, 0);
   pen.globalCompositeOperation = "lighter";
-  const secondsPerRow = 1,
-    duration = secondsPerRow * rows,
-    pt = ribbon(rect.width, rect.height, rows);
-  const dust = Array.from({ length: rows * 210 }, (_, i) => [
-    (i + Math.random()) / 210,
+  const duration = rows;
+  const particleTail = 0.9;
+  const particlesPerSecond = 210;
+  const pt = ribbon(rect.width, rect.height, rows);
+  const dust = Array.from({ length: duration * particlesPerSecond }, (_, i) => [
+    (i + Math.random()) / particlesPerSecond,
     Math.random() - 0.5,
     Math.random(),
     Math.random(),
@@ -308,8 +304,9 @@ function playTrail(manual = false) {
   const start = performance.now();
   function render(now) {
     const t = (now - start) / 1000;
-    if (t > duration + 1.55) {
+    if (t >= duration + particleTail) {
       stopTrail();
+      scheduleTrail();
       return;
     }
     const box = shelf.getBoundingClientRect();
@@ -335,9 +332,11 @@ function playTrail(manual = false) {
       glow(...p, 8 * s, "#ffc972", a * 0.19, pen);
     }
     if (t < duration) star(...pt(t / duration), 9 * s, "#ffcf79", fade(t), pen);
-    for (let [step, v, r, z] of dust) {
-      const birth = step * secondsPerRow,
-        age = (t - birth) / (0.64 + 0.86 * z);
+    const firstParticle = Math.max(0, Math.floor((t - particleTail) * particlesPerSecond));
+    const endParticle = Math.min(dust.length, Math.ceil(t * particlesPerSecond));
+    for (let i = firstParticle; i < endParticle; i++) {
+      const [birth, v, r, z] = dust[i];
+      const age = (t - birth) / (0.4 + (particleTail - 0.4) * z);
       if (age < 0 || age > 1) continue;
       let [px, py] = pt(birth / duration),
         a =
@@ -357,6 +356,7 @@ function playTrail(manual = false) {
     trailFrame = requestAnimationFrame(render);
   }
   trailFrame = requestAnimationFrame(render);
+  return true;
 }
 let active = false;
 export function setActive(enabled) {
@@ -364,7 +364,7 @@ export function setActive(enabled) {
   active = enabled;
   clearTimers();
   stopMagic();
-  if (active) scheduleMagic(true);
+  if (active) scheduleMagic();
 }
 reduced.onchange = () => {
   if (reduced.matches) {
