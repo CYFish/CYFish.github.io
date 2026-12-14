@@ -1,5 +1,6 @@
 """Check the generated site without contacting external websites."""
 
+from collections import Counter
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -25,8 +26,12 @@ class LocalReferences(HTMLParser):
         super().__init__()
         self.references = []
         self.ids = set()
+        self.spines = Counter()
 
     def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if tag == "a" and "data-spine" in data:
+            self.spines[data.get("href")] += 1
         for key, value in attrs:
             if key == "id" and value:
                 self.ids.add(value)
@@ -42,6 +47,7 @@ def check_site():
         raise SystemExit("Build the site first: uv run mkdocs build --strict")
 
     expected_urls = set()
+    expected_spines = Counter()
     for path in posts:
         meta = read_metadata(path)
         published = meta.get("date")
@@ -56,6 +62,8 @@ def check_site():
         if url in expected_urls:
             errors.append(f"Duplicate post URL: {url}")
         expected_urls.add(url)
+        if "Reading Reflections" in meta.get("categories", []) and not meta.get("draft"):
+            expected_spines[url.removeprefix("blog/")] = len(meta.get("volumes") or [None])
         if not SITE.joinpath(url, "index.html").is_file():
             errors.append(f"Missing published post: {url}")
 
@@ -65,6 +73,10 @@ def check_site():
         parser = LocalReferences()
         parser.feed(page.read_text(encoding="utf-8"))
         html_info[page.resolve()] = parser
+
+    shelf = html_info[(SITE / "blog/index.html").resolve()].spines
+    if shelf != expected_spines:
+        errors.append(f"Bookshelf links missing {expected_spines - shelf}, unexpected {shelf - expected_spines}")
 
     for page in html_files:
         parser = html_info[page.resolve()]

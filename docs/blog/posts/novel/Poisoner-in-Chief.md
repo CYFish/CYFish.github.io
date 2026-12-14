@@ -5,6 +5,7 @@ categories:
   - "Reading Reflections"
 tags:
   - "報導文學"
+shelf: 報導文學
 slug: poisoner-in-chief
 ---
 

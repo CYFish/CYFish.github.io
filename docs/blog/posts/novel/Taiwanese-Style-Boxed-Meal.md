@@ -5,6 +5,10 @@ categories:
   - "Reading Reflections"
 tags:
   - "食譜"
+shelf: 其他
+volumes:
+  - title: 台味便當
+    spine: taiwanese-style-boxed-meal-1
 slug: taiwanese-style-boxed-meal
 ---
 

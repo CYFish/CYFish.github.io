@@ -5,6 +5,10 @@ categories:
   - "Reading Reflections"
 tags:
   - "社會議題"
+shelf: 報導文學
+volumes:
+  - title: 真相製造
+    spine: reality-is-business-1
 slug: reality-is-business
 ---
 

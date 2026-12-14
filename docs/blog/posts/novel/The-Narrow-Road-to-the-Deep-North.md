@@ -5,6 +5,7 @@ categories:
   - "Reading Reflections"
 tags:
   - "翻譯文學"
+shelf: 小說
 slug: the-narrow-road-to-the-deep-north
 ---
 

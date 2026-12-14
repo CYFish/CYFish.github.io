@@ -5,6 +5,10 @@ categories:
   - "Reading Reflections"
 tags:
   - "散文"
+shelf: 散文
+volumes:
+  - title: 俗女養成記
+    spine: the-making-of-an-ordinary-woman-1
 slug: the-making-of-an-ordinary-woman
 ---
 

@@ -211,3 +211,25 @@ uv run python scripts/check_site.py
 - `pre-mkdocs-site-20261212`：遷移前已發布的 HTML。
 
 需要暫時恢復舊網站時，從 `pre-mkdocs-site-20261212` 建立 `legacy-site` 分支並推送，再將 Pages 來源改為 **Deploy from a branch → legacy-site → /(root)**。同時停用新的發布 workflow，避免後續推送再次覆蓋。
+
+## 閱讀心得書櫃
+
+進入 `/blog/` 後可從「最新文章」切換至「書櫃」，或直接開啟 `/blog/#bookshelf`。未啟用 JavaScript 時仍能瀏覽原有列表。書櫃從 Material 的完整文章集合產生，收錄分類包含 `Reading Reflections` 的已發布心得。每冊都連到原文。
+
+在文章開頭的 YAML 加入以下選填欄位。以同一篇心得涵蓋兩冊的《模仿犯》為例，日期僅示範格式。
+
+```yaml
+shelf: 小說
+finished: 2023-10-08
+volumes:
+  - title: 模仿犯（上）
+    spine: copycat-killer-1
+  - title: 模仿犯（下）
+    spine: copycat-killer-2
+```
+
+- `shelf` 決定書架分層，順序為小說、散文、報導文學、其他、待分類。留空或省略時歸入待分類。原有 categories 和 tags 不受影響。
+- `finished` 填閱讀完成日，從舊到新排列。沒有日期時使用文章發布日期。請勿為了排序修改 date 或 slug，以免改變網址。
+- 單冊可省略 `volumes`，會擷取文章標題中「──」之前的書名。套書依清單順序顯示。沒有對應圖檔時省略 `spine`，書背會使用書名和預設裝幀。
+- 實體書背圖集位於 `docs/assets/walnut/books.webp`，對應鍵、切片與比例定義在同目錄的 `shelf.js`。新增圖片時請同步更新對照表。
+- 擺飾依藏書來源路徑及冊序固定排列。相同藏書與相同版面會得到相同結果。關閉魔法效果的偏好保存在瀏覽器中，系統偏好減少動態時預設關閉。

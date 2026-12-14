@@ -5,6 +5,7 @@ categories:
   - "Reading Reflections"
 tags:
   - "原創小說"
+shelf: 小說
 slug: there-is-a-cafe
 ---
 

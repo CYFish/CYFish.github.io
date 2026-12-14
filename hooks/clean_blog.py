@@ -44,3 +44,27 @@ def on_env(env, **kwargs):
     env.filters["clean_summary"] = clean_summary
     env.filters["clean_body"] = clean_body
     return env
+
+
+# Material's page.posts contains the full view, before pagination.
+def on_page_context(context, page, **kwargs):
+    if page.url != "blog/":
+        return
+    books = []
+    for post in page.posts:
+        if "Reading Reflections" not in post.config.categories or post.config.draft:
+            continue
+        meta = post.meta
+        title = meta["title"].split("──")[0].strip("《》")
+        finished = meta.get("finished") or post.config.date.created
+        volumes = meta.get("volumes") or [{"title": title}]
+        for number, volume in enumerate(volumes):
+            books.append({
+                "key": f"{post.file.src_uri}#{number}",
+                "section": meta.get("shelf") or "待分類",
+                "title": volume["title"],
+                "spine": volume.get("spine", ""),
+                "url": post.url,
+                "order": (str(finished), post.url, number),
+            })
+    context["shelf_books"] = sorted(books, key=lambda book: book["order"])

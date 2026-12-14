@@ -5,6 +5,7 @@ categories:
   - "Reading Reflections"
 tags:
   - "文學小說"
+shelf: 小說
 slug: lie
 ---
 

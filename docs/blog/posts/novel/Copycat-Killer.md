@@ -5,6 +5,12 @@ categories:
   - "Reading Reflections"
 tags:
   - "推理／犯罪小說"
+shelf: 小說
+volumes:
+  - title: 模仿犯（上）
+    spine: copycat-killer-1
+  - title: 模仿犯（下）
+    spine: copycat-killer-2
 slug: copycat-killer
 ---
 

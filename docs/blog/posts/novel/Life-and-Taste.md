@@ -5,6 +5,7 @@ categories:
   - "Reading Reflections"
 tags:
   - "飲食生活"
+shelf: 散文
 slug: life-and-taste
 ---
 

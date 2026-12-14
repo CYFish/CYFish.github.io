@@ -1,0 +1,275 @@
+.walnut {
+  container-type: inline-size;
+  width: 100%;
+  isolation: isolate;
+}
+.walnut * {
+  box-sizing: border-box;
+}
+.walnut .crown,
+.walnut .foot {
+  background: center/100% 100% no-repeat;
+}
+.walnut .crown {
+  aspect-ratio: 1520/87;
+  background-image: url(assets/cornice.webp);
+  clip-path: polygon(
+    0.1% 1%,
+    99.9% 1%,
+    99.9% 14%,
+    99.4% 22%,
+    99.25% 38%,
+    98.6% 52%,
+    98.4% 84%,
+    98.75% 89%,
+    98.3% 100%,
+    1.7% 100%,
+    1.25% 89%,
+    1.6% 84%,
+    1.4% 52%,
+    0.75% 38%,
+    0.6% 22%,
+    0.1% 14%
+  );
+}
+.walnut .foot {
+  aspect-ratio: 1520/74;
+  background-image: url(assets/base.webp);
+  clip-path: polygon(
+    1.7% 0,
+    98.3% 0,
+    98.75% 10%,
+    98.75% 18%,
+    99.3% 38%,
+    99.3% 100%,
+    0.7% 100%,
+    0.7% 38%,
+    1.25% 18%,
+    1.25% 10%
+  );
+}
+.walnut .frame {
+  position: relative;
+  margin-inline: 1.71053%;
+  padding-inline: 3.48684%;
+  background: #412312 url(assets/grain.webp) center top / 100% auto repeat-y;
+  background-origin: content-box;
+}
+.walnut .frame:before,
+.walnut .frame:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3.61035%;
+  pointer-events: none;
+  --cap: url(assets/left-top.webp);
+  --end: url(assets/left-end.webp);
+  --shaft: url(assets/left.webp);
+  background:
+    linear-gradient(
+      to bottom,
+      #16080038,
+      transparent 6cqw,
+      transparent calc(100% - 4cqw),
+      #17060026
+    ),
+    var(--cap) top / 100% auto no-repeat,
+    var(--end) bottom / 100% auto no-repeat,
+    var(--shaft) center 3.882cqw / 100% auto repeat-y;
+}
+.walnut .frame:after {
+  left: auto;
+  right: 0;
+  --cap: url(assets/right-top.webp);
+  --end: url(assets/right-end.webp);
+  --shaft: url(assets/right.webp);
+}
+.walnut .bay {
+  position: relative;
+  height: clamp(195px, 23.95cqw, 340px);
+  background:
+    linear-gradient(180deg, #1a0904bb, #1a090431 17%, #1a090414 72%, #1a090451),
+    linear-gradient(
+      90deg,
+      #180901ba,
+      transparent 8%,
+      transparent 92%,
+      #180901ba
+    );
+  box-shadow:
+    inset 0 4px 8px #2209005e,
+    inset 0 -1px 3px #17080477;
+}
+.walnut .deck {
+  height: max(7px, 0.921cqw);
+  background: url(assets/deck.webp) center/100% 100%;
+}
+.walnut .lip {
+  height: max(26px, 2.303cqw);
+  background: url(assets/lip.webp) center/100% 100%;
+  color: #ffe1a0;
+  font:
+    500 clamp(14px, 1.55cqw, 24px) Georgia,
+    "Songti TC",
+    serif;
+  text-shadow: 0 1px 2px #301501;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 2px 2% 0;
+}
+.walnut .lip span {
+  font-size: 0.9em;
+}
+@container (max-width:550px) {
+  .walnut .crown {
+    height: 36px;
+    aspect-ratio: auto;
+  }
+  .walnut .foot {
+    height: 26px;
+    aspect-ratio: auto;
+  }
+}
+#walnut-switch:not([hidden]),
+#walnut-library .shelf-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font:
+    600 16px "Noto Serif TC",
+    serif;
+  color: #554431;
+  margin: 0 auto 24px;
+}
+#walnut-switch button {
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  min-width: 110px;
+  padding: 10px 16px;
+  border-bottom: 2px solid #d9cdb7;
+}
+#walnut-switch button[aria-pressed="true"] {
+  color: #17483d;
+  border-color: #17483d;
+}
+#walnut-switch button:focus-visible {
+  outline: 2px solid #915517;
+}
+#walnut-library .shelf-tools {
+  font-size: 14px;
+  justify-content: space-between;
+  margin: 0 2% 12px;
+}
+#walnut-library input {
+  appearance: auto;
+  accent-color: #21483d;
+  vertical-align: middle;
+}
+#walnut-library canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+#walnut-library .bay {
+  height: 24cqw;
+}
+.walnut .lip {
+  justify-content: center;
+  letter-spacing: 0.1em;
+}
+.walnut .lip span {
+  font-size: 0.84em;
+}
+.walnut .spine,
+.walnut .prop {
+  position: absolute;
+  bottom: -0.45cqw;
+  filter: drop-shadow(0.36cqw -0.1cqw 0.38cqw #16080199);
+}
+.walnut .spine {
+  background-image: url(books.webp);
+  background-size: var(--sz) 181.54%;
+  background-position: var(--pos) 96.22%;
+  border-radius: 0.26cqw;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.walnut .spine:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #10030095,
+    #fff2cc33 15%,
+    transparent 42%,
+    #19050024 76%,
+    #11040099
+  );
+  border-radius: inherit;
+}
+.walnut .spine:is(:hover, :focus-visible) {
+  transform: translateY(-1.1cqw);
+  z-index: 1;
+  filter: brightness(1.1);
+}
+.walnut .spine:focus-visible {
+  outline: 2px solid #f9d886;
+  outline-offset: 1px;
+}
+.walnut .bound {
+  background:
+    linear-gradient(
+      transparent 6%,
+      #cfa863 6% 6.6%,
+      transparent 6.6% 8%,
+      #cfa863 8% 8.5%,
+      transparent 8.5% 91%,
+      #cfa863 91% 92%,
+      transparent 92%
+    ),
+    var(--cloth);
+  color: #fce7bb;
+  font:
+    600 1.62cqw/1.1 "Noto Serif TC",
+    serif;
+}
+.walnut .bound span {
+  writing-mode: vertical-rl;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  max-height: 76%;
+  letter-spacing: 0.1em;
+}
+.walnut .prop {
+  bottom: -0.62cqw;
+  pointer-events: none;
+}
+.walnut .prop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+}
+@container (max-width:560px) {
+  #walnut-library .bay {
+    height: 37cqw;
+  }
+  .walnut .bound {
+    font-size: 2.65cqw;
+  }
+  .walnut .lip {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walnut .spine {
+    transition: none;
+  }
+}

@@ -2,6 +2,7 @@
 
 {% block container %}
   <div class="md-content" data-md-component="content">
+    {% if shelf_books %}{% include "partials/bookshelf.html" %}{% endif %}
     <section class="clean-list" aria-label="文章列表">
       {% for post in posts %}
         {% include "partials/clean-post.html" %}

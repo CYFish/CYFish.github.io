@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="{{ 'assets/walnut/shelf.css' | url }}">
+<div id="walnut-switch" hidden role="group" aria-label="瀏覽方式">
+  <button type="button" aria-pressed="true">最新文章</button>
+  <button type="button" aria-pressed="false" aria-controls="walnut-library">書櫃</button>
+</div>
+<section id="walnut-library" hidden aria-label="閱讀心得書櫃">
+  <div class="shelf-tools">
+    <span>藏書 {{ shelf_books | length }} 冊</span>
+    <label><input type="checkbox" id="walnut-auto"> 魔法效果</label>
+  </div>
+  <div class="walnut">
+    <div class="crown"></div>
+    <div id="walnut-shelves" class="frame">
+      {% for book in shelf_books %}
+        <a href="{{ book.url | url }}" data-key="{{ book.key | e }}"
+           data-section="{{ book.section | e }}" data-spine="{{ book.spine | e }}"
+           title="{{ book.title | e }}">{{ book.title | e }}</a>
+      {% endfor %}
+    </div>
+    <div class="foot"></div>
+  </div>
+  <canvas id="walnut-magic" aria-hidden="true"></canvas>
+  <canvas id="walnut-trail" aria-hidden="true"></canvas>
+</section>
+<script type="module" src="{{ 'assets/walnut/shelf.js' | url }}"></script>

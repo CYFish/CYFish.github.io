@@ -5,6 +5,10 @@ categories:
   - "Reading Reflections"
 tags:
   - "報導文學"
+shelf: 報導文學
+volumes:
+  - title: 吃佛
+    spine: eat-the-buddha-1
 slug: eat-the-buddha
 ---
 

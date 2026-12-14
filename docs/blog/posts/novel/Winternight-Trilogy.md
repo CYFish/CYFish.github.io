@@ -5,6 +5,14 @@ categories:
   - "Reading Reflections"
 tags:
   - "奇幻小說"
+shelf: 小說
+volumes:
+  - title: 熊與夜鶯
+    spine: winternight-trilogy-1
+  - title: 少女與魔馬
+    spine: winternight-trilogy-2
+  - title: 重生的女巫
+    spine: winternight-trilogy-3
 slug: winternight-trilogy
 ---
 
