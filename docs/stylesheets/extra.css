@@ -92,10 +92,11 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   padding: 12px 24px;
   gap: 24px;
 }
-.clean-brand, .intro-header h1 { font-family: var(--reading-serif); }
-.clean-brand { flex: 1; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.intro-header h1 { font-family: var(--reading-serif); }
+.clean-brand { display: flex; align-items: center; flex: 1; min-height: 44px; }
+.clean-brand svg { display: block; width: 21px; height: 21px; fill: currentColor; }
 .clean-links { display: flex; align-items: center; gap: 26px; }
-.clean-links a { font-size: 16px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
+.clean-links a { font-size: 16px; font-weight: 400; letter-spacing: 1px; white-space: nowrap; }
 .clean-nav a:hover { color: rgba(255, 255, 255, .8); }
 .clean-nav .md-search { margin-left: 0; }
 .clean-nav .md-search__form { background-color: rgba(0, 0, 0, .18); }
@@ -215,7 +216,11 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 }
 .clean-post > a:hover h2, .clean-meta a:hover, .clean-browse a:hover,
 .clean-back a:hover, .md-typeset a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.clean-post .post-deck { margin: 0; color: var(--ink); font-size: 16px; font-weight: 500; }
+.clean-post .post-deck {
+  margin: 0;
+  color: var(--ink);
+  font: 500 20px/1.55 "Source Han Sans TC", var(--reading-sans);
+}
 .clean-summary {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -282,9 +287,9 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 
 }
 @media (max-width: 479px) {
-  .clean-nav__inner.md-header__inner { flex-wrap: wrap; gap: 4px 16px; padding: 12px 20px; }
-  .clean-brand { flex-basis: 100%; }
-  .clean-links { flex: 1; gap: 12px; }
+  .clean-nav__inner.md-header__inner { flex-wrap: wrap; gap: 4px 12px; padding: 12px 20px; }
+  .clean-brand { flex: 0 0 28px; }
+  .clean-links { flex: 0 1 auto; gap: 12px; margin-right: auto; }
   .intro-header__content { padding-top: 140px; }
   .intro-header h1 { font-size: 42px; }
   .intro-header--post h1 { font-size: 38px; }
@@ -298,22 +303,29 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   width: 44px;
   height: 44px;
   cursor: pointer;
-  font-size: 24px;
   color: inherit;
 }
 #theme-toggle:focus-visible { outline: 2px solid currentColor; }
+#theme-toggle svg { display: block; width: 20px; height: 20px; margin: auto; fill: currentColor; }
 #theme-toggle .theme-sun, #theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
 #theme-toggle[aria-pressed="true"] .theme-sun { display: inline; }
 
 .intro-header--post { margin-bottom: 0; }
 .intro-header--post .intro-header__content { padding-bottom: 32px; }
-.review-opening { padding: 26px 0; }
-.md-typeset .review-opening h2 { margin: 0 0 12px; font: 500 clamp(25px, 3.7vw, 33px)/1.55 var(--reading-serif); }
-.review-opening .book-facts, .review-dates { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-size: 16px; }
-.review-opening .book-facts div { display: flex; gap: 8px; }
+.review-opening { padding: 30px 0 28px; margin-bottom: 30px; border-bottom: 1px solid var(--divider); }
+.md-typeset .review-opening h2 { margin: 0 0 12px; font: 700 clamp(26px, 3.7vw, 34px)/1.5 var(--reading-serif); }
+.review-opening .book-facts, .review-dates { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0; }
+.review-opening .book-facts { color: color-mix(in srgb, var(--muted) 72%, var(--ink)); font-size: 16px; }
+.review-opening .book-facts div { display: inline-flex; white-space: nowrap; }
+.review-opening .book-facts div + div::before { content: "｜"; margin: 0 .45em; color: var(--muted); }
 .review-opening .book-facts :is(dt, dd) { margin: 0; }
-.review-opening dt, .review-dates { color: var(--muted); }
-.review-dates { margin-top: 6px; }
+.review-dates { color: var(--muted); font-size: 14px; }
+.review-dates span + span::before { content: "·"; margin: 0 .7em; }
+.review-dates { margin-top: 8px; }
+@media (max-width: 479px) {
+  .review-opening .book-facts, .review-dates { gap: 4px 14px; }
+  .review-opening .book-facts div + div::before, .review-dates span + span::before { display: none; }
+}
 /* Spoiler text keeps its line wrapping while it is concealed. */
 .md-typeset button.spoiler {
   display: inline;

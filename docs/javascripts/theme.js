@@ -15,6 +15,8 @@
     const button = document.getElementById("theme-toggle");
     if (button) {
       button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", dark ? "切換為淺色模式" : "切換為深色模式");
+      button.title = dark ? "切換為淺色模式" : "切換為深色模式";
       button.hidden = false;
     }
   }

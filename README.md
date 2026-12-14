@@ -1,6 +1,6 @@
 # 看完再說
 
-閱讀心得與生活記錄，使用 **MkDocs + Material** 產生網站，以 **uv** 管理 Python 環境。外觀以自訂模板重現原本 **Clean Blog** 的大圖封面、標題與單欄文章列表。
+閱讀心得與生活記錄，使用 **MkDocs + Material** 產生網站，以 **uv** 管理 Python 環境。自訂版型保留大圖封面與單欄文章列表，並提供互動書櫃、淺色／深色紙張質感閱讀模式，以及可點擊顯示的防雷文字。
 
 - 網站：<https://cyfish.github.io/>
 - `main` 保存原始碼；推送後由 GitHub Actions 自動建置與發布。
@@ -48,6 +48,7 @@ docs/
     posts/novel/              已完成的閱讀心得
     posts/travel/             已完成的遊記（需要時建立）
   images/                     圖片與 favicon
+  javascripts/                閱讀模式切換與防雷文字互動
   stylesheets/                Clean Blog 外觀與手機版樣式
   tags.md                     標籤索引
 drafts/                       未完成文章，不參與網站建置
@@ -93,7 +94,9 @@ slug: my-reading-notes
 
 ```markdown
 ---
-title: "我的閱讀心得"
+title: "《我的閱讀心得》"
+subtitle: "讀完後留在心裡的一句話"
+book_author: "作者姓名"
 date: 2026-12-12T16:30:00+08:00
 categories:
   - Reading Reflections
@@ -102,7 +105,7 @@ tags:
 slug: my-reading-notes
 ---
 
-# 我的閱讀心得
+# 《我的閱讀心得》
 
 這一段會顯示在文章列表，作為摘要。
 
@@ -111,7 +114,7 @@ slug: my-reading-notes
 這裡開始是其餘正文。
 ```
 
-`title` 與正文標題請保持一致。分類、標籤使用 YAML 清單；文字包含冒號時，使用引號包住整段。
+`title` 與正文標題請保持一致。閱讀心得的書名可用《》包住，封面上會自動去掉書名號；選填的 `subtitle` 顯示在文章列表與心得頁封面下方。分類、標籤使用 YAML 清單；文字包含冒號時，使用引號包住整段。
 
 `slug` 使用小寫英文、數字與連字號，例如 `copycat-killer`。同一天的文章不能使用相同 slug。
 
@@ -180,7 +183,7 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 
 封面使用 `docs/images/blog-cover.png`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
 
-文章頁的標題顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。頁尾提供分類與歷年文章，也可以用搜尋和標籤找文章。
+文章頁的書名顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。頁尾提供分類與歷年文章，也可以用搜尋和標籤找文章。頂部房子圖示返回首頁，月亮圖示切換至深色模式，太陽圖示切換至淺色模式；選擇會保存在瀏覽器中，未選擇時跟隨系統設定。兩種模式都有細微紙張質感。
 
 ### 套件更新
 
@@ -248,7 +251,7 @@ uv run --no-project --with fonttools --with pyyaml python scripts/subset_handwri
 
 ### 心得頁首與防雷段落
 
-書籍資料可填在文章 front matter 的 `book_author`、`book_translator`、`book_publisher`。選填的欄位留空就會略過。若要同時顯示發佈與更新日期，使用以下格式：
+心得頁封面下方依序顯示副標、書籍資料和日期。書籍資料可填在文章 front matter 的 `book_author`、`book_translator`、`book_publisher`；未填的欄位會略過。畫面日期統一使用 `YYYY-MM-DD`，沒有更新日期或更新日期與發佈日期相同時，只顯示 `Posted on`。若要記錄更新日期並顯示 `Updated on`，使用以下格式：
 
 ```yaml
 date:

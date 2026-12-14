@@ -12,14 +12,13 @@
 {% block header %}
   <header class="md-header clean-nav" data-md-component="header">
     <nav class="md-header__inner clean-nav__inner" aria-label="主要導覽">
-      <a class="clean-brand" href="{{ 'blog/' | url }}">{{ config.site_name }}</a>
+      <a class="clean-brand" href="{{ 'blog/' | url }}" aria-label="首頁" title="首頁">{% include ".icons/fontawesome/solid/house.svg" %}</a>
       <div class="clean-links">
-        <a href="{{ 'blog/' | url }}">首頁</a>
         <a href="{{ 'blog/' | url }}#archives">歷年文章</a>
         <a href="{{ 'tags/' | url }}">標籤</a>
       </div>
-      <button type="button" id="theme-toggle" aria-label="深色模式" title="深色模式" aria-pressed="false" hidden>
-        <span aria-hidden="true" class="theme-moon">☾</span><span aria-hidden="true" class="theme-sun">☀</span>
+      <button type="button" id="theme-toggle" aria-label="切換為深色模式" title="切換為深色模式" aria-pressed="false" hidden>
+        <span aria-hidden="true" class="theme-sun">{% include ".icons/fontawesome/regular/sun.svg" %}</span><span aria-hidden="true" class="theme-moon">{% include ".icons/fontawesome/solid/moon.svg" %}</span>
       </button>
       {% if 'material/search' in config.plugins %}
         <label class="md-header__button md-icon clean-search-trigger" for="__search" aria-label="搜尋文章">
