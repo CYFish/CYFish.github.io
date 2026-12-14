@@ -5,6 +5,7 @@ book_author: "Anne Frank"
 book_translator: "呂玉嬋"
 book_publisher: "皇冠文化有限公司"
 isbn: "9789573330097"
+word_count: 160625  # https://readmoo.com/book/210099823000101
 finished: 2020-12-23
 date:
   created: 2020-12-23

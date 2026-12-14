@@ -6,6 +6,7 @@ book_translator: "朱怡康"
 book_publisher: "行路"
 isbn: "9789869891387"
 eisbn: "9789860612905"
+word_count: 198368  # https://readmoo.com/book/210177759000101
 finished: 2021-06-13
 date:
   created: 2021-06-30

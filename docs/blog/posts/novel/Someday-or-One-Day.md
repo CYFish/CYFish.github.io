@@ -4,6 +4,7 @@ subtitle: "如果改變不是為了自己，那其實所有改變都沒有任何
 book_author: "三鳳製作、福斯傳媒集團"
 book_publisher: "水靈文創"
 isbn: "9789869811750"
+word_count: 138553  # https://readmoo.com/book/210133784000101
 finished: 2021-02-03
 date:
   created: 2021-02-03

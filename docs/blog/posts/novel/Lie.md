@@ -5,6 +5,7 @@ book_author: "金琸桓 (김탁환)"
 book_translator: "胡椒筒"
 book_publisher: "時報出版"
 isbn: "9789571371290"
+word_count: 149751  # https://readmoo.com/book/210075706000101
 finished: 2021-07-16
 date:
   created: 2021-07-16

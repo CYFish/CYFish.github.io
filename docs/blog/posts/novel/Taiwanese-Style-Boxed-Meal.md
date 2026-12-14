@@ -3,6 +3,7 @@ title: "台味便當"
 subtitle: "每一道菜色後面代表的是一個怎麼樣的故事？"
 book_author: "不務正業男子 Ayo"
 book_publisher: "高寶"
+page_count: 280  # https://readmoo.com/book/210110370000101
 finished: 2021-07-14
 date:
   created: 2021-07-14
@@ -12,9 +13,6 @@ tags:
   - "食譜"
 shelf: 其他
 book_cover: images/novel/Taiwanese-Style-Boxed-Meal/cover.jpg
-volumes:
-  - title: 台味便當
-    spine: taiwanese-style-boxed-meal
 slug: taiwanese-style-boxed-meal
 ---
 

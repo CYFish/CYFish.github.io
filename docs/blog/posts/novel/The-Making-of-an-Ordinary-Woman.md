@@ -4,6 +4,7 @@ subtitle: "承認自己已經成為一個足夠好的人"
 book_author: "江鵝"
 book_publisher: "大塊文化"
 isbn: "9789862136829"
+word_count: 51172  # https://readmoo.com/book/210105588000101
 finished: 2021-07-14
 date: 2022-09-10T22:35:00+08:00
 categories:

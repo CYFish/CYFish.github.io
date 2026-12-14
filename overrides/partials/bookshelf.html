@@ -15,6 +15,8 @@
       {% for book in shelf_books %}
         <a href="{{ book.url | url }}" data-key="{{ book.key | e }}"
            data-section="{{ book.section | e }}" data-spine="{{ book.spine | e }}"
+           {% if book.word_count %}data-word-count="{{ book.word_count | e }}"{% endif %}
+           {% if book.page_count %}data-page-count="{{ book.page_count | e }}"{% endif %}
            data-author="{{ book.author | e }}" data-genre="{{ book.genre | e }}"
            data-date="{{ book.published }}" data-series="{{ book.series | e }}"
            data-subtitle="{{ book.subtitle | e }}"

@@ -17,16 +17,16 @@ for (const book of books)
   if (!sections.has(book.dataset.section))
     sections.set(book.dataset.section, "");
 // The sprite's lower row contains 48-pixel cells with different spine widths.
+const spriteWidth = 440;
 const spines = {
-  "copycat-killer-1": [0, 44, 20.4],
-  "copycat-killer-2": [1, 40, 20.4],
-  "the-making-of-an-ordinary-woman": [2, 24, 17.8],
-  "winternight-trilogy-1": [3, 40, 19],
-  "winternight-trilogy-2": [4, 39, 19],
-  "winternight-trilogy-3": [5, 36, 19],
-  "eat-the-buddha": [6, 44, 20],
-  "reality-is-business": [7, 28, 19.2],
-  "taiwanese-style-boxed-meal": [9, 28, 17.8],
+  "copycat-killer-1": [0, 44],
+  "copycat-killer-2": [1, 40],
+  "the-making-of-an-ordinary-woman": [2, 24],
+  "winternight-trilogy-1": [3, 40],
+  "winternight-trilogy-2": [4, 39],
+  "winternight-trilogy-3": [5, 36],
+  "eat-the-buddha": [6, 44],
+  "reality-is-business": [7, 28],
 };
 const colors = [
   "#5b2930",
@@ -68,18 +68,30 @@ function hash(key) {
     value = Math.imul(value ^ char.codePointAt(0), 16777619);
   return value >>> 0;
 }
+function boundSpineWidth({ wordCount, pageCount }) {
+  const words = Number(wordCount);
+  const pages = Number(pageCount);
+  let ratio = 1;
+  if (Number.isSafeInteger(words) && words > 0) {
+    ratio = words / 100000;
+  } else if (Number.isSafeInteger(pages) && pages > 0) {
+    ratio = pages / 250;
+  }
+  // Each doubling adds the same width, within the range that fits the shelf.
+  return Math.min(55, Math.max(28, 39 + 5 * Math.log2(ratio)));
+}
 function layout(compact) {
   const rows = [];
+  const height = 19 * (compact ? 1.65 : 1);
   for (const [name, en] of sections) {
     let row;
     for (const book of books) {
       if (book.dataset.section !== name) continue;
       const id = hash(book.dataset.key);
-      const [cell, w, height] = Object.hasOwn(spines, book.dataset.spine)
+      const [cell, w] = Object.hasOwn(spines, book.dataset.spine)
         ? spines[book.dataset.spine]
-        : [-1, 37 + (id % 6), 18 + (id % 3)];
-      const h = height * (compact ? 1.65 : 1),
-        width = (h * w) / 200 / 0.896;
+        : [-1, boundSpineWidth(book.dataset)];
+      const width = (height * w) / 200 / 0.896;
       if (!row || row.used + width > 99.8) {
         row = { name, en, used: 0, books: [], items: [] };
         rows.push(row);
@@ -87,13 +99,13 @@ function layout(compact) {
       book.className = "spine";
       book.setAttribute("aria-label", book.dataset.title);
       book.style.cssText =
-        "left:" + row.used + "%;width:" + width + "%;height:" + h + "cqw";
+        "left:" + row.used + "%;width:" + width + "%;height:" + height + "cqw";
       book.replaceChildren();
       if (cell >= 0) {
-        book.style.setProperty("--sz", 49600 / w + "%");
+        book.style.setProperty("--sz", (spriteWidth * 100) / w + "%");
         book.style.setProperty(
           "--pos",
-          ((8 + cell * 48) * 100) / (496 - w) + "%",
+          ((8 + cell * 48) * 100) / (spriteWidth - w) + "%",
         );
       } else {
         book.classList.add("bound");

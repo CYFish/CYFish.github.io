@@ -16,12 +16,15 @@ shelf: 小說
 volumes:
   - title: 熊與夜鶯
     spine: winternight-trilogy-1
+    word_count: 157648 # https://readmoo.com/book/210167974000101
     cover: images/novel/Winternight-Trilogy/cover-1.jpeg
   - title: 少女與魔馬
     spine: winternight-trilogy-2
+    word_count: 178485 # https://readmoo.com/book/210167973000101
     cover: images/novel/Winternight-Trilogy/cover-2.jpeg
   - title: 重生的女巫
     spine: winternight-trilogy-3
+    word_count: 197418 # https://readmoo.com/book/210167975000101
     cover: images/novel/Winternight-Trilogy/cover-3.jpeg
 slug: winternight-trilogy
 ---

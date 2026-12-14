@@ -15,9 +15,11 @@ shelf: 小說
 volumes:
   - title: 模仿犯（上卷：事件之卷）
     spine: copycat-killer-1
+    word_count: 352164  # https://readmoo.com/book/210247217000101
     cover: images/novel/Copycat-Killer/cover-1.jpg
   - title: 模仿犯（下卷：解決之卷）
     spine: copycat-killer-2
+    word_count: 401091  # https://readmoo.com/book/210247218000101
     cover: images/novel/Copycat-Killer/cover-2.jpg
 slug: copycat-killer
 ---

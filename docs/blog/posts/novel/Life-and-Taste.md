@@ -5,6 +5,7 @@ book_author: "辰巳芳子"
 book_translator: "陳心慧"
 book_publisher: "積木文化"
 isbn: "9789864592074"
+word_count: 52031  # https://readmoo.com/book/210118498000101
 finished: 2021-07-15
 date:
   created: 2021-07-15

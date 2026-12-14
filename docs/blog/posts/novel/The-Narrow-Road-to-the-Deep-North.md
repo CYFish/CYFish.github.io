@@ -5,6 +5,7 @@ book_author: "理查．費納根 (Richard Flanagan)"
 book_translator: "何穎怡"
 book_publisher: "時報出版"
 isbn: "9789571368801"
+page_count: 392
 date:
   created: 2018-11-18
 categories:

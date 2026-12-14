@@ -5,6 +5,7 @@ book_author: "劉致昕"
 book_publisher: "春山出版"
 isbn: "9789860659788"
 eisbn: "9789860670608"
+word_count: 174056  # https://readmoo.com/book/210186312000101
 finished: 2021-10-16
 date:
   created: 2021-10-16

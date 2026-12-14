@@ -63,12 +63,15 @@ def on_page_context(context, page, **kwargs):
         title = meta["title"]
         finished = meta.get("finished") or post.config.date.created
         volumes = meta.get("volumes") or [{"title": title}]
+        single_book = meta if len(volumes) == 1 else {}
         for number, volume in enumerate(volumes):
             books.append({
                 "key": f"{post.file.src_uri}#{number}",
                 "section": meta.get("shelf") or "待分類",
                 "title": volume["title"],
                 "spine": volume.get("spine", ""),
+                "word_count": volume.get("word_count") or single_book.get("word_count"),
+                "page_count": volume.get("page_count") or single_book.get("page_count"),
                 "subtitle": meta.get("subtitle") or "翻閱手札",
                 "author": meta.get("book_author", ""),
                 "cover": volume.get("cover") or meta.get("book_cover"),

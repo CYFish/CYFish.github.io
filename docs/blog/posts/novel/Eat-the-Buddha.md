@@ -6,6 +6,7 @@ book_translator: "洪慧芳"
 book_publisher: "麥田"
 isbn: "9786263100176"
 eisbn: "9786263100046"
+word_count: 157002  # https://readmoo.com/book/210185409000101
 finished: 2021-11-10
 date:
   created: 2022-02-03

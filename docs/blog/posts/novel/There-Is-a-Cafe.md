@@ -4,6 +4,7 @@ subtitle: "文青少女與文青中年男子（？）的相遇"
 book_author: "蝴蝶 Seba"
 book_publisher: "雅書堂文化"
 isbn: "9789866277702"
+word_count: 51974  # https://readmoo.com/book/210141216000101
 date:
   created: 2021-07-14
 categories:
