@@ -1,13 +1,17 @@
 ---
 title: "有一間咖啡廳"
 subtitle: "文青少女與文青中年男子（？）的相遇"
-book_author: "蝴蝶"
-date: 2021-07-14T23:00:00+08:00
+book_author: "蝴蝶 Seba"
+book_publisher: "雅書堂文化"
+isbn: "9789866277702"
+date:
+  created: 2021-07-14
 categories:
   - "Reading Reflections"
 tags:
   - "原創小說"
 shelf: 小說
+book_cover: images/novel/There-Is-a-Cafe/cover.jpg
 slug: there-is-a-cafe
 ---
 

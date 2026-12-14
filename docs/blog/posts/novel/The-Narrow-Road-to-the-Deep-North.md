@@ -1,13 +1,17 @@
 ---
 title: "行過地獄之路"
 subtitle: "作者總是能帶著你體會痛苦"
-book_author: "Richard Flanagan"
-date: 2018-11-18T23:00:00+08:00
+book_author: "理查．費納根 (Richard Flanagan)"
+book_translator: "何穎怡"
+book_publisher: "時報出版"
+date:
+  created: 2018-11-18
 categories:
   - "Reading Reflections"
 tags:
   - "翻譯文學"
 shelf: 小說
+book_cover: images/novel/The-Narrow-Road-to-the-Deep-North/cover.jpg
 slug: the-narrow-road-to-the-deep-north
 ---
 

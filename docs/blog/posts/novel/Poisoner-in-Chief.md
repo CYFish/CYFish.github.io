@@ -1,8 +1,14 @@
 ---
 title: "CIA 洗腦計畫"
 subtitle: "中情局的瘋狂？身處在和平年代的我們，其實很難想像當時美國的憂懼"
-book_author: "Stephen Kinzer"
-date: 2021-06-30T23:00:00+08:00
+book_author: "史蒂芬．金瑟 (Stephen Kinzer)"
+book_translator: "朱怡康"
+book_publisher: "行路"
+isbn: "9789869891387"
+eisbn: "9789860612905"
+finished: 2021-06-13
+date:
+  created: 2021-06-30
 categories:
   - "Reading Reflections"
 tags:

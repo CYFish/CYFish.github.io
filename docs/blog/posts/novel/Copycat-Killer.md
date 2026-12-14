@@ -2,17 +2,23 @@
 title: "模仿犯"
 subtitle: "儘管世界對他們很殘酷，但他們仍不因痛苦而逃避追尋真相"
 book_author: "宮部美幸"
-date: 2023-10-09T15:10:00+08:00
+book_translator: "張秋明"
+book_publisher: "臉譜"
+finished: 2023-09-05
+date:
+  created: 2023-10-09
 categories:
   - "Reading Reflections"
 tags:
   - "推理／犯罪小說"
 shelf: 小說
 volumes:
-  - title: 模仿犯（上）
+  - title: 模仿犯（上卷：事件之卷）
     spine: copycat-killer-1
-  - title: 模仿犯（下）
+    cover: images/novel/Copycat-Killer/cover-1.jpg
+  - title: 模仿犯（下卷：解決之卷）
     spine: copycat-killer-2
+    cover: images/novel/Copycat-Killer/cover-2.jpg
 slug: copycat-killer
 ---
 

@@ -2,26 +2,27 @@
 title: "俗女養成記"
 subtitle: "承認自己已經成為一個足夠好的人"
 book_author: "江鵝"
+book_publisher: "大塊文化"
+isbn: "9789862136829"
+finished: 2021-07-14
 date: 2022-09-10T22:35:00+08:00
 categories:
   - "Reading Reflections"
 tags:
   - "散文"
 shelf: 散文
+book_cover: images/novel/The-Making-of-an-Ordinary-Woman/cover.jpg
 volumes:
   - title: 俗女養成記
-    spine: the-making-of-an-ordinary-woman-1
-    cover: images/novel/The-Making-of-an-Ordinary-Woman/cover.jpeg
+    spine: the-making-of-an-ordinary-woman
 slug: the-making-of-an-ordinary-woman
 ---
 
 # 俗女養成記
 
-![俗女養成記](../../../images/novel/The-Making-of-an-Ordinary-Woman/cover-ereader.JPG)
-
 <!-- more -->
 
-![俗女養成記](../../../images/novel/The-Making-of-an-Ordinary-Woman/cover.jpeg)
+![俗女養成記](../../../images/novel/The-Making-of-an-Ordinary-Woman/cover-ereader.JPG)
 
 > 家庭生活不可或缺的一部分，就是大人帶著孩子一起應付時代的荒謬吧！
 

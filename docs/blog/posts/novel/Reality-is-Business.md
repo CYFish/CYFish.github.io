@@ -2,26 +2,31 @@
 title: "真相製造"
 subtitle: "別再忽視假新聞的影響力"
 book_author: "劉致昕"
-date: 2021-10-16T23:11:00+08:00
+book_publisher: "春山出版"
+isbn: "9789860659788"
+eisbn: "9789860670608"
+finished: 2021-10-16
+date:
+  created: 2021-10-16
 categories:
   - "Reading Reflections"
 tags:
   - "社會議題"
 shelf: 報導文學
+book_cover: images/novel/Reality-is-Business/cover.jpg
 volumes:
   - title: 真相製造
-    spine: reality-is-business-1
-    cover: images/novel/Reality-is-Business/cover.jpg
+    spine: reality-is-business
 slug: reality-is-business
 ---
 
 # 真相製造
 
-![真相製造](../../../images/novel/Reality-is-Business/cover-ereader.jpg)
+![真相製造](../../../images/novel/Reality-is-Business/cover.jpg)
 
 <!-- more -->
 
-![真相製造](../../../images/novel/Reality-is-Business/cover.jpg)
+![真相製造](../../../images/novel/Reality-is-Business/cover-ereader.jpg)
 
 期待已久的《真相製造》！！！從八月底開書之後一直被插隊！過了漫長的兩個月、花了 17 個小時，終於讀完了！
 作者是《報導者》的副總編輯，也是 podcast《The Real Story》的主持人──致昕。

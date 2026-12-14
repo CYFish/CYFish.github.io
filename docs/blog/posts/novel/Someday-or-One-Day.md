@@ -1,13 +1,18 @@
 ---
 title: "想見你 Someday or One Day"
 subtitle: "如果改變不是為了自己，那其實所有改變都沒有任何意義"
-book_author: "Di Fer（小說改寫）"
-date: 2021-02-03T23:00:00+08:00
+book_author: "三鳳製作、福斯傳媒集團"
+book_publisher: "水靈文創"
+isbn: "9789869811750"
+finished: 2021-02-03
+date:
+  created: 2021-02-03
 categories:
   - "Reading Reflections"
 tags:
   - "劇本"
 shelf: 其他
+book_cover: images/novel/Someday-or-One-Day/cover.jpg
 slug: someday-or-one-day
 ---
 

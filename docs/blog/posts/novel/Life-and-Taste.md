@@ -2,12 +2,18 @@
 title: "生命與味覺"
 subtitle: "料理與人生道理其實是互通的！"
 book_author: "辰巳芳子"
-date: 2021-07-15T23:00:00+08:00
+book_translator: "陳心慧"
+book_publisher: "積木文化"
+isbn: "9789864592074"
+finished: 2021-07-15
+date:
+  created: 2021-07-15
 categories:
   - "Reading Reflections"
 tags:
   - "飲食生活"
 shelf: 散文
+book_cover: images/novel/Life-and-Taste/cover.jpg
 slug: life-and-taste
 ---
 

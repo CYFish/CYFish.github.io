@@ -1,25 +1,33 @@
 ---
 title: "吃佛：從一座城市窺見西藏的劫難與求生"
 subtitle: "身在一個不自由的國家，連沉默不配合都是一種錯"
-book_author: "Barbara Demick"
-date: 2022-02-03T23:55:00+08:00
+book_author: "芭芭拉．德米克 (Barbara Demick)"
+book_translator: "洪慧芳"
+book_publisher: "麥田"
+isbn: "9786263100176"
+eisbn: "9786263100046"
+finished: 2021-11-10
+date:
+  created: 2022-02-03
 categories:
   - "Reading Reflections"
 tags:
   - "報導文學"
 shelf: 報導文學
+book_cover: images/novel/Eat-the-Buddha/cover.jpg
 volumes:
   - title: 吃佛
-    spine: eat-the-buddha-1
-    cover: images/novel/Eat-the-Buddha/cover.jpeg
+    spine: eat-the-buddha
 slug: eat-the-buddha
 ---
 
 # 吃佛：從一座城市窺見西藏的劫難與求生
 
-![吃佛：從一座城市窺見西藏的劫難與求生](../../../images/novel/Eat-the-Buddha/cover.jpeg)
+![吃佛：從一座城市窺見西藏的劫難與求生](../../../images/novel/Eat-the-Buddha/cover.jpg)
 
 <!-- more -->
+
+![吃佛：從一座城市窺見西藏的劫難與求生](../../../images/novel/Eat-the-Buddha/cover-ereader.jpeg)
 
 讀這本書之前，我對西藏的印象是廣大的高原、氂牛、活佛，以及這幾年經常聽到的自焚新聞。
 

@@ -1,8 +1,13 @@
 ---
 title: "冬夜三部曲"
 subtitle: "當一個人需要別人和被別人需要的時候，才能真正感受到愛"
-book_author: "Katherine Arden"
-date: 2022-05-08
+book_author: "凱薩琳．艾登 (Katherine Arden)"
+book_translator: "穆卓芸"
+book_publisher: "時報出版"
+isbn: "9789571385938"
+finished: 2022-05-07
+date:
+  created: 2022-05-08
 categories:
   - "Reading Reflections"
 tags:
@@ -11,19 +16,19 @@ shelf: 小說
 volumes:
   - title: 熊與夜鶯
     spine: winternight-trilogy-1
-    cover: images/novel/Winternight-Trilogy/cover_1.jpeg
+    cover: images/novel/Winternight-Trilogy/cover-1.jpeg
   - title: 少女與魔馬
     spine: winternight-trilogy-2
-    cover: images/novel/Winternight-Trilogy/cover_2.jpeg
+    cover: images/novel/Winternight-Trilogy/cover-2.jpeg
   - title: 重生的女巫
     spine: winternight-trilogy-3
-    cover: images/novel/Winternight-Trilogy/cover_3.jpeg
+    cover: images/novel/Winternight-Trilogy/cover-3.jpeg
 slug: winternight-trilogy
 ---
 
 # 冬夜三部曲
 
-![熊與夜鶯](../../../images/novel/Winternight-Trilogy/cover_1.jpeg) ![少女與魔馬](../../../images/novel/Winternight-Trilogy/cover_2.jpeg) ![重生的女巫](../../../images/novel/Winternight-Trilogy/cover_3.jpeg)
+![熊與夜鶯](../../../images/novel/Winternight-Trilogy/cover-1.jpeg) ![少女與魔馬](../../../images/novel/Winternight-Trilogy/cover-2.jpeg) ![重生的女巫](../../../images/novel/Winternight-Trilogy/cover-3.jpeg)
 
 <!-- more -->
 

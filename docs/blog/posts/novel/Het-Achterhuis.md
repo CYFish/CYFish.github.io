@@ -2,12 +2,18 @@
 title: "安妮日記"
 subtitle: "隨著安妮再次體驗少女時期"
 book_author: "Anne Frank"
-date: 2020-12-23T23:00:00+08:00
+book_translator: "呂玉嬋"
+book_publisher: "皇冠文化有限公司"
+isbn: "9789573330097"
+finished: 2020-12-23
+date:
+  created: 2020-12-23
 categories:
   - "Reading Reflections"
 tags:
   - "世界經典文學"
 shelf: 其他
+book_cover: images/novel/Het-Achterhuis/cover.jpg
 slug: het-achterhuis
 ---
 

@@ -1,8 +1,13 @@
 ---
 title: "謊言：韓國世越號沉船事件潛水員的告白"
 subtitle: "用最簡單的文字，傳達最悲傷最感人的心情"
-book_author: "金琸桓"
-date: 2021-07-16T23:00:00+08:00
+book_author: "金琸桓 (김탁환)"
+book_translator: "胡椒筒"
+book_publisher: "時報出版"
+isbn: "9789571371290"
+finished: 2021-07-16
+date:
+  created: 2021-07-16
 categories:
   - "Reading Reflections"
 tags:
@@ -17,6 +22,8 @@ slug: lie
 ![謊言](../../../images/novel/Lie/cover.JPG)
 
 <!-- more -->
+
+![謊言](../../../images/novel/Lie/cover-ereader.JPG)
 
 《謊言》是一部很沉重的小說，改編自韓國世越號沉船事件。
 
