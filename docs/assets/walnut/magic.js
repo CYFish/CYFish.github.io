@@ -296,7 +296,8 @@ function playTrail(manual = false) {
   trail.style.height = innerHeight + "px";
   pen.setTransform(scale, 0, 0, scale, 0, 0);
   pen.globalCompositeOperation = "lighter";
-  const duration = 2.12 * rows,
+  const secondsPerRow = 1,
+    duration = secondsPerRow * rows,
     pt = ribbon(rect.width, rect.height, rows);
   const dust = Array.from({ length: rows * 210 }, (_, i) => [
     (i + Math.random()) / 210,
@@ -335,7 +336,7 @@ function playTrail(manual = false) {
     }
     if (t < duration) star(...pt(t / duration), 9 * s, "#ffcf79", fade(t), pen);
     for (let [step, v, r, z] of dust) {
-      const birth = step * 2.12,
+      const birth = step * secondsPerRow,
         age = (t - birth) / (0.64 + 0.86 * z);
       if (age < 0 || age > 1) continue;
       let [px, py] = pt(birth / duration),
