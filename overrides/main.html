@@ -5,7 +5,7 @@
 {% block extrahead %}
   {{ super() }}
   {% if is_post or posts is defined %}
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
   {% endif %}
 {% endblock %}
 
@@ -34,7 +34,10 @@
     <div class="intro-header__content">
       <h1 id="{% if page and page.toc %}{{ (page.toc | first).id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
       {% if is_post %}
-        <p class="clean-meta">Posted by {{ config.site_author }} on <time datetime="{{ page.config.date.created.isoformat() }}">{{ page.config.date.created | date }}</time></p>
+        {% if page.meta.subtitle %}
+          <p class="clean-subtitle">{{ page.meta.subtitle | e }}</p>
+        {% endif %}
+        <p class="clean-meta">Posted by {{ config.site_author }} on <time datetime="{{ page.config.date.created.isoformat() }}">{{ page.config.date.created.strftime("%Y-%m-%d") }}</time></p>
       {% elif is_blog_home %}
         <hr class="clean-rule">
         {% if config.extra.clean_blog.subtitle %}

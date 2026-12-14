@@ -1,5 +1,7 @@
 ---
-title: "《想見你 Someday or One Day》──如果改變不是為了自己，那其實所有改變都沒有任何意義"
+title: "《想見你 Someday or One Day》"
+subtitle: "如果改變不是為了自己，那其實所有改變都沒有任何意義"
+book_author: "Di Fer（小說改寫）"
 date: 2021-02-03T23:00:00+08:00
 categories:
   - "Reading Reflections"
@@ -9,7 +11,7 @@ shelf: 其他
 slug: someday-or-one-day
 ---
 
-# 《想見你 Someday or One Day》──如果改變不是為了自己，那其實所有改變都沒有任何意義
+# 《想見你 Someday or One Day》
 
 這個故事的題材很特別，融合推理、愛情、平行時空等元素。
 

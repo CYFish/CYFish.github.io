@@ -1,13 +1,16 @@
 <article class="clean-post">
   <a href="{{ post.url | url }}" rel="bookmark">
     <h2>{{ post.post.title | striptags }}</h2>
+    {% if post.post.meta.subtitle %}
+      <p class="post-deck">{{ post.post.meta.subtitle | e }}</p>
+    {% endif %}
   </a>
   {% set summary = post | clean_summary %}
   {% if summary %}
     <p class="clean-summary">{{ summary | truncate(180, true, '…') | e }}</p>
   {% endif %}
   <p class="clean-meta">
-    Posted by {{ config.site_author }} on <time datetime="{{ post.config.date.created.isoformat() }}">{{ post.config.date.created | date }}</time>
+    Posted by {{ config.site_author }} on <time datetime="{{ post.config.date.created.isoformat() }}">{{ post.config.date.created.strftime("%Y-%m-%d") }}</time>
     {% for category in post.categories %}
       · <a href="{{ category.url | url }}">{{ category.title }}</a>
     {% endfor %}

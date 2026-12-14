@@ -181,3 +181,9 @@ a:focus-visible, label:focus-visible { outline: 2px solid #0085a1; outline-offse
   .intro-header--post h1 { font-size: 32px; }
   .md-typeset, .clean-summary { font-size: 17px; }
 }
+
+.clean-post .post-deck {
+  margin: 0 0 14px;
+  font: 500 clamp(18px, 2.2vw, 23px)/1.55 "Noto Serif TC", serif;
+}
+.intro-header .clean-subtitle { text-shadow: 0 2px 5px #000a; }

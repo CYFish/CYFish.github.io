@@ -1,4 +1,5 @@
 <link rel="stylesheet" href="{{ 'assets/walnut/shelf.css' | url }}">
+<link rel="stylesheet" href="{{ 'assets/walnut/card.css' | url }}">
 <div id="walnut-switch" hidden role="group" aria-label="瀏覽方式">
   <button type="button" aria-pressed="true">最新文章</button>
   <button type="button" aria-pressed="false" aria-controls="walnut-library">書櫃</button>
@@ -14,12 +15,35 @@
       {% for book in shelf_books %}
         <a href="{{ book.url | url }}" data-key="{{ book.key | e }}"
            data-section="{{ book.section | e }}" data-spine="{{ book.spine | e }}"
-           title="{{ book.title | e }}">{{ book.title | e }}</a>
+           data-author="{{ book.author | e }}" data-genre="{{ book.genre | e }}"
+           data-date="{{ book.published }}" data-series="{{ book.series | e }}"
+           data-subtitle="{{ book.subtitle | e }}"
+           {% if book.cover %}data-cover="{{ book.cover | url | e }}"{% endif %}
+           data-title="{{ book.title | e }}">{{ book.title | e }}</a>
       {% endfor %}
     </div>
     <div class="foot"></div>
   </div>
   <canvas id="walnut-magic" aria-hidden="true"></canvas>
   <canvas id="walnut-trail" aria-hidden="true"></canvas>
+  <aside id="walnut-card" aria-label="藏書卡" hidden>
+    <button type="button" class="stamp-close" aria-label="收起藏書卡">×</button>
+    <div class="stamp-header">✧　看完再說 藏書印　✧</div>
+    <div class="stamp-body">
+      <div class="stamp-info" aria-live="polite">
+        <div class="stamp-series"></div>
+        <div class="stamp-name"></div>
+        <div class="stamp-author"></div>
+        <div class="stamp-field">分類<span class="stamp-genre"></span></div>
+        <div class="stamp-field">心得發布<time></time></div>
+      </div>
+      <a class="stamp-cover"><img alt="" hidden><span></span></a>
+    </div>
+    <a class="stamp-quote">
+      <span aria-hidden="true">✧</span>
+      <span class="stamp-text"></span>
+      <span aria-hidden="true">✧</span>
+    </a>
+  </aside>
 </section>
 <script type="module" src="{{ 'assets/walnut/shelf.js' | url }}"></script>

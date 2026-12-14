@@ -55,7 +55,7 @@ def on_page_context(context, page, **kwargs):
         if "Reading Reflections" not in post.config.categories or post.config.draft:
             continue
         meta = post.meta
-        title = meta["title"].split("──")[0].strip("《》")
+        title = meta["title"].strip("《》")
         finished = meta.get("finished") or post.config.date.created
         volumes = meta.get("volumes") or [{"title": title}]
         for number, volume in enumerate(volumes):
@@ -64,6 +64,12 @@ def on_page_context(context, page, **kwargs):
                 "section": meta.get("shelf") or "待分類",
                 "title": volume["title"],
                 "spine": volume.get("spine", ""),
+                "subtitle": meta.get("subtitle") or "翻閱手札",
+                "author": meta.get("book_author", ""),
+                "cover": volume.get("cover") or meta.get("book_cover"),
+                "published": post.config.date.created.strftime("%Y-%m-%d"),
+                "series": f"{title}　卷 {number + 1}" if len(volumes) > 1 else "",
+                "genre": "、".join(meta.get("tags") or []) or meta.get("shelf", ""),
                 "url": post.url,
                 "order": (str(finished), post.url, number),
             })

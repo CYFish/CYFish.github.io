@@ -1,5 +1,7 @@
 ---
-title: "《俗女養成記》──承認自己已經成為一個足夠好的人"
+title: "《俗女養成記》"
+subtitle: "承認自己已經成為一個足夠好的人"
+book_author: "江鵝"
 date: 2022-09-10T22:35:00+08:00
 categories:
   - "Reading Reflections"
@@ -9,10 +11,11 @@ shelf: 散文
 volumes:
   - title: 俗女養成記
     spine: the-making-of-an-ordinary-woman-1
+    cover: images/novel/The-Making-of-an-Ordinary-Woman/cover.jpeg
 slug: the-making-of-an-ordinary-woman
 ---
 
-# 《俗女養成記》──承認自己已經成為一個足夠好的人
+# 《俗女養成記》
 
 ![俗女養成記](../../../images/novel/The-Making-of-an-Ordinary-Woman/cover-ereader.JPG)
 

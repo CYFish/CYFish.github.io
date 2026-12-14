@@ -35,7 +35,7 @@ class LocalReferences(HTMLParser):
         for key, value in attrs:
             if key == "id" and value:
                 self.ids.add(value)
-            if value and ((tag == "a" and key == "href") or key == "src"
+            if value and ((tag == "a" and key == "href") or key in ("src", "data-cover")
                           or (tag == "link" and key == "href")):
                 self.references.append(value)
 

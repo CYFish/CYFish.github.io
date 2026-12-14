@@ -1,15 +1,18 @@
 ---
-title: "《謊言：韓國世越號沉船事件潛水員的告白》──用最簡單的文字，傳達最悲傷最感人的心情"
+title: "《謊言：韓國世越號沉船事件潛水員的告白》"
+subtitle: "用最簡單的文字，傳達最悲傷最感人的心情"
+book_author: "金琸桓"
 date: 2021-07-16T23:00:00+08:00
 categories:
   - "Reading Reflections"
 tags:
   - "文學小說"
 shelf: 小說
+book_cover: images/novel/Lie/cover.JPG
 slug: lie
 ---
 
-# 《謊言：韓國世越號沉船事件潛水員的告白》──用最簡單的文字，傳達最悲傷最感人的心情
+# 《謊言：韓國世越號沉船事件潛水員的告白》
 
 ![謊言](../../../images/novel/Lie/cover.JPG)
 

@@ -1,5 +1,7 @@
 ---
-title: "《安妮日記》──隨著安妮再次體驗少女時期"
+title: "《安妮日記》"
+subtitle: "隨著安妮再次體驗少女時期"
+book_author: "Anne Frank"
 date: 2020-12-23T23:00:00+08:00
 categories:
   - "Reading Reflections"
@@ -9,7 +11,7 @@ shelf: 其他
 slug: het-achterhuis
 ---
 
-# 《安妮日記》──隨著安妮再次體驗少女時期
+# 《安妮日記》
 
 這是我國中時候的英文課外讀物。時隔十年再看這本書，感受大不相同。
 （畢竟國中時看英文版看得很痛苦啊🥲）

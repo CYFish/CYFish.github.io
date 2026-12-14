@@ -230,6 +230,18 @@ volumes:
 
 - `shelf` 決定書架分層，順序為小說、散文、報導文學、其他、待分類。留空或省略時歸入待分類。原有 categories 和 tags 不受影響。
 - `finished` 填閱讀完成日，從舊到新排列。沒有日期時使用文章發布日期。請勿為了排序修改 date 或 slug，以免改變網址。
-- 單冊可省略 `volumes`，會擷取文章標題中「──」之前的書名。套書依清單順序顯示。沒有對應圖檔時省略 `spine`，書背會使用書名和預設裝幀。
+- 單冊可省略 `volumes`，書名取自 `title`，心得副標另填 `subtitle`。套書依清單順序顯示。沒有對應圖檔時省略 `spine`，書背會使用書名和預設裝幀。
 - 實體書背圖集位於 `docs/assets/walnut/books.webp`，對應鍵、切片與比例定義在同目錄的 `shelf.js`。新增圖片時請同步更新對照表。
 - 擺飾依藏書來源路徑及冊序固定排列。相同藏書與相同版面會得到相同結果。關閉魔法效果的偏好保存在瀏覽器中，系統偏好減少動態時預設關閉。
+- `book_author` 填作者，`book_cover` 填相對於 `docs/` 的書封路徑。套書可在各冊指定 `cover`。沒有圖片時以書名和作者排版。
+- 桌機滑過書背會顯示藏書卡，套書一起抬起。手機點書背展開卡片，再點封面或手寫副標開啟心得。未填副標時顯示「翻閱手札」。
+
+### 手寫字型
+
+藏書卡以 Google Fonts 載入 Noto Serif TC 和 Noto Sans TC。副標使用[辰宇落雁 2.0 Thin](https://github.com/Chenyu-otf/chenyuluoyan_thin) 的字元子集，改名為 WalnutInk。原作者與 SIL OFL 1.1 授權保留在 [OFL.txt](docs/assets/walnut/fonts/OFL.txt)。
+
+新增副標後，尚未收錄的字會使用後備字型。可從上游下載原始字型，在專案根目錄執行以下指令，並一併提交更新後的 `walnut-ink.woff`。
+
+```sh
+uv run --no-project --with fonttools --with pyyaml python scripts/subset_handwriting.py /path/to/ChenYuluoyan-2.0-Thin.ttf
+```

@@ -1,5 +1,7 @@
 ---
-title: "《吃佛：從一座城市窺見西藏的劫難與求生》──身在一個不自由的國家，連沉默不配合都是一種錯"
+title: "《吃佛：從一座城市窺見西藏的劫難與求生》"
+subtitle: "身在一個不自由的國家，連沉默不配合都是一種錯"
+book_author: "Barbara Demick"
 date: 2022-02-03T23:55:00+08:00
 categories:
   - "Reading Reflections"
@@ -9,10 +11,11 @@ shelf: 報導文學
 volumes:
   - title: 吃佛
     spine: eat-the-buddha-1
+    cover: images/novel/Eat-the-Buddha/cover.jpeg
 slug: eat-the-buddha
 ---
 
-# 《吃佛：從一座城市窺見西藏的劫難與求生》──身在一個不自由的國家，連沉默不配合都是一種錯
+# 《吃佛：從一座城市窺見西藏的劫難與求生》
 
 ![吃佛：從一座城市窺見西藏的劫難與求生](../../../images/novel/Eat-the-Buddha/cover.jpeg)
 

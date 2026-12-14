@@ -1,0 +1,111 @@
+@font-face {
+  font-family: WalnutInk;
+  src: url("fonts/walnut-ink.woff") format("woff");
+  font-display: swap;
+}
+.walnut .spine.is-selected { filter: brightness(1.25); }
+#walnut-card [hidden], #walnut-card[hidden] { display: none; }
+#walnut-card {
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: min(414px, 96vw);
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  padding: 20px 25px 23px;
+  background: #514e36;
+  color: #fff6dc;
+  border: 1px solid #d6b678;
+  outline: 1px solid #bda16e;
+  outline-offset: -7px;
+  border-radius: 9px;
+  box-shadow: 0 14px 36px #160c0480;
+  font: 400 15px/1.55 "Noto Sans TC", sans-serif;
+}
+#walnut-card.sheet {
+  inset: auto 0 0 !important;
+  width: min(100%, 480px);
+  margin: auto;
+  padding-bottom: calc(23px + env(safe-area-inset-bottom));
+  border-radius: 15px 15px 0 0;
+  max-height: 80dvh;
+}
+#walnut-card .stamp-close {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  width: 44px;
+  height: 44px;
+  color: #f8e5b9;
+  font-size: 23px;
+  cursor: pointer;
+}
+.stamp-header {
+  color: #f5d797;
+  text-align: center;
+  font: 600 15px/1.6 "Noto Serif TC", serif;
+  letter-spacing: .13em;
+}
+.stamp-body {
+  display: grid;
+  grid-template-columns: 1fr 30%;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 18px 0;
+  border-block: 1px solid #dfc18a77;
+}
+.stamp-name {
+  font: 700 clamp(21px, 6vw, 26px)/1.35 "Noto Serif TC", serif;
+  text-wrap: balance;
+}
+.stamp-author { margin: 6px 0 13px; }
+.stamp-series, .stamp-field { color: #edd398; font-size: 13px; }
+.stamp-series:not(:empty) { margin-bottom: 5px; }
+.stamp-field { display: grid; grid-template-columns: 5em auto; line-height: 1.8; }
+.stamp-field > * { color: #fff8e6; }
+#walnut-card .stamp-cover {
+  color: #f7dfab;
+  background: #353623;
+  box-shadow: 2px 4px 10px #1c150899;
+}
+.stamp-cover img { display: block; width: 100%; height: auto; }
+.stamp-cover span {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  white-space: pre-line;
+  aspect-ratio: 2/3;
+  padding: 10px;
+  outline: 1px solid #b99b63;
+  outline-offset: -5px;
+  font: 600 13px/1.5 "Noto Serif TC", serif;
+}
+#walnut-card .stamp-quote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding-top: 15px;
+  color: #f5d797;
+  text-align: center;
+}
+.stamp-text {
+  position: relative;
+  padding-bottom: 10px;
+  font: 400 25px/1.32 WalnutInk, "Noto Serif TC", serif;
+  text-wrap: balance;
+}
+.stamp-text::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f5d797' d='M16 16 C6 30 12 34 34 32 C408 4 804 5 1190 30 C1195 30.5 1195 35.5 1190 35 C804 12 410 13 35 42 C5 45 -5 34 13 15 Q18 11 16 16Z'/%3E%3C/svg%3E") center/100% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-text::after { animation: ink-line .55s ease-out both; }
+  .stamp-quote:is(:hover, :focus-visible) .stamp-text::after { animation-name: ink-again; }
+  @keyframes ink-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes ink-again { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+}

@@ -1,9 +1,11 @@
+import { bindCard } from "./card.js";
 import { setActive } from "./magic.js";
 const library = document.getElementById("walnut-library");
 const frame = document.getElementById("walnut-shelves");
 const tabs = document.getElementById("walnut-switch");
 const list = library.parentElement.querySelector(".clean-list");
 const books = Array.from(frame.children);
+const closeCard = bindCard(books);
 const sections = new Map([
   ["小說", "Fiction"],
   ["散文", "Essays"],
@@ -83,7 +85,7 @@ function layout(compact) {
         rows.push(row);
       }
       book.className = "spine";
-      book.setAttribute("aria-label", book.title);
+      book.setAttribute("aria-label", book.dataset.title);
       book.style.cssText =
         "left:" + row.used + "%;width:" + width + "%;height:" + h + "cqw";
       book.replaceChildren();
@@ -97,7 +99,7 @@ function layout(compact) {
         book.classList.add("bound");
         book.style.setProperty("--cloth", colors[id % colors.length]);
         const label = document.createElement("span");
-        label.textContent = book.title.split("：")[0];
+        label.textContent = book.dataset.title.split("：")[0];
         book.append(label);
       }
       row.books.push(book);
@@ -134,6 +136,7 @@ function layout(compact) {
   return rows;
 }
 function render(compact) {
+  closeCard();
   const rows = layout(compact);
   frame.replaceChildren();
   for (const { name, en, books, items, used } of rows) {
@@ -181,6 +184,7 @@ function refresh() {
 }
 new ResizeObserver(refresh).observe(library);
 function switchView() {
+  closeCard();
   const on = location.hash === "#bookshelf";
   library.hidden = !on;
   list.hidden = on;
@@ -199,6 +203,8 @@ tabs.lastElementChild.onclick = () => {
   switchView();
 };
 window.addEventListener("hashchange", switchView);
-window.addEventListener("pageshow", switchView);
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) switchView();
+});
 window.addEventListener("pagehide", () => setActive(false));
 switchView();

@@ -213,7 +213,7 @@
   );
   border-radius: inherit;
 }
-.walnut .spine:is(:hover, :focus-visible) {
+.walnut .spine.is-raised {
   transform: translateY(-1.1cqw);
   z-index: 1;
   filter: brightness(1.1);
