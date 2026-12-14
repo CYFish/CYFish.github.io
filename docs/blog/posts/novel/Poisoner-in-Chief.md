@@ -1,5 +1,5 @@
 ---
-title: "《CIA 洗腦計畫》"
+title: "CIA 洗腦計畫"
 subtitle: "中情局的瘋狂？身處在和平年代的我們，其實很難想像當時美國的憂懼"
 book_author: "Stephen Kinzer"
 date: 2021-06-30T23:00:00+08:00
@@ -12,7 +12,7 @@ book_cover: images/novel/Poisoner-in-Chief/cover.jpg
 slug: poisoner-in-chief
 ---
 
-# 《CIA 洗腦計畫》
+# CIA 洗腦計畫
 
 ![CIA 洗腦計畫](../../../images/novel/Poisoner-in-Chief/cover.jpg)
 

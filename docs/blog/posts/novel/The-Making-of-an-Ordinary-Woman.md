@@ -1,5 +1,5 @@
 ---
-title: "《俗女養成記》"
+title: "俗女養成記"
 subtitle: "承認自己已經成為一個足夠好的人"
 book_author: "江鵝"
 date: 2022-09-10T22:35:00+08:00
@@ -15,7 +15,7 @@ volumes:
 slug: the-making-of-an-ordinary-woman
 ---
 
-# 《俗女養成記》
+# 俗女養成記
 
 ![俗女養成記](../../../images/novel/The-Making-of-an-Ordinary-Woman/cover-ereader.JPG)
 

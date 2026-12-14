@@ -1,5 +1,5 @@
 ---
-title: "《行過地獄之路》"
+title: "行過地獄之路"
 subtitle: "作者總是能帶著你體會痛苦"
 book_author: "Richard Flanagan"
 date: 2018-11-18T23:00:00+08:00
@@ -11,7 +11,7 @@ shelf: 小說
 slug: the-narrow-road-to-the-deep-north
 ---
 
-# 《行過地獄之路》
+# 行過地獄之路
 
 > 好書讓你想一讀再讀，偉大的書則逼迫你反覆閱讀自己的靈魂。
 

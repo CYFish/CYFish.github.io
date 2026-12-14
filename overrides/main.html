@@ -34,7 +34,7 @@
   <header class="intro-header{% if is_post %} intro-header--post{% elif is_blog_home %} intro-header--home{% endif %}">
     <img class="intro-header__image" src="{{ config.extra.clean_blog.cover | url }}" alt="" fetchpriority="high">
     <div class="intro-header__content">
-      <h1 id="{% if page and page.toc %}{{ (page.toc | first).id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif is_post %}{{ page.title[1:-1] | e if page.title.startswith("《") and page.title.endswith("》") else page.title | e }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
+      <h1 id="{% if page and page.toc %}{{ (page.toc | first).id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif is_post %}{{ page.title | e }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
       {% if is_blog_home %}
         <hr class="clean-rule">
         {% if config.extra.clean_blog.subtitle %}

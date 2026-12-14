@@ -1,5 +1,5 @@
 ---
-title: "《真相製造》"
+title: "真相製造"
 subtitle: "別再忽視假新聞的影響力"
 book_author: "劉致昕"
 date: 2021-10-16T23:11:00+08:00
@@ -15,7 +15,7 @@ volumes:
 slug: reality-is-business
 ---
 
-# 《真相製造》
+# 真相製造
 
 ![真相製造](../../../images/novel/Reality-is-Business/cover-ereader.jpg)
 

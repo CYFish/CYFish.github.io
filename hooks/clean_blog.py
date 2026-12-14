@@ -60,7 +60,7 @@ def on_page_context(context, page, **kwargs):
         if "Reading Reflections" not in post.config.categories or post.config.draft:
             continue
         meta = post.meta
-        title = meta["title"].strip("《》")
+        title = meta["title"]
         finished = meta.get("finished") or post.config.date.created
         volumes = meta.get("volumes") or [{"title": title}]
         for number, volume in enumerate(volumes):

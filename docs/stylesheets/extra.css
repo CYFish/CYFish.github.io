@@ -154,7 +154,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   transform: translate(-50%, 50%);
   filter: drop-shadow(0 2px 4px rgba(65, 38, 16, .28));
 }
-.intro-header--post .intro-header__content { width: min(100% - 40px, 680px); text-align: left; }
+.intro-header--post .intro-header__content { width: min(100% - 40px, 680px); text-align: center; }
 .intro-header--post h1 { font-size: 60px; line-height: 1.2; }
 .intro-header .clean-meta { margin: 24px 0 0; color: #FAF8F5; font-size: 20px; }
 
