@@ -93,7 +93,7 @@
       90deg,
       #180901ba,
       transparent 8%,
-      transparent max(92%, calc(91% + 1px)),
+      transparent var(--spine-trim-bottom-end),
       #180901ba
     );
   box-shadow:
@@ -215,6 +215,7 @@
 }
 .walnut .spine.is-raised {
   transform: translateY(-1.1cqw);
+  transform: translateY(round(nearest, -1.1cqw, var(--spine-device-pixel, 1px)));
   z-index: 1;
 }
 .walnut .spine:focus-visible {
@@ -222,15 +223,18 @@
   outline-offset: 1px;
 }
 .walnut .bound {
+  --spine-trim-width: 2px;
+  --spine-trim-middle: max(8%, calc(6% + var(--spine-trim-width) + 1px));
+  --spine-trim-bottom-end: max(92%, calc(91% + var(--spine-trim-width)));
   background:
     linear-gradient(
       transparent 6%,
-      var(--spine-trim, #cfa863) 6% max(6.6%, calc(6% + 1px)),
-      transparent max(6.6%, calc(6% + 1px)) 8%,
-      var(--spine-trim, #cfa863) 8% max(8.5%, calc(8% + 1px)),
-      transparent max(8.5%, calc(8% + 1px)) 91%,
-      var(--spine-trim, #cfa863) 91% max(92%, calc(91% + 1px)),
-      transparent 92%
+      var(--spine-trim, #cfa863) 6% max(6.6%, calc(6% + var(--spine-trim-width))),
+      transparent max(6.6%, calc(6% + var(--spine-trim-width))) var(--spine-trim-middle),
+      var(--spine-trim, #cfa863) var(--spine-trim-middle) calc(var(--spine-trim-middle) + var(--spine-trim-width)),
+      transparent calc(var(--spine-trim-middle) + var(--spine-trim-width)) 91%,
+      var(--spine-trim, #cfa863) 91% var(--spine-trim-bottom-end),
+      transparent var(--spine-trim-bottom-end)
     ),
     var(--cloth);
   color: var(--spine-ink, #fce7bb);
