@@ -52,6 +52,7 @@ docs/
   stylesheets/                Clean Blog 外觀與手機版樣式
   tags.md                     主題索引
 drafts/                       未完成文章，不參與網站建置
+design/ornaments.md            雕花使用指南與 SVG ID 對照表
 overrides/                    Clean Blog 外觀、文章列表與首頁導向模板
 hooks/clean_blog.py            摘要與文章標題的顯示處理
 scripts/check_site.py         網站產出檢查
@@ -182,6 +183,8 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 ### 外觀調整
 
 封面使用 `docs/images/blog-cover.png`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
+
+雕花版本、用途與 Markdown 寫法提案見[書房雕花使用指南](design/ornaments.md)。
 
 文章頁的書名顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。頁尾提供分類與檔案室，也可以用搜尋和主題索引找文章。頂部房子圖示返回首頁，月亮圖示切換至深色模式，太陽圖示切換至淺色模式；選擇會保存在瀏覽器中，未選擇時跟隨系統設定。兩種模式都有細微紙張質感。
 
