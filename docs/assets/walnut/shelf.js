@@ -69,6 +69,29 @@ function hash(key) {
     value = Math.imul(value ^ char.codePointAt(0), 16777619);
   return value >>> 0;
 }
+function spineTrimColor(cloth) {
+  const luminance = (hex) => {
+    const rgb = [1, 3, 5].map((offset) => {
+      const channel = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+      return channel <= 0.04045
+        ? channel / 12.92
+        : ((channel + 0.055) / 1.055) ** 2.4;
+    });
+    return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+  };
+  const base = luminance(cloth);
+  const contrast = (color) => {
+    const trim = luminance(color);
+    return (Math.max(base, trim) + 0.05) / (Math.min(base, trim) + 0.05);
+  };
+  const gold = "#cfa863";
+  if (contrast(gold) >= 3) return gold;
+
+  const champagne = "#ffe6a0";
+  const bronze = "#503411";
+  return contrast(champagne) >= contrast(bronze) ? champagne : bronze;
+}
+
 function boundSpineWidth({ wordCount, pageCount }) {
   const words = Number(wordCount);
   const pages = Number(pageCount);
@@ -112,7 +135,9 @@ function layout(compact) {
       } else {
         book.classList.add("bound");
         const { coverCloth, coverInk } = book.dataset;
-        book.style.setProperty("--cloth", coverCloth || colors[id % colors.length]);
+        const cloth = coverCloth || colors[id % colors.length];
+        book.style.setProperty("--cloth", cloth);
+        book.style.setProperty("--spine-trim", spineTrimColor(cloth));
         if (coverInk) book.style.setProperty("--spine-ink", coverInk);
         const label = document.createElement("span");
         label.textContent = book.dataset.title.split("：")[0];
