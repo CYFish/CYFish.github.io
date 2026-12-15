@@ -93,7 +93,7 @@
       90deg,
       #180901ba,
       transparent 8%,
-      transparent var(--spine-trim-bottom-end),
+      transparent 92%,
       #180901ba
     );
   box-shadow:
@@ -194,7 +194,7 @@
   background-size: var(--sz) 181.54%;
   background-position: var(--pos) 96.22%;
   border-radius: 0.26cqw;
-  transition: transform 0.2s;
+  transition: bottom 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -214,8 +214,8 @@
   border-radius: inherit;
 }
 .walnut .spine.is-raised {
-  transform: translateY(-1.1cqw);
-  transform: translateY(round(nearest, -1.1cqw, var(--spine-device-pixel, 1px)));
+  bottom: 0.65cqw;
+  bottom: calc(-0.45cqw + round(nearest, 1.1cqw, var(--spine-device-pixel, 1px)));
   z-index: 1;
 }
 .walnut .spine:focus-visible {
@@ -223,25 +223,21 @@
   outline-offset: 1px;
 }
 .walnut .bound {
-  --spine-trim-width: 2px;
-  --spine-trim-middle: max(8%, calc(6% + var(--spine-trim-width) + 1px));
-  --spine-trim-bottom-end: max(92%, calc(91% + var(--spine-trim-width)));
-  background:
-    linear-gradient(
-      transparent 6%,
-      var(--spine-trim, #cfa863) 6% max(6.6%, calc(6% + var(--spine-trim-width))),
-      transparent max(6.6%, calc(6% + var(--spine-trim-width))) var(--spine-trim-middle),
-      var(--spine-trim, #cfa863) var(--spine-trim-middle) calc(var(--spine-trim-middle) + var(--spine-trim-width)),
-      transparent calc(var(--spine-trim-middle) + var(--spine-trim-width)) 91%,
-      var(--spine-trim, #cfa863) 91% var(--spine-trim-bottom-end),
-      transparent var(--spine-trim-bottom-end)
-    ),
-    var(--cloth);
+  background: var(--cloth);
   color: var(--spine-ink, #fce7bb);
   font:
     600 1.62cqw/1.1 "Noto Serif TC",
     serif;
 }
+.walnut .spine-trim {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 2px solid var(--spine-trim, #cfa863);
+  pointer-events: none;
+}
+.walnut .spine-trim:first-child { top: 6%; }
+.walnut .spine-trim:nth-child(2) { top: calc(6% + 4px); }
+.walnut .spine-trim:nth-child(3) { bottom: 7%; }
 .walnut .bound[data-cover-cloth]::after {
   background: linear-gradient(90deg, #10030040, transparent 24% 76%, #10030040);
 }

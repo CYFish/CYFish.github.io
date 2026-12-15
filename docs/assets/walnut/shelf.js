@@ -139,6 +139,12 @@ function layout(compact) {
         book.style.setProperty("--cloth", cloth);
         book.style.setProperty("--spine-trim", spineTrimColor(cloth));
         if (coverInk) book.style.setProperty("--spine-ink", coverInk);
+        for (let line = 0; line < 3; line++) {
+          const trim = document.createElement("i");
+          trim.className = "spine-trim";
+          trim.setAttribute("aria-hidden", "true");
+          book.append(trim);
+        }
         const label = document.createElement("span");
         label.textContent = book.dataset.title.split("：")[0];
         book.append(label);
