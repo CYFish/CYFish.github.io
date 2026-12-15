@@ -1,7 +1,13 @@
 {% extends "main.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  <script src="{{ 'javascripts/reading-bookmark.js' | url }}" defer></script>
+{% endblock %}
+
 {% block container %}
-  <div class="md-content" data-md-component="content">
+  <div class="md-content clean-post-page" data-md-component="content">
+    {% include "partials/reading-bookmark.html" %}
     <article class="clean-post-content md-typeset">
       <header class="review-opening">
         {% if page.meta.subtitle %}<h2>{{ page.meta.subtitle | e }}</h2>{% endif %}

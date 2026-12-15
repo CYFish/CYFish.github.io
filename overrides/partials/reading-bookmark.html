@@ -1,0 +1,20 @@
+<div class="reading-bookmark-rail" hidden>
+  <div class="reading-bookmark" role="progressbar" aria-label="閱讀進度" aria-valuenow="0">
+    <svg viewBox="0 0 45 71" aria-hidden="true">
+      <defs>
+        <linearGradient id="ribbon-fill" x1="0" x2="0" y1="4" y2="61" gradientUnits="userSpaceOnUse">
+          <stop data-fill-stop offset="0%" stop-color="var(--accent)"/>
+          <stop data-fill-stop offset="0%" stop-color="var(--paper)"/>
+        </linearGradient>
+        <linearGradient id="ribbon-star-fill" href="#ribbon-fill">
+          <stop data-fill-stop offset="0%" stop-color="var(--paper)"/>
+          <stop data-fill-stop offset="0%" stop-color="var(--accent)"/>
+        </linearGradient>
+      </defs>
+      <path d="M5 4 H40 V61 L22.5 50 L5 61Z" fill="url(#ribbon-fill)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+      {# Inset the hollow star so its visible outline matches the solid star. #}
+      <path d="M22.5 16 L25 25 L34 27.5 L25 30 L22.5 39 L20 30 L11 27.5 L20 25Z" fill="url(#ribbon-star-fill)"/>
+      <path d="M22.5 21.604 L23.782 26.218 L28.396 27.5 L23.782 28.782 L22.5 33.396 L21.218 28.782 L16.604 27.5 L21.218 26.218Z" fill="var(--paper)"/>
+    </svg>
+  </div>
+</div>

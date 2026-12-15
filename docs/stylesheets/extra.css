@@ -251,6 +251,21 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 }
 .clean-post-content p { margin: 0 0 1.4em; }
 .clean-post-content :is(b, strong) { font-weight: 700; }
+.clean-post-page { position: relative; }
+.reading-bookmark-rail {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 21px;
+  pointer-events: none;
+}
+.reading-bookmark {
+  position: sticky;
+  top: 16px;
+}
+.reading-bookmark svg { display: block; width: 100%; height: auto; }
+@media (max-width: 768px) {
+  .reading-bookmark-rail { right: -17px; width: 16px; }
+}
 .clean-post-tags { margin: 40px 0; }
 .clean-back { padding-top: 20px; margin-top: 40px; border-top: 1px solid var(--divider); }
 .md-pagination { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
