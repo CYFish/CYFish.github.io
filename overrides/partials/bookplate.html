@@ -1,0 +1,23 @@
+<svg class="stamp-exlibris" viewBox="0 0 112 109" aria-hidden="true">
+  <defs>
+    <filter id="bookplate-ink" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".24 .37" numOctaves="2" seed="13" result="paper-grain"/>
+      <feColorMatrix in="paper-grain" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -1" result="ink-density"/>
+      <feComposite in="SourceGraphic" in2="ink-density" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#bookplate-ink)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 52C8 24 27 6 54 5c27-1 48 17 50 42m-2 15c-4 25-23 41-47 42C30 103 13 88 8 67" stroke-width="2.4"/>
+    <path d="M10 43c5-20 24-35 45-35 24-1 43 17 45 41 2 24-16 47-42 49" stroke-width="1.15" opacity=".62"/>
+    <path d="M15 57c0 23 20 42 44 41M91 74c-7 10-15 16-26 19M34 16l4-2m55 12 3 5" stroke-width="1.3" opacity=".51"/>
+    <path d="M25 57q17-4 31 6 14-10 31-6v19q-17-4-31 6-14-10-31-6zM56 63v19m-26-19q11 0 20 6m12 0q8-5 20-6" stroke-width="1.5"/>
+    <path d="M30 43c10-12 25-13 36-4l12-6-2 9 2 9-11-5c-11 8-26 6-37-3Z" fill="currentColor" stroke="none"/>
+    <circle class="stamp-exlibris__eye" cx="42" cy="42" r="1.6" stroke="none"/>
+    <path d="M24 32v9m-4.5-4.5h9m61-5v11m-5.5-5.5h11" stroke-width="1.4"/>
+    <g fill="currentColor" stroke="none" text-anchor="middle">
+      <text class="stamp-exlibris__label" x="56" y="24" font-size="11" letter-spacing="1.65">EX LIBRIS</text>
+      <text x="56" y="93" font-size="8.4" letter-spacing="1.2">{{ config.site_name }}</text>
+    </g>
+  </g>
+</svg>
