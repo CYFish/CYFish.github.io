@@ -93,7 +93,7 @@
       90deg,
       #180901ba,
       transparent 8%,
-      transparent 92%,
+      transparent max(92%, calc(91% + 1px)),
       #180901ba
     );
   box-shadow:
@@ -226,11 +226,11 @@
   background:
     linear-gradient(
       transparent 6%,
-      #cfa863 6% 6.6%,
-      transparent 6.6% 8%,
-      #cfa863 8% 8.5%,
-      transparent 8.5% 91%,
-      #cfa863 91% 92%,
+      var(--spine-trim, #cfa863) 6% max(6.6%, calc(6% + 1px)),
+      transparent max(6.6%, calc(6% + 1px)) 8%,
+      var(--spine-trim, #cfa863) 8% max(8.5%, calc(8% + 1px)),
+      transparent max(8.5%, calc(8% + 1px)) 91%,
+      var(--spine-trim, #cfa863) 91% max(92%, calc(91% + 1px)),
       transparent 92%
     ),
     var(--cloth);
