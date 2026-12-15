@@ -50,7 +50,7 @@ docs/
   images/                     圖片與 favicon
   javascripts/                閱讀模式切換與防雷文字互動
   stylesheets/                Clean Blog 外觀與手機版樣式
-  tags.md                     標籤索引
+  tags.md                     主題索引
 drafts/                       未完成文章，不參與網站建置
 overrides/                    Clean Blog 外觀、文章列表與首頁導向模板
 hooks/clean_blog.py            摘要與文章標題的顯示處理
@@ -70,7 +70,7 @@ uv.lock                       鎖定套件版本，必須提交
 ---
 title: "我的閱讀心得"
 categories:
-  - Reading Reflections
+  - 閱讀心得
 tags:
   - 推理小說
 slug: my-reading-notes
@@ -99,7 +99,7 @@ subtitle: "讀完後留在心裡的一句話"
 book_author: "作者姓名"
 date: 2026-12-12T16:30:00+08:00
 categories:
-  - Reading Reflections
+  - 閱讀心得
 tags:
   - 推理小說
 slug: my-reading-notes
@@ -114,7 +114,7 @@ slug: my-reading-notes
 這裡開始是其餘正文。
 ```
 
-`title` 與正文標題請保持一致，不用自行加《》。分類包含 `Reading Reflections` 時，文章列表會自動將標題顯示為《書名》，心得頁封面與書櫃則使用原本的書名；其他分類的標題不加書名號。選填的 `subtitle` 顯示在文章列表與心得頁封面下方。分類、標籤使用 YAML 清單；文字包含冒號時，使用引號包住整段。
+`title` 與正文標題請保持一致，不用自行加《》。分類包含 `閱讀心得` 時，文章列表會自動將標題顯示為《書名》，心得頁封面與書櫃則使用原本的書名；其他分類的標題不加書名號。選填的 `subtitle` 顯示在文章列表與心得頁封面下方。分類、標籤使用 YAML 清單；文字包含冒號時，使用引號包住整段。
 
 `slug` 使用小寫英文、數字與連字號，例如 `copycat-killer`。同一天的文章不能使用相同 slug。
 
@@ -124,7 +124,7 @@ slug: my-reading-notes
 /blog/2026/12/12/my-reading-notes/
 ```
 
-日期或 slug 改變，網址也會改變；來源檔案的主題資料夾不會加入網址。首頁自動導向 `/blog/`。首頁列表每頁 10 篇，分類、歷年文章與標籤會依文章資料產生。
+日期或 slug 改變，網址也會改變；來源檔案的主題資料夾不會加入網址。首頁自動導向 `/blog/`。首頁列表每頁 10 篇，分類、檔案室與主題索引會依文章資料產生。每篇文章在 YAML 的 `categories` 清單填一項分類，例如「閱讀心得」或「閱讀方法」。分類頁沿用既有網址。
 
 ### 插入圖片
 
@@ -183,7 +183,7 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 
 封面使用 `docs/images/blog-cover.png`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
 
-文章頁的書名顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。頁尾提供分類與歷年文章，也可以用搜尋和標籤找文章。頂部房子圖示返回首頁，月亮圖示切換至深色模式，太陽圖示切換至淺色模式；選擇會保存在瀏覽器中，未選擇時跟隨系統設定。兩種模式都有細微紙張質感。
+文章頁的書名顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。頁尾提供分類與檔案室，也可以用搜尋和主題索引找文章。頂部房子圖示返回首頁，月亮圖示切換至深色模式，太陽圖示切換至淺色模式；選擇會保存在瀏覽器中，未選擇時跟隨系統設定。兩種模式都有細微紙張質感。
 
 ### 套件更新
 
@@ -217,7 +217,7 @@ uv run python scripts/check_site.py
 
 ## 閱讀心得書櫃
 
-進入 `/blog/` 後可從「最新文章」切換至「書櫃」，或直接開啟 `/blog/#bookshelf`。未啟用 JavaScript 時仍能瀏覽原有列表。書櫃從 Material 的完整文章集合產生，收錄分類包含 `Reading Reflections` 的已發布心得。每冊都連到原文。
+進入 `/blog/` 後可從「最新文章」切換至「書櫃」，或直接開啟 `/blog/#bookshelf`。未啟用 JavaScript 時仍能瀏覽原有列表。書櫃從 Material 的完整文章集合產生，收錄分類包含 `閱讀心得` 的已發布心得。每冊都連到原文。
 
 在文章開頭的 YAML 加入以下選填欄位。以同一篇心得涵蓋兩冊的《模仿犯》為例，日期僅示範格式。
 
@@ -265,7 +265,7 @@ date:
   created: 2023-10-09
   updated: 2024-02-15
 categories:
-  - Reading Reflections
+  - 閱讀心得
 slug: copycat-killer
 ---
 ```

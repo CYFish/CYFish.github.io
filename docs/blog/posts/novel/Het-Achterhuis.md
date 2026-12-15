@@ -10,7 +10,7 @@ finished: 2020-12-23
 date:
   created: 2020-12-23
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "世界經典文學"
 shelf: 其他

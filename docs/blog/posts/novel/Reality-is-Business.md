@@ -10,7 +10,7 @@ finished: 2021-10-16
 date:
   created: 2021-10-16
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "社會議題"
 shelf: 報導文學

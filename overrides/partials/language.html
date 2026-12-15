@@ -1,0 +1,13 @@
+{% import "partials/languages/" ~ config.theme.language ~ ".html" as lang %}
+{% import "partials/languages/en.html" as fallback %}
+{% set search_copy = {
+  "search.placeholder": "搜尋藏書與筆記",
+  "search.result.initializer": "正在翻閱魔法書⋯⋯",
+  "search.result.placeholder": "想尋找什麼呢？",
+  "search.result.one": "找到 1 篇文章",
+  "search.result.other": "找到 # 篇文章",
+  "search.result.none": "翻遍了藏書，仍未找到相關紀錄。"
+} %}
+{% macro t(key) -%}
+  {{ (search_copy.get(key) if config.theme.language == "zh-TW" else none) or lang.t(key) or fallback.t(key) or key }}
+{%- endmacro %}

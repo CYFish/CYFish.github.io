@@ -9,7 +9,7 @@ page_count: 392
 date:
   created: 2018-11-18
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "翻譯文學"
 shelf: 小說

@@ -8,7 +8,7 @@ finished: 2023-09-05
 date:
   created: 2023-10-09
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "推理／犯罪小說"
 shelf: 小說

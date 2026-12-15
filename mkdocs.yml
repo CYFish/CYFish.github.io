@@ -24,7 +24,7 @@ hooks:
 nav:
   - 部落格:
       - blog/index.md
-  - 標籤: tags.md
+  - 主題索引: tags.md
 
 plugins:
   - search:
@@ -33,7 +33,7 @@ plugins:
       post_date_format: "yyyy 年 M 月 d 日"
       post_readtime: false
       pagination_per_page: 10
-      archive_name: 歷年文章
+      archive_name: 檔案室
       categories_name: 分類
   - tags
 

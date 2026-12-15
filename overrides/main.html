@@ -15,14 +15,14 @@
     <nav class="md-header__inner clean-nav__inner" aria-label="主要導覽">
       <a class="clean-brand" href="{{ 'blog/' | url }}" aria-label="首頁" title="首頁">{% include ".icons/fontawesome/solid/house.svg" %}</a>
       <div class="clean-links">
-        <a href="{{ 'blog/' | url }}#archives">歷年文章</a>
-        <a href="{{ 'tags/' | url }}">標籤</a>
+        <a href="{{ 'blog/' | url }}#archives">檔案室</a>
+        <a href="{{ 'tags/' | url }}">主題索引</a>
       </div>
-      <button type="button" id="theme-toggle" aria-label="切換為深色模式" title="切換為深色模式" aria-pressed="false" hidden>
+      <button type="button" id="theme-toggle" aria-label="切換至深色模式" title="Nox · 熄滅魔杖" aria-pressed="false" hidden>
         <span aria-hidden="true" class="theme-sun">{% include ".icons/fontawesome/regular/sun.svg" %}</span><span aria-hidden="true" class="theme-moon">{% include ".icons/fontawesome/solid/moon.svg" %}</span>
       </button>
       {% if 'material/search' in config.plugins %}
-        <label class="md-header__button md-icon clean-search-trigger" for="__search" aria-label="搜尋文章">
+        <label class="md-header__button md-icon clean-search-trigger" for="__search" aria-label="{{ lang.t('search.placeholder') }}">
           {% include ".icons/material/magnify.svg" %}
         </label>
         {% include "partials/search.html" %}
@@ -66,8 +66,8 @@
   {% macro browse_sections(items) %}
     {% for item in items %}
       {% if item.children %}
-        {% if item.title in ['歷年文章', '分類'] %}
-          <section{% if item.title == '歷年文章' %} id="archives"{% endif %}>
+        {% if item.title in ['檔案室', '分類'] %}
+          <section{% if item.title == '檔案室' %} id="archives"{% endif %}>
             <h2>{{ item.title }}</h2>
             <div>
               {% for link in item.children %}
@@ -81,7 +81,7 @@
       {% endif %}
     {% endfor %}
   {% endmacro %}
-  <nav class="clean-browse" aria-label="依年份與分類瀏覽">{{ browse_sections(nav.items) }}</nav>
+  <nav class="clean-browse" aria-label="檔案室與分類">{{ browse_sections(nav.items) }}</nav>
   <footer class="clean-footer">
     <p>Blog powered by <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
     <p>&copy; {% include "partials/signature-fish.html" %} · {{ config.site_name }}</p>

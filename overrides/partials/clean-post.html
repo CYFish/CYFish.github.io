@@ -1,6 +1,6 @@
 <article class="clean-post">
   <a href="{{ post.url | url }}" rel="bookmark">
-    <h2>{% if 'Reading Reflections' in post.config.categories %}《{{ post.post.title | striptags | e }}》{% else %}{{ post.post.title | striptags | e }}{% endif %}</h2>
+    <h2>{% if '閱讀心得' in post.config.categories %}《{{ post.post.title | striptags | e }}》{% else %}{{ post.post.title | striptags | e }}{% endif %}</h2>
     {% if post.post.meta.subtitle %}
       <p class="post-deck">{{ post.post.meta.subtitle | e }}</p>
     {% endif %}

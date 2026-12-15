@@ -64,7 +64,7 @@ def check_site():
         if url in expected_urls:
             errors.append(f"Duplicate post URL: {url}")
         expected_urls.add(url)
-        if "Reading Reflections" in meta.get("categories", []) and not meta.get("draft"):
+        if "閱讀心得" in meta.get("categories", []) and not meta.get("draft"):
             expected_spines[url.removeprefix("blog/")] = len(meta.get("volumes") or [None])
         if not SITE.joinpath(url, "index.html").is_file():
             errors.append(f"Missing published post: {url}")

@@ -2,7 +2,7 @@
 title: "那些美好的人啊：永誌不忘，韓國世越號沉船事件"
 subtitle: "傷痛過後，留下來的人還能變好嗎？"
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "文學小說"
 slug: those-noble-people

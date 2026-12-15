@@ -11,7 +11,7 @@ finished: 2021-06-13
 date:
   created: 2021-06-30
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "報導文學"
 shelf: 報導文學

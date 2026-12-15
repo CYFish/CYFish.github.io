@@ -9,7 +9,7 @@ finished: 2022-05-07
 date:
   created: 2022-05-08
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "奇幻小說"
 shelf: 小說

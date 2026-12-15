@@ -5,7 +5,12 @@ from pathlib import Path
 import re
 
 from markupsafe import Markup
+from material.plugins.blog.structure import Category
+from mkdocs.plugins import event_priority
 from PIL import Image
+
+
+CATEGORY_IDENTIFIERS = {"閱讀心得": "Reading Reflections", "閱讀方法": "Reading Methods"}
 
 
 class Paragraphs(HTMLParser):
@@ -47,10 +52,36 @@ def clean_body(content):
     return Markup(re.sub(r"<h1\b[^>]*>.*?</h1>\s*", "", content, count=1, flags=re.S))
 
 
+def on_config(config):
+    blog_config = config.plugins["material/blog"].config
+    slugify = blog_config.categories_slugify
+
+    # Use the existing identifiers for URLs and ordering even though the
+    # category names in the article metadata are now Chinese.
+    def category_slug(name, separator):
+        return slugify(CATEGORY_IDENTIFIERS.get(name, name), separator)
+
+    blog_config.categories_slugify = category_slug
+    blog_config.categories_sort_by = lambda view: CATEGORY_IDENTIFIERS.get(view.name, view.name)
+
+
 def on_env(env, **kwargs):
     env.filters["clean_summary"] = clean_summary
     env.filters["clean_body"] = clean_body
     return env
+
+
+@event_priority(-60)
+def on_page_markdown(markdown, page, **kwargs):
+    # Material has already generated paginated headings. Preserve their old
+    # fragments as well as the fragment on the first page.
+    if not isinstance(page, Category):
+        return
+    category = page.pages[0] if page.pages else page
+    if identifier := CATEGORY_IDENTIFIERS.get(category.name):
+        anchor = identifier.lower().replace(" ", "-")
+        heading = f"# {category.name}"
+        return re.sub(rf"^{re.escape(heading)}[ \t]*(?=\n|$)", f"{heading} {{ #{anchor} }}", markdown, count=1)
 
 
 def luminance(color):
@@ -98,7 +129,7 @@ def on_page_context(context, page, config, **kwargs):
     docs_dir = Path(config.docs_dir).resolve()
     books = []
     for post in page.posts:
-        if "Reading Reflections" not in post.config.categories or post.config.draft:
+        if "閱讀心得" not in post.config.categories or post.config.draft:
             continue
         meta = post.meta
         title = meta["title"]

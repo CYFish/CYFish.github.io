@@ -8,7 +8,7 @@ word_count: 51974  # https://readmoo.com/book/210141216000101
 date:
   created: 2021-07-14
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "原創小說"
 shelf: 小說

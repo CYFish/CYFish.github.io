@@ -3,7 +3,7 @@ title: 我的閱讀劃線法
 date:
     created: 2026-12-15
 categories:
-  - "Reading Methods"
+  - "閱讀方法"
 tags:
   - "閱讀方法"
   - "閱讀劃線"

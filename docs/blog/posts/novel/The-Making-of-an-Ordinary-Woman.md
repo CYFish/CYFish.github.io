@@ -8,7 +8,7 @@ word_count: 51172  # https://readmoo.com/book/210105588000101
 finished: 2021-07-14
 date: 2022-09-10T22:35:00+08:00
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "散文"
 shelf: 散文

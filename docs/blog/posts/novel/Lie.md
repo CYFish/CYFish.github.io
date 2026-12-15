@@ -10,7 +10,7 @@ finished: 2021-07-16
 date:
   created: 2021-07-16
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "文學小說"
 shelf: 小說

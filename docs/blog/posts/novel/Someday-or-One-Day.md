@@ -9,7 +9,7 @@ finished: 2021-02-03
 date:
   created: 2021-02-03
 categories:
-  - "Reading Reflections"
+  - "閱讀心得"
 tags:
   - "劇本"
 shelf: 其他
