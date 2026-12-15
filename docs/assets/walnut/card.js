@@ -13,7 +13,6 @@ export function bindCard(books) {
     clearTimeout(timer);
     card.hidden = true;
     for (const book of group) book.classList.remove("is-raised");
-    active?.classList.remove("is-selected");
     active = null;
   }
 
@@ -40,7 +39,6 @@ export function bindCard(books) {
     active = book;
     group = books.filter((item) => item.href === book.href);
     for (const item of group) item.classList.add("is-raised");
-    book.classList.add("is-selected");
     const data = book.dataset;
     for (const key of ["series", "author", "genre"])
       field(key).textContent = data[key];

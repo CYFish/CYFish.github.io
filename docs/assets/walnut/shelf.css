@@ -216,7 +216,6 @@
 .walnut .spine.is-raised {
   transform: translateY(-1.1cqw);
   z-index: 1;
-  filter: brightness(1.1);
 }
 .walnut .spine:focus-visible {
   outline: 2px solid #f9d886;

@@ -3,7 +3,6 @@
   src: url("fonts/walnut-ink.woff") format("woff");
   font-display: swap;
 }
-.walnut .spine.is-selected { filter: brightness(1.25); }
 #walnut-card [hidden], #walnut-card[hidden] { display: none; }
 #walnut-card {
   position: fixed;
