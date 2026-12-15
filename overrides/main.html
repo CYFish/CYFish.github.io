@@ -83,6 +83,6 @@
   <nav class="clean-browse" aria-label="依年份與分類瀏覽">{{ browse_sections(nav.items) }}</nav>
   <footer class="clean-footer">
     <p>Blog powered by <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
-    <p>&copy; {{ config.site_author }} · {{ config.site_name }}</p>
+    <p>&copy; {% include "partials/signature-fish.html" %} · {{ config.site_name }}</p>
   </footer>
 {% endblock %}

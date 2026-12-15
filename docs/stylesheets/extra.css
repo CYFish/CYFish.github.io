@@ -172,6 +172,17 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 .md-typeset p { margin: 30px 0; }
 .md-typeset a, .clean-browse a, .clean-back a { color: var(--accent); }
 .clean-meta a { color: inherit; }
+.signature-fish {
+  display: inline-block;
+  width: 1em;
+  vertical-align: -0.12em;
+}
+.signature-fish svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  transform: scaleX(-1);
+}
 .md-typeset h2, .md-typeset h3 { color: var(--ink); font-weight: 700; }
 .md-typeset img { display: block; max-width: 100%; height: auto; margin: 30px auto; }
 [dir] .md-typeset blockquote {
