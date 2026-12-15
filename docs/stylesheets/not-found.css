@@ -1,0 +1,63 @@
+.md-header.clean-nav {
+  position: relative;
+  color: var(--ink);
+}
+.clean-nav a:hover { color: var(--accent); }
+.clean-nav .md-search__form { background-color: var(--panel); }
+.clean-nav .md-search__icon,
+.clean-nav .md-search__input::placeholder { color: var(--muted); }
+
+.md-main__inner.md-grid {
+  width: min(100% - 32px, 850px);
+  margin-top: clamp(14px, 3vw, 40px);
+}
+.room-not-found {
+  position: relative;
+  padding: clamp(24px, 4vw, 42px) clamp(14px, 4vw, 50px);
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 3%, var(--paper));
+  text-align: center;
+}
+.room-not-found::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.room-not-found__map {
+  width: min(100%, 390px);
+  aspect-ratio: 5 / 4;
+  margin: 0 auto 10px;
+  background: var(--accent);
+  mask: url("../images/404-stairs.png") center / contain no-repeat;
+}
+.room-not-found .room-not-found__code {
+  margin: 0;
+  color: var(--accent);
+  font: 600 clamp(60px, 9vw, 112px)/.86 var(--reading-serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: .065em;
+}
+.room-not-found h1 {
+  margin: 13px 0 10px;
+  color: var(--ink);
+  font: 700 clamp(26px, 4vw, 47px)/1.24 var(--reading-serif);
+  text-wrap: balance;
+}
+.room-not-found .room-not-found__description {
+  margin: 0;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.room-not-found .room-not-found__home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 8px 24px;
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 700;
+}

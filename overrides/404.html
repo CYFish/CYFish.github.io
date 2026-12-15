@@ -1,6 +1,22 @@
 {% extends "main.html" %}
 
+{% block htmltitle %}
+  <title>404 · 看來樓梯又移動了。 - {{ config.site_name }}</title>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'stylesheets/not-found.css' | url }}">
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
 {% block content %}
-  <p>這個頁面不存在，或已經搬到其他位置。</p>
-  <p><a href="{{ 'blog/' | url }}">返回文章列表 →</a></p>
+  <section class="room-not-found" aria-labelledby="page-title">
+    <div class="room-not-found__map" aria-hidden="true"></div>
+    <p class="room-not-found__code">404</p>
+    <h1 id="page-title">看來樓梯又移動了。</h1>
+    <p class="room-not-found__description">你正在尋找的房間，似乎不在這張地圖上。</p>
+    <a class="room-not-found__home" href="{{ 'blog/' | url }}">返回書房</a>
+  </section>
 {% endblock %}
