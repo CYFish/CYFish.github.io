@@ -11,8 +11,8 @@
   --accent: #8C5A3C;
   --warning: #FDF6EC;
   --divider: rgba(110, 106, 101, 0.15);
-  --reading-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --reading-serif: "Noto Serif TC", Georgia, serif;
+  --reading-sans: Lato, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --reading-serif: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
   --md-text-font: var(--reading-sans);
   --md-primary-fg-color: var(--accent);
   --md-accent-fg-color: var(--accent);
@@ -230,7 +230,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 .clean-post .post-deck {
   margin: 0;
   color: var(--ink);
-  font: 500 20px/1.55 "Source Han Sans TC", var(--reading-sans);
+  font: 500 20px/1.55 Lato, "Source Han Sans TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 .clean-summary {
   display: -webkit-box;

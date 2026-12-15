@@ -109,7 +109,7 @@
   background: url(assets/lip.webp) center/100% 100%;
   color: #ffe1a0;
   font:
-    500 clamp(14px, 1.55cqw, 24px) Georgia,
+    500 clamp(14px, 1.55cqw, 24px) "Cormorant Garamond", Georgia,
     "Songti TC",
     serif;
   text-shadow: 0 1px 2px #301501;
@@ -235,9 +235,7 @@
     ),
     var(--cloth);
   color: var(--spine-ink, #fce7bb);
-  font:
-    600 1.62cqw/1.1 "Noto Serif TC",
-    serif;
+  font: 600 1.62cqw/1.1 var(--reading-serif);
 }
 .walnut .bound[data-cover-cloth]::after {
   background: linear-gradient(90deg, #10030040, transparent 24% 76%, #10030040);
