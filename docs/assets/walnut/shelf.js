@@ -18,6 +18,7 @@ for (const book of books)
     sections.set(book.dataset.section, "");
 // The sprite's lower row contains 48-pixel cells with different spine widths.
 const spriteWidth = 440;
+const spriteSpineHeight = 472 / 1.8154;
 const spines = {
   "copycat-killer-1": [0, 44],
   "copycat-killer-2": [1, 40],
@@ -82,7 +83,7 @@ function boundSpineWidth({ wordCount, pageCount }) {
 }
 function layout(compact) {
   const rows = [];
-  const height = 19 * (compact ? 1.65 : 1);
+  const height = compact ? 34.65 : 21;
   for (const [name, en] of sections) {
     let row;
     for (const book of books) {
@@ -91,7 +92,8 @@ function layout(compact) {
       const [cell, w] = Object.hasOwn(spines, book.dataset.spine)
         ? spines[book.dataset.spine]
         : [-1, boundSpineWidth(book.dataset)];
-      const width = (height * w) / 200 / 0.896;
+      const sourceHeight = cell >= 0 ? spriteSpineHeight : 200;
+      const width = (height * w) / sourceHeight / 0.896;
       if (!row || row.used + width > 99.8) {
         row = { name, en, used: 0, books: [], items: [] };
         rows.push(row);
