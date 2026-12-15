@@ -104,6 +104,26 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 #__search:checked ~ .clean-nav .md-search__form { color: var(--ink); background: var(--paper); }
 #__search:checked ~ .clean-nav .md-search__input::placeholder { color: var(--muted); }
 .clean-search-trigger { display: none; }
+.search-initializer {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  vertical-align: middle;
+  line-height: 1;
+}
+.search-initializer svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #__search:checked ~ .clean-nav .search-initializer__orbit {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: search-orbit 14s linear infinite;
+  }
+  @keyframes search-orbit { to { transform: rotate(360deg); } }
+}
 
 .intro-header {
   position: relative;

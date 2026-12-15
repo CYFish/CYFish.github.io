@@ -9,5 +9,12 @@
   "search.result.none": "翻遍了藏書，仍未找到相關紀錄。"
 } %}
 {% macro t(key) -%}
-  {{ (search_copy.get(key) if config.theme.language == "zh-TW" else none) or lang.t(key) or fallback.t(key) or key }}
+  {%- if config.theme.language == "zh-TW" and key == "search.result.initializer" -%}
+    <span class="search-initializer">
+      {% include "partials/search-armillary.html" %}
+      {{ search_copy[key] }}
+    </span>
+  {%- else -%}
+    {{ (search_copy.get(key) if config.theme.language == "zh-TW" else none) or lang.t(key) or fallback.t(key) or key }}
+  {%- endif -%}
 {%- endmacro %}
