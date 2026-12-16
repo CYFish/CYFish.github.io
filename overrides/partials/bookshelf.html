@@ -31,7 +31,9 @@
   <canvas id="walnut-trail" aria-hidden="true"></canvas>
   <aside id="walnut-card" aria-label="藏書卡" hidden>
     <button type="button" class="stamp-close" aria-label="收起藏書卡">×</button>
-    <div class="stamp-header" aria-hidden="true">✧ ─── ❦ ─── ✧</div>
+    <svg class="stamp-header" aria-hidden="true" focusable="false" viewBox="0 0 320 60">
+      <use href="{{ 'assets/ornaments.svg' | asset_url }}#orn-c2"></use>
+    </svg>
     <div class="stamp-body">
       <div class="stamp-info" aria-live="polite">
         <div class="stamp-series"></div>
