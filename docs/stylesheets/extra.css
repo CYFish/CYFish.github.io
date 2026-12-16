@@ -71,6 +71,10 @@ body {
   background: var(--paper);
   font: 400 16px/1.6 var(--reading-sans);
 }
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme-cast="lumos"] body { transition: background-color 490ms ease-out, color 490ms ease-out; }
+  [data-theme-cast="nox"] body { transition: background-color 610ms ease-in-out, color 610ms ease-in-out; }
+}
 a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 ::selection { color: var(--paper); background: var(--accent); }
 
@@ -550,8 +554,9 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  background: radial-gradient(circle, #fff0cbaa, #e4af5258 25%, #d7a44a19 53%, transparent 71%);
+  background: radial-gradient(circle, #fff3d6 0%, #f4cf87ad 19%, #e4af5266 38%, #d7a44a22 58%, transparent 72%);
 }
+[data-theme-cast] .clean-nav { overflow-x: clip; }
 #theme-toggle .theme-sun, #theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
 #theme-toggle[aria-pressed="true"] .theme-sun { display: inline; }
 
