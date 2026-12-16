@@ -45,7 +45,7 @@ category_dividers:
 | 極簡印刷 | D1 | `orn-d1` | 菱形花飾 | Diamond Ornament | 取中央三枚菱形作為文末備選 |
 | 極簡印刷 | D2 | `orn-d2` | 三葉印刷花飾 | Fleuron | 圖集收錄原圖。設計提案為三片葉尖拉高、底部加小十字 |
 | 極簡印刷 | D3 | `orn-d3` | 四芒星 | Four-point Star | 偏好原圖；取中央星芒作為預設文末花飾的候選 |
-| 極簡印刷 | D4 | `orn-d4` | 書法無限結 | Calligraphic Knot | 偏好原圖；適合短篇轉場或頁尾 |
+| 極簡印刷 | D4 | `orn-d4` | 書法無限結 | Calligraphic Knot | 首頁標題與副標題之間；封面上的線條略為加粗 |
 | 極簡印刷 | D5 | `orn-d5` | 雙線古典花飾 | Decorative Rule | 已從使用候選移除。ID 留在表中方便查回附件 |
 | 極簡印刷 | D6 | `orn-d6` | 墨水滴 | Ink Drop | 原圖備選；適合手記文末 |
 | 邊角雕花 | E1 | `orn-e1` | 維多利亞卷曲 | Victorian Corner | 特殊序頁候選。原圖與簡化卷線的修整版仍可比較 |

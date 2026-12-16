@@ -44,7 +44,11 @@
       {% set first_heading = page.toc | first if page and page.toc else none %}
       <h1 id="{% if first_heading and first_heading.level == 1 %}{{ first_heading.id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif is_post %}{{ page.title | e }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
       {% if is_blog_home %}
-        <hr class="clean-rule">
+        <div class="clean-home-divider">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 320 44">
+            <use href="{{ 'assets/ornaments.svg' | asset_url }}#orn-d4"></use>
+          </svg>
+        </div>
         {% if config.extra.clean_blog.subtitle %}
           <p class="clean-subtitle">{{ config.extra.clean_blog.subtitle | e }}</p>
         {% endif %}
