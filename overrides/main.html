@@ -15,7 +15,7 @@
 
 {% block extrahead %}
   {{ super() }}
-  <script src="{{ 'javascripts/theme.js' | url }}"></script>
+  <script src="{{ 'javascripts/theme.js' | asset_url }}"></script>
   <script src="{{ 'javascripts/spoiler.js' | url }}" defer></script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Lato:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
@@ -31,6 +31,7 @@
       </div>
       <button type="button" id="theme-toggle" aria-label="切換至深色模式" title="Nox · 熄滅魔杖" aria-pressed="false" hidden>
         <span aria-hidden="true" class="theme-sun">{% include ".icons/fontawesome/regular/sun.svg" %}</span><span aria-hidden="true" class="theme-moon">{% include ".icons/fontawesome/solid/moon.svg" %}</span>
+        <span class="theme-toggle-glow" aria-hidden="true"></span>
         <span class="theme-toggle-feedback" aria-hidden="true" hidden></span>
       </button>
       {% if 'material/search' in config.plugins %}
@@ -61,7 +62,16 @@
       {% endif %}
     </div>
     {% if is_blog_home %}
-      <img class="clean-home-seal" src="{{ 'images/fish-wax-seal.png' | url }}" alt="" width="68" height="68">
+      <button type="button" class="clean-home-seal" aria-label="喚醒魚形蠟封">
+        <img src="{{ 'images/fish-wax-seal.png' | url }}" alt="" width="68" height="68">
+        <svg viewBox="0 0 144 144" aria-hidden="true" focusable="false">
+          <path class="seal-trace" pathLength="1" d="M34 72Q43 54 61 55Q75 55 88 67L104 59L96 72L104 83L89 78Q76 88 63 90Q44 92 34 72Z"/>
+          <g class="seal-dust" fill="currentColor" stroke="#8a5429" stroke-width=".8" paint-order="stroke">
+            <path d="M129 21l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8Z"/>
+            <circle cx="139" cy="16" r="2"/><circle cx="24" cy="29" r="1.7"/>
+          </g>
+        </svg>
+      </button>
     {% endif %}
   </header>
 {% endblock %}

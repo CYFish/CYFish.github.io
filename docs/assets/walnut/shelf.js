@@ -1,6 +1,6 @@
-import { bindCard } from "./card.js";
 import { setActive } from "./magic.js";
 const library = document.getElementById("walnut-library");
+const { bindCard } = await import(new URL(library.dataset.cardScript, document.baseURI));
 const frame = document.getElementById("walnut-shelves");
 const tabs = document.getElementById("walnut-switch");
 const homeTitle = document.title;

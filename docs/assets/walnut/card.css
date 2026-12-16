@@ -83,26 +83,39 @@
   font: 600 13px/1.5 var(--reading-serif);
 }
 #walnut-card .stamp-quote {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding-top: 15px;
+  position: relative;
+  display: block;
+  padding: 15px 25px 10px;
   color: #f5d797;
   text-align: center;
 }
 .stamp-text {
-  position: relative;
-  padding-bottom: 10px;
+  display: block;
   font: 400 25px/1.32 WalnutInk, var(--reading-serif);
   text-wrap: balance;
 }
-.stamp-text::after {
-  content: "";
+.stamp-ink {
   position: absolute;
-  inset: auto 0 0;
-  height: 10px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f5d797' d='M16 16 C6 30 12 34 34 32 C408 4 804 5 1190 30 C1195 30.5 1195 35.5 1190 35 C804 12 410 13 35 42 C5 45 -5 34 13 15 Q18 11 16 16Z'/%3E%3C/svg%3E") center/100% 100%;
+  bottom: 0;
+  left: 50%;
+  width: var(--stamp-line-width, calc(100% - 50px));
+  height: 11px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.stamp-sprig {
+  position: absolute;
+  top: calc(50% + 2.5px);
+  left: calc(50% - var(--stamp-line-width, calc(100% - 50px)) / 2 - 25px);
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.stamp-sprig--end {
+  left: auto;
+  right: calc(50% - var(--stamp-line-width, calc(100% - 50px)) / 2 - 25px);
+  transform: translateY(-50%) scaleX(-1);
 }
 .stamp-exlibris {
   display: block;
@@ -115,8 +128,8 @@
 .stamp-exlibris__eye { fill: var(--card-cloth); }
 .stamp-exlibris__label { font: 700 11px var(--reading-serif); }
 @media (prefers-reduced-motion: no-preference) {
-  .stamp-text::after { animation: ink-line .55s ease-out both; }
-  .stamp-quote:is(:hover, :focus-visible) .stamp-text::after { animation-name: ink-again; }
+  [data-magic-effects="on"] .stamp-ink { animation: ink-line .55s ease-out both; }
+  [data-magic-effects="on"] .stamp-quote:is(:hover, :focus-visible) .stamp-ink { animation-name: ink-again; }
   @keyframes ink-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes ink-again { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 }

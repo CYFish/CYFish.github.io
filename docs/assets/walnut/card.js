@@ -4,6 +4,7 @@ export function bindCard(books) {
   const closeButton = field("close");
   const cover = field("cover");
   const quote = field("quote");
+  const quoteText = field("text");
   const image = cover.querySelector("img");
   const fallback = cover.querySelector("span");
   const date = card.querySelector("time");
@@ -11,6 +12,13 @@ export function bindCard(books) {
   let active, timer, touch;
   let returningFocus = false;
   let group = [];
+
+  function alignQuote() {
+    const range = document.createRange();
+    range.selectNodeContents(quoteText);
+    const width = Math.max(0, ...Array.from(range.getClientRects(), rect => rect.width));
+    if (width > 0) quote.style.setProperty("--stamp-line-width", width + "px");
+  }
 
   function focusBook(book) {
     returningFocus = true;
@@ -62,7 +70,7 @@ export function bindCard(books) {
     for (const key of ["series", "author", "genre"])
       field(key).textContent = data[key];
     field("name").textContent = data.title;
-    field("text").textContent = data.subtitle;
+    quoteText.textContent = data.subtitle;
     date.dateTime = date.textContent = data.date;
     cover.href = quote.href = book.href;
     cover.setAttribute("aria-label", "閱讀《" + data.title + "》心得");
@@ -74,6 +82,7 @@ export function bindCard(books) {
     card.classList.toggle("sheet", sheet);
     card.hidden = false;
     card.scrollTop = 0;
+    alignQuote();
     position();
   }
 
@@ -127,5 +136,7 @@ export function bindCard(books) {
   window.addEventListener("resize", position);
   small.addEventListener("change", () => close(card.contains(document.activeElement)));
   new ResizeObserver(position).observe(card);
+  new ResizeObserver(alignQuote).observe(quoteText);
+  document.fonts.ready.then(alignQuote);
   return close;
 }

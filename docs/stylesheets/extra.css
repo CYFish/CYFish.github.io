@@ -186,9 +186,44 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   left: 50%;
   bottom: 0;
   width: clamp(52px, 9vw, 68px);
-  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
   transform: translate(-50%, 50%);
   filter: drop-shadow(0 2px 4px rgba(65, 38, 16, .28));
+}
+[data-magic-effects="off"] .clean-home-seal { cursor: default; }
+.clean-home-seal :is(img, svg) { display: block; width: 100%; height: 100%; }
+.clean-home-seal svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  color: #f9d78b;
+}
+.seal-trace {
+  opacity: 0;
+  fill: none;
+  stroke: #ffedb6;
+  stroke-width: 3.25;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #8f572a) drop-shadow(0 0 3px #f4bf62);
+}
+.seal-dust { opacity: 0; }
+[data-magic-effects="on"] .clean-home-seal.is-awake .seal-trace { opacity: .75; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-magic-effects="on"] .clean-home-seal.is-awake .seal-trace { animation: seal-trace 1540ms ease-out both; }
+  [data-magic-effects="on"] .clean-home-seal.is-awake .seal-dust { animation: seal-dust 690ms 790ms ease-out both; }
+}
+@keyframes seal-trace {
+  0% { opacity: .9; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  49%, 76% { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@keyframes seal-dust {
+  0%, 100% { opacity: 0; }
+  28% { opacity: .92; }
 }
 .intro-header--post .intro-header__content { width: min(100% - 40px, 680px); text-align: center; }
 .intro-header--post h1 { font-size: 60px; line-height: 1.2; }
@@ -326,8 +361,29 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   font: 700 28px/1.5 var(--reading-serif);
   overflow-wrap: anywhere;
 }
-.clean-post > a:hover h2, .clean-meta a:hover, .clean-browse a:hover,
+.clean-meta a:hover, .clean-browse a:hover,
 .clean-back a:hover, .md-typeset a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.clean-post > a:is(:hover, :focus-visible) { text-decoration: none; }
+.clean-post h2 span {
+  padding-bottom: .13em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 12' preserveAspectRatio='none'%3E%3Cpath fill='%238C5A3C' d='M1 4.7 C20 4.4 40 4.8 70 4.85 C125 5 190 5.05 233 5.1 Q252 5.1 259 5.35 Q248 5.75 232 5.9 C185 6.05 110 6.1 65 6.2 C35 6.35 14 6.75 2 6.25 Q0 5.8 1 4.7Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0 8px;
+}
+:root[data-theme="dark"] .clean-post h2 span { filter: brightness(1.35); }
+.clean-post > a:is(:hover, :focus-visible) h2 {
+  color: color-mix(in srgb, var(--accent) 65%, var(--ink));
+}
+.clean-post > a:is(:hover, :focus-visible) h2 span { background-size: 100% 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-magic-effects="on"] .clean-post h2 { transition: color 180ms ease; }
+  [data-magic-effects="on"] .clean-post > a:is(:hover, :focus-visible) h2 span {
+    transition: background-size 450ms cubic-bezier(.2,.55,.45,1);
+  }
+}
 .clean-post .post-deck {
   margin: 0;
   color: var(--ink);
@@ -487,7 +543,15 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   pointer-events: none;
 }
 #theme-toggle:focus-visible { outline: 2px solid currentColor; }
-#theme-toggle svg { display: block; width: 20px; height: 20px; margin: auto; fill: currentColor; }
+#theme-toggle svg { position: relative; z-index: 1; display: block; width: 20px; height: 20px; margin: auto; fill: currentColor; }
+.theme-toggle-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff0cbaa, #e4af5258 25%, #d7a44a19 53%, transparent 71%);
+}
 #theme-toggle .theme-sun, #theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
 #theme-toggle[aria-pressed="true"] .theme-sun { display: inline; }
 

@@ -4,7 +4,7 @@
   <button type="button" aria-pressed="true">手札</button>
   <button type="button" aria-pressed="false" aria-controls="walnut-library">書櫃</button>
 </div>
-<section id="walnut-library" hidden aria-label="閱讀心得書櫃">
+<section id="walnut-library" hidden aria-label="閱讀心得書櫃" data-card-script="{{ 'assets/walnut/card.js' | asset_url }}">
   <div class="shelf-tools">
     <span>藏書 {{ shelf_books | length }} 冊</span>
     <label><input type="checkbox" id="walnut-auto"> 魔法效果</label>
@@ -45,9 +45,19 @@
       <a class="stamp-cover"><img alt="" hidden><span></span></a>
     </div>
     <a class="stamp-quote">
-      <span aria-hidden="true">✧</span>
+      <svg class="stamp-sprig" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="{{ 'assets/ornaments.svg' | asset_url }}#orn-c2-sprig"></use></svg>
       <span class="stamp-text"></span>
-      <span aria-hidden="true">✧</span>
+      <svg class="stamp-ink" viewBox="0 0 260 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="stamp-ink-tail">
+            <stop offset="73%" stop-color="currentColor"/>
+            <stop offset="91%" stop-color="currentColor" stop-opacity=".91"/>
+            <stop offset="100%" stop-color="currentColor" stop-opacity=".78"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#stamp-ink-tail)" d="M27.5 10.45 C21 9.15 10.5 9.6 4.5 9.4 C.9 9.3 .15 7.25 4.1 6.55 C44 2.9 88 1.55 130 2.05 C170 2.55 214 4.45 258.3 5.25 C260.35 5.3 260.2 6.95 258.25 6.9 C213.8 6.15 169.8 4.45 130 4.05 C87.8 3.55 44.8 5.05 10.2 7.8 C16.8 7.7 24.1 7.85 28.2 8.8 C30 9.25 29.1 10.8 27.5 10.45Z"/>
+      </svg>
+      <svg class="stamp-sprig stamp-sprig--end" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><use href="{{ 'assets/ornaments.svg' | asset_url }}#orn-c2-sprig"></use></svg>
     </a>
     {% include "partials/bookplate.html" %}
   </aside>
