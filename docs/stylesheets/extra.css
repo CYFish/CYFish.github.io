@@ -330,8 +330,8 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 .clean-post-page { position: relative; }
 .reading-bookmark-rail {
   position: absolute;
-  inset: 0 0 0 auto;
-  width: 21px;
+  inset: 0 -25px 0 auto;
+  width: 44px;
   pointer-events: none;
 }
 .reading-bookmark {
@@ -339,8 +339,13 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   top: 16px;
 }
 .reading-bookmark svg { display: block; width: 100%; height: auto; }
+@media (768px < width <= 820px) {
+  .clean-post-content { max-width: calc(100% - 70px); }
+  .reading-bookmark-rail { right: -17px; }
+}
 @media (max-width: 768px) {
-  .reading-bookmark-rail { right: -17px; width: 16px; }
+  .clean-post-content { padding-inline-end: 18px; }
+  .reading-bookmark-rail { right: -17px; width: 32px; }
 }
 .clean-post-tags { margin: 40px 0; }
 .clean-back { padding-top: 20px; margin-top: 40px; border-top: 1px solid var(--divider); }
