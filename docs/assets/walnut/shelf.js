@@ -1,26 +1,18 @@
-import { setActive } from "./magic.js";
-const library = document.getElementById("walnut-library");
-const { bindCard } = await import(new URL(library.dataset.cardScript, document.baseURI));
-const frame = document.getElementById("walnut-shelves");
-const tabs = document.getElementById("walnut-switch");
-const homeTitle = document.title;
-const list = library.parentElement.querySelector(".clean-list");
-const books = Array.from(frame.children);
-const closeCard = bindCard(books);
-const sections = new Map([
+import { setActive as setMagicActive } from "./magic.js";
+
+const BOOKSHELF_HASH = "#bookshelf";
+const COMPACT_SHELF_MAX_WIDTH_PX = 560;
+const SECTION_LABELS = new Map([
   ["小說", "Fiction"],
   ["散文", "Essays"],
   ["報導文學", "Literary Journalism"],
   ["其他", "Miscellany"],
   ["待分類", "Unclassified"],
 ]);
-for (const book of books)
-  if (!sections.has(book.dataset.section))
-    sections.set(book.dataset.section, "");
 // The sprite's lower row contains 48-pixel cells with different spine widths.
-const spriteWidth = 440;
-const spriteSpineHeight = 472 / 1.8154;
-const spines = {
+const SPINE_SPRITE_WIDTH = 440;
+const SPINE_SPRITE_HEIGHT = 472 / 1.8154;
+const SPINE_SPRITES = {
   "copycat-killer-1": [0, 44],
   "copycat-killer-2": [1, 40],
   "the-making-of-an-ordinary-woman": [2, 24],
@@ -30,7 +22,7 @@ const spines = {
   "eat-the-buddha": [6, 44],
   "reality-is-business": [7, 28],
 };
-const colors = [
+const DEFAULT_SPINE_COLORS = [
   "#5b2930",
   "#385146",
   "#394558",
@@ -40,7 +32,7 @@ const colors = [
   "#315354",
   "#79542e",
 ];
-const widths = {
+const PROP_WIDTHS = {
   owl: 10,
   castle: 23,
   landscape: 23,
@@ -56,13 +48,38 @@ const widths = {
   folios: 21,
   trilogy: 19,
 };
-function asset(key) {
-  const dir = ["wand", "telescope"].includes(key)
-    ? "pair"
-    : ["journal", "notebooks", "folios", "trilogy"].includes(key)
-      ? "volumes"
-      : "props-v8";
-  return new URL("./" + dir + "/" + key + ".webp", import.meta.url).href;
+const PROP_FOLDERS = {
+  wand: "pair",
+  telescope: "pair",
+  journal: "volumes",
+  notebooks: "volumes",
+  folios: "volumes",
+  trilogy: "volumes",
+};
+const PROP_BASES = { letters: "folios", paperweight: "trilogy" };
+const ENCHANTED_PROPS = ["castle", "landscape", "paperweight"];
+
+const library = document.getElementById("walnut-library");
+const { bindCard } = await import(new URL(library.dataset.cardScript, document.baseURI));
+const shelfFrame = document.getElementById("walnut-shelves");
+const viewSwitcher = document.getElementById("walnut-switch");
+const [postListButton, bookshelfButton] = viewSwitcher.children;
+const postListTitle = document.title;
+const postList = library.parentElement.querySelector(".clean-list");
+const bookLinks = Array.from(shelfFrame.children);
+const closeCard = bindCard(bookLinks);
+const booksBySection = new Map();
+for (const name of SECTION_LABELS.keys()) booksBySection.set(name, []);
+for (const book of bookLinks) {
+  const { section } = book.dataset;
+  if (!booksBySection.has(section)) booksBySection.set(section, []);
+  booksBySection.get(section).push(book);
+}
+const propOrderSeed = bookLinks.map((book) => book.dataset.key).sort().join("|");
+
+function propImageUrl(key) {
+  const folder = PROP_FOLDERS[key] || "props-v8";
+  return new URL(`./${folder}/${key}.webp`, import.meta.url).href;
 }
 function hash(key) {
   let value = 2166136261;
@@ -105,38 +122,35 @@ function boundSpineWidth({ wordCount, pageCount }) {
   // Each doubling adds the same width, within the range that fits the shelf.
   return Math.min(55, Math.max(28, 39 + 5 * Math.log2(ratio)));
 }
-function layout(compact) {
-  const rows = [];
-  const height = compact ? 34.65 : 21;
-  for (const [name, en] of sections) {
-    let row;
-    for (const book of books) {
-      if (book.dataset.section !== name) continue;
-      const id = hash(book.dataset.key);
-      const [cell, w] = Object.hasOwn(spines, book.dataset.spine)
-        ? spines[book.dataset.spine]
+function layoutBookTiers(compact) {
+  const tiers = [];
+  const spineHeight = compact ? 34.65 : 21;
+  for (const [section, sectionBooks] of booksBySection) {
+    let tier;
+    for (const book of sectionBooks) {
+      const [spriteCell, sourceWidth] = Object.hasOwn(SPINE_SPRITES, book.dataset.spine)
+        ? SPINE_SPRITES[book.dataset.spine]
         : [-1, boundSpineWidth(book.dataset)];
-      const sourceHeight = cell >= 0 ? spriteSpineHeight : 200;
-      const width = (height * w) / sourceHeight / 0.896;
-      if (!row || row.used + width > 99.8) {
-        row = { name, en, used: 0, books: [], items: [] };
-        rows.push(row);
+      const sourceHeight = spriteCell >= 0 ? SPINE_SPRITE_HEIGHT : 200;
+      const spineWidth = (spineHeight * sourceWidth) / sourceHeight / 0.896;
+      if (!tier || tier.bookWidth + spineWidth > 99.8) {
+        tier = { section, books: [], props: [], bookWidth: 0 };
+        tiers.push(tier);
       }
       book.className = "spine";
       book.setAttribute("aria-label", book.dataset.title);
-      book.style.cssText =
-        "left:" + row.used + "%;width:" + width + "%;height:" + height + "cqw";
+      book.style.cssText = `left:${tier.bookWidth}%;width:${spineWidth}%;height:${spineHeight}cqw`;
       book.replaceChildren();
-      if (cell >= 0) {
-        book.style.setProperty("--sz", (spriteWidth * 100) / w + "%");
+      if (spriteCell >= 0) {
+        book.style.setProperty("--sz", (SPINE_SPRITE_WIDTH * 100) / sourceWidth + "%");
         book.style.setProperty(
           "--pos",
-          ((8 + cell * 48) * 100) / (spriteWidth - w) + "%",
+          ((8 + spriteCell * 48) * 100) / (SPINE_SPRITE_WIDTH - sourceWidth) + "%",
         );
       } else {
         book.classList.add("bound");
         const { coverCloth, coverInk } = book.dataset;
-        const cloth = coverCloth || colors[id % colors.length];
+        const cloth = coverCloth || DEFAULT_SPINE_COLORS[hash(book.dataset.key) % DEFAULT_SPINE_COLORS.length];
         book.style.setProperty("--cloth", cloth);
         book.style.setProperty("--spine-trim", spineTrimColor(cloth));
         if (coverInk) book.style.setProperty("--spine-ink", coverInk);
@@ -150,110 +164,111 @@ function layout(compact) {
         label.textContent = book.dataset.title.split("：")[0];
         book.append(label);
       }
-      row.books.push(book);
-      row.used += width;
+      tier.books.push(book);
+      tier.bookWidth += spineWidth;
     }
   }
-  // Keep the three enchanted objects on separate tiers whenever possible.
-  const seed = books
-    .map((book) => book.dataset.key)
-    .sort()
-    .join("|");
-  const rank = (k) => hash(seed + "|" + k);
-  const pool = Object.keys(widths).sort((a, b) => rank(a) - rank(b));
-  const priority = ["castle", "landscape", "paperweight"].sort(
-    (a, b) => rank(a) - rank(b),
-  );
-  for (let pass = 0; pass < 2; pass++)
-    for (const row of rows) {
-      const space =
-        100 -
-        row.used -
-        row.items.reduce((sum, item) => sum + item.width + 4, 0);
-      if (space <= 26) continue;
-      const factor = compact ? 1.18 : 1;
-      const fits = (k) => pool.includes(k) && widths[k] * factor + 6 <= space;
-      const key = priority.find(fits) || pool.find(fits);
-      if (!key) continue;
-      pool.splice(pool.indexOf(key), 1);
-      const base = { letters: "folios", paperweight: "trilogy" }[key];
-      const under = base && fits(base) ? base : null;
-      if (under) pool.splice(pool.indexOf(under), 1);
-      row.items.push({ key, under, width: widths[under || key] * factor });
-    }
-  return rows;
+  return tiers;
 }
-function render(compact) {
+
+function placeShelfProps(tiers, compact) {
+  // Keep the three enchanted objects on separate tiers whenever possible.
+  const rank = (key) => hash(`${propOrderSeed}|${key}`);
+  const availableProps = Object.keys(PROP_WIDTHS).sort((a, b) => rank(a) - rank(b));
+  const preferredProps = [...ENCHANTED_PROPS].sort((a, b) => rank(a) - rank(b));
+  const widthScale = compact ? 1.18 : 1;
+  for (let pass = 0; pass < 2; pass++) {
+    for (const tier of tiers) {
+      const space = 100 - tier.bookWidth -
+        tier.props.reduce((sum, prop) => sum + prop.width + 4, 0);
+      if (space <= 26) continue;
+      const fits = (key) => availableProps.includes(key) && PROP_WIDTHS[key] * widthScale + 6 <= space;
+      const key = preferredProps.find(fits) || availableProps.find(fits);
+      if (!key) continue;
+      availableProps.splice(availableProps.indexOf(key), 1);
+      const base = PROP_BASES[key];
+      const supportingProp = base && fits(base) ? base : null;
+      if (supportingProp) availableProps.splice(availableProps.indexOf(supportingProp), 1);
+      tier.props.push({ key, supportingProp, width: PROP_WIDTHS[supportingProp || key] * widthScale });
+    }
+  }
+}
+
+function renderBookshelf(compact) {
   closeCard();
-  const rows = layout(compact);
-  frame.replaceChildren();
-  for (const { name, en, books, items, used } of rows) {
+  const tiers = layoutBookTiers(compact);
+  placeShelfProps(tiers, compact);
+  shelfFrame.replaceChildren();
+  for (const { section, books, props, bookWidth } of tiers) {
     const tier = document.createElement("div");
     tier.innerHTML =
       '<div class="bay"></div><div class="deck"></div><div class="lip"></div>';
-    const bay = tier.firstChild,
-      lip = tier.lastChild;
-    const sub = document.createElement("span");
-    sub.textContent = en;
-    lip.append(name, sub);
+    const bay = tier.firstChild;
+    const lip = tier.lastChild;
+    const translatedLabel = document.createElement("span");
+    translatedLabel.textContent = SECTION_LABELS.get(section) || "";
+    lip.append(section, translatedLabel);
     bay.append(...books);
-    let gap =
-        (100 - used - items.reduce((sum, item) => sum + item.width, 0)) /
-        (items.length + 1),
-      x = used + gap;
-    for (const { key, under, width } of items) {
+    const gap =
+      (100 - bookWidth - props.reduce((sum, prop) => sum + prop.width, 0)) /
+      (props.length + 1);
+    let left = bookWidth + gap;
+    for (const { key, supportingProp, width } of props) {
       const prop = document.createElement("div");
       prop.className = "prop";
       prop.dataset.item = key;
-      prop.style.cssText = "left:" + x + "%;width:" + width + "%";
+      prop.style.cssText = `left:${left}%;width:${width}%`;
       if (["journal", "notebooks"].includes(key))
         prop.style.transform = "translateY(11%)";
-      for (const k of [key, under].filter(Boolean)) {
-        const img = new Image();
-        img.alt = "";
-        img.src = asset(k);
-        img.style.width = (100 * widths[k]) / widths[under || key] + "%";
-        prop.append(img);
+      for (const imageKey of [key, supportingProp].filter(Boolean)) {
+        const image = new Image();
+        image.alt = "";
+        image.src = propImageUrl(imageKey);
+        image.style.width = (100 * PROP_WIDTHS[imageKey]) / PROP_WIDTHS[supportingProp || key] + "%";
+        prop.append(image);
       }
       bay.append(prop);
-      x += width + gap;
+      left += width + gap;
     }
-    frame.append(tier);
+    shelfFrame.append(tier);
   }
 }
-let compact;
-function refresh() {
+
+let renderedCompactMode;
+function refreshBookshelf() {
   if (library.hidden) return;
-  const mode = library.clientWidth <= 560;
-  if (mode !== compact) {
-    render(mode);
-    compact = mode;
+  const compact = library.clientWidth <= COMPACT_SHELF_MAX_WIDTH_PX;
+  if (compact !== renderedCompactMode) {
+    renderBookshelf(compact);
+    renderedCompactMode = compact;
   }
 }
-new ResizeObserver(refresh).observe(library);
-function switchView() {
+new ResizeObserver(refreshBookshelf).observe(library);
+
+function updateViewFromHash() {
   closeCard();
-  const on = location.hash === "#bookshelf";
-  document.title = on ? tabs.dataset.bookshelfTitle : homeTitle;
-  library.hidden = !on;
-  list.hidden = on;
-  tabs.firstElementChild.setAttribute("aria-pressed", String(!on));
-  tabs.lastElementChild.setAttribute("aria-pressed", String(on));
-  refresh();
-  setActive(on);
+  const showBookshelf = location.hash === BOOKSHELF_HASH;
+  document.title = showBookshelf ? viewSwitcher.dataset.bookshelfTitle : postListTitle;
+  library.hidden = !showBookshelf;
+  postList.hidden = showBookshelf;
+  postListButton.setAttribute("aria-pressed", String(!showBookshelf));
+  bookshelfButton.setAttribute("aria-pressed", String(showBookshelf));
+  refreshBookshelf();
+  setMagicActive(showBookshelf);
 }
-tabs.hidden = false;
-tabs.firstElementChild.onclick = () => {
+
+viewSwitcher.hidden = false;
+postListButton.onclick = () => {
   history.replaceState(history.state, "", location.pathname + location.search);
-  switchView();
+  updateViewFromHash();
 };
-tabs.lastElementChild.onclick = () => {
-  history.replaceState(history.state, "", "#bookshelf");
-  switchView();
+bookshelfButton.onclick = () => {
+  history.replaceState(history.state, "", BOOKSHELF_HASH);
+  updateViewFromHash();
 };
-window.addEventListener("hashchange", switchView);
+window.addEventListener("hashchange", updateViewFromHash);
 window.addEventListener("pageshow", (event) => {
-  if (event.persisted) switchView();
+  if (event.persisted) updateViewFromHash();
 });
-window.addEventListener("pagehide", () => setActive(false));
-switchView();
+window.addEventListener("pagehide", () => setMagicActive(false));
+updateViewFromHash();

@@ -49,15 +49,18 @@ docs/
     posts/reading/            已完成的閱讀方法文章
   assets/walnut/              書櫃程式、樣式、書背圖集與手寫字型
   images/                     圖片與 favicon
-  javascripts/                閱讀模式切換與防雷文字互動
-  stylesheets/                Clean Blog 外觀與手機版樣式
+  javascripts/                色彩模式、搜尋、閱讀書籤、表格與防雷文字
+  stylesheets/                版型、響應式排版與 404 樣式
   tags.md                     主題索引
 drafts/                       未完成文章，不參與網站建置
 design/
+  final-qa.md                 2026-12-16 技術驗收紀錄
   ornaments.md                雕花設計提案與 SVG ID 對照表
   reading-highlights.md       螢光筆與底線劃線使用指南
-overrides/                    Clean Blog 外觀、文章列表與首頁導向模板
-hooks/clean_blog.py            摘要與文章標題的顯示處理
+overrides/                    共用導覽、封面、文章列表與社群分享模板
+hooks/
+  blog_presentation.py        分類網址、文章摘要、內文分隔線與資源版本
+  bookshelf.py                從文章資料整理藏書、套書與書背色彩
 scripts/check_site.py         網站產出檢查
 mkdocs.yml                    網站與主題設定
 pyproject.toml                套件需求
@@ -130,7 +133,7 @@ slug: my-reading-notes
 
 日期或 slug 改變，網址也會改變。來源檔案的主題資料夾不會加入網址。首頁自動導向 `/blog/`，手札每頁 10 篇。分類、檔案室與主題索引會依文章資料產生。文章列表在每篇下方顯示日期與分類，例如「2021-07-14 · 閱讀心得」。
 
-每篇文章在 YAML 的 `categories` 清單填一項分類，例如「閱讀心得」或「閱讀方法」。中文分類沿用 `reading-reflections` 和 `reading-methods` 網址片段，由 `hooks/clean_blog.py` 對應。
+每篇文章在 YAML 的 `categories` 清單填一項分類，例如「閱讀心得」或「閱讀方法」。分類與網址片段依序對應為 `reading-reflections` 和 `reading-methods`。對應表位於 [hooks/blog_presentation.py](hooks/blog_presentation.py)。
 
 ### 插入圖片
 
@@ -191,9 +194,13 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 
 ### 外觀調整
 
-封面使用 `docs/images/blog-cover.png`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
-
-雕花圖集在 `docs/assets/ornaments.svg`。文章可照常用 Markdown 的 `---` 加入分隔線，分類與花飾的設定方式見[書房雕花使用指南](design/ornaments.md)。
+| 要調整的項目 | 設定或程式位置 |
+| --- | --- |
+| 網站封面與首頁副標 | `mkdocs.yml` 的 `extra.clean_blog.cover` 與 `subtitle`。預設封面為 `docs/images/blog-cover.png`。 |
+| 網站導覽、封面文字與閱讀排版 | `overrides/main.html` 和 `docs/stylesheets/extra.css`。 |
+| 文章列表的標題、副標與摘要 | `overrides/partials/post-list-entry.html` 和 `hooks/blog_presentation.py`。 |
+| 社群分享預覽 | `overrides/partials/social-meta.html` 使用共用封面 `docs/images/social-cover.jpg`。文章摘要依序使用 YAML 的 `description`、`subtitle` 或第一段正文。 |
+| 文章內的雕花分隔線 | 以 Markdown 的 `---` 加入分隔線。分類設定與圖集見[書房雕花使用指南](design/ornaments.md)。 |
 
 文章頁的書名顯示在封面上，列表擷取第一段非空白文字作摘要。標題和引文使用 Cormorant Garamond 搭配 Noto Serif TC，正文使用 Lato 搭配 Noto Sans TC。文章正文為 20 px，閱讀進度書籤在手機與桌面分別寬 32 px 和 44 px。
 
@@ -250,7 +257,7 @@ volumes:
 - `shelf` 決定書架分層，順序為小說、散文、報導文學、其他、待分類。留空或省略時歸入待分類。原有 categories 和 tags 不受影響。
 - `finished` 填閱讀完成日，從舊到新排列。沒有日期時使用文章發布日期。請勿為了排序修改 date 或 slug，以免改變網址。
 - 單冊可省略 `volumes`，書名取自 `title`，心得副標另填 `subtitle`。已有專用書背圖的單冊請保留一筆含有 `spine` 的 `volumes`，鍵名與圖集對照表一致，例如 `eat-the-buddha`。套書依清單順序顯示。沒有對應圖檔時省略 `spine`，書背會使用書名和預設裝幀。有書封時，建置程式會從書封取色，搭配深色或淺色書名以保留對比。沒有可讀取的書封時，沿用固定的八色色盤。
-- 實體書背圖集位於 `docs/assets/walnut/books.webp`，對應鍵、切片與比例定義在同目錄的 `shelf.js`。新增圖片時請同步更新對照表。 《模仿犯》2013 年經典書衣版的書背擷取自[卡菈里 Calalli 的實拍](https://f452453.pixnet.net/blog/posts/10355436395)。
+- 實體書背圖集位於 `docs/assets/walnut/books.webp`。新增圖集書背時，在同目錄 `shelf.js` 的 `SPINE_SPRITES` 加入對應鍵、格號和寬度。《模仿犯》2013 年經典書衣版的書背擷取自[卡菈里 Calalli 的實拍](https://f452453.pixnet.net/blog/posts/10355436395)。
 - 書背一律等高。沒有專用書背圖時，流式書籍可填正整數 `word_count`，例如 `word_count: 120000`，固定版面書籍可填 `page_count: 280`。兩者都填時優先用字數。兩者都省略時採用中等厚度。單冊可填在文章最上層，套書請在 `volumes` 裡逐冊填寫。
 - 擺飾依藏書來源路徑及冊序固定排列。相同藏書與相同版面會得到相同結果。星塵播放結束後，隨機等待 3～5 秒再嘗試播放下一次。擺飾發光每隔 2.4～3 秒嘗試觸發，只會在完全可見的擺飾上播放。關閉魔法效果的偏好保存在瀏覽器中，系統偏好減少動態時預設關閉。
 - `book_author` 填作者。單冊建議用 `book_cover`，套書建議在各冊填 `cover`。兩者都使用相對於 `docs/` 的路徑，供書櫃卡片顯示。各冊優先使用自己的 `cover`，省略時使用 `book_cover`。沒有圖片時以書名和作者排版。

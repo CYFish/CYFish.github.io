@@ -22,7 +22,8 @@ extra:
       閱讀方法: orn-c4
 
 hooks:
-  - hooks/clean_blog.py
+  - hooks/blog_presentation.py
+  - hooks/bookshelf.py
 
 nav:
   - 部落格:

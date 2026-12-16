@@ -1,37 +1,40 @@
 (() => {
-  const trigger = document.querySelector(".clean-search-trigger");
-  const toggle = document.getElementById("__search");
-  const search = document.getElementById("clean-search");
-  const query = search.querySelector("input[name=query]");
-  const narrow = matchMedia("(width < 60em)");
+  const SEARCH_SHORTCUT_KEYS = ["f", "s", "/"];
+  const searchButton = document.querySelector(".clean-search-trigger");
+  const materialSearchToggle = document.getElementById("__search");
+  const searchDialog = document.getElementById("clean-search");
+  const queryInput = searchDialog.querySelector("input[name=query]");
+  const mobileSearchLayout = matchMedia("(width < 60em)");
 
   function openSearch() {
-    if (!toggle.checked) toggle.click();
-    query.focus();
+    if (!materialSearchToggle.checked) materialSearchToggle.click();
+    queryInput.focus();
   }
 
-  function syncTrigger() {
-    trigger.setAttribute("aria-expanded", String(toggle.checked));
-    if (!toggle.checked && narrow.matches && search.contains(document.activeElement)) {
-      trigger.focus({ preventScroll: true });
+  function syncSearchButton() {
+    searchButton.setAttribute("aria-expanded", String(materialSearchToggle.checked));
+    if (!materialSearchToggle.checked && mobileSearchLayout.matches &&
+        searchDialog.contains(document.activeElement)) {
+      searchButton.focus({ preventScroll: true });
     }
   }
 
-  trigger.addEventListener("click", openSearch);
-  toggle.addEventListener("change", syncTrigger);
-  syncTrigger();
+  searchButton.addEventListener("click", openSearch);
+  materialSearchToggle.addEventListener("change", syncSearchButton);
+  syncSearchButton();
 
   // Material focuses the query directly. On narrow screens it must be revealed first.
   document.addEventListener("keydown", (event) => {
     const target = event.target;
-    if (!narrow.matches || toggle.checked || event.defaultPrevented || event.isComposing ||
-        event.altKey || event.ctrlKey || event.metaKey || !["f", "s", "/"].includes(event.key) ||
+    if (!mobileSearchLayout.matches || materialSearchToggle.checked ||
+        event.defaultPrevented || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || !SEARCH_SHORTCUT_KEYS.includes(event.key) ||
         !(target instanceof HTMLElement) || target.closest("input, textarea, select") ||
         target.isContentEditable) return;
 
     event.preventDefault();
     event.stopPropagation();
     openSearch();
-    query.select();
+    queryInput.select();
   });
 })();

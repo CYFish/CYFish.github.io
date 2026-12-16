@@ -1,0 +1,19 @@
+{% set article = excerpt.post %}
+<article class="clean-post">
+  <a href="{{ excerpt.url | url }}" rel="bookmark">
+    <h2><span>{% if '閱讀心得' in excerpt.config.categories %}《{{ article.title | striptags | e }}》{% else %}{{ article.title | striptags | e }}{% endif %}</span></h2>
+    {% if article.meta.subtitle %}
+      <p class="post-deck">{{ article.meta.subtitle | e }}</p>
+    {% endif %}
+  </a>
+  {% set summary = excerpt | excerpt_summary %}
+  {% if summary %}
+    <p class="clean-summary">{{ summary | truncate(180, true, '…') | e }}</p>
+  {% endif %}
+  <p class="clean-meta">
+    <time datetime="{{ excerpt.config.date.created.isoformat() }}">{{ excerpt.config.date.created.strftime("%Y-%m-%d") }}</time>
+    {% for category in excerpt.categories %}
+      · <a href="{{ category.url | url }}">{{ category.title }}</a>
+    {% endfor %}
+  </p>
+</article>
