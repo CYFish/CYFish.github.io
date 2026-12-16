@@ -368,15 +368,15 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   padding-bottom: .13em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 12' preserveAspectRatio='none'%3E%3Cpath fill='%238C5A3C' d='M1 4.7 C20 4.4 40 4.8 70 4.85 C125 5 190 5.05 233 5.1 Q252 5.1 259 5.35 Q248 5.75 232 5.9 C185 6.05 110 6.1 65 6.2 C35 6.35 14 6.75 2 6.25 Q0 5.8 1 4.7Z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 12' preserveAspectRatio='none'%3E%3Cstyle%3E%40media(prefers-color-scheme:dark)%7Bpath%7Bfill:%23ca9c69%7D%7D%3C/style%3E%3Cpath fill='%238C5A3C' d='M1 4.7 C20 4.4 40 4.8 70 4.85 C125 5 190 5.05 233 5.1 Q252 5.1 259 5.35 Q248 5.75 232 5.9 C185 6.05 110 6.1 65 6.2 C35 6.35 14 6.75 2 6.25 Q0 5.8 1 4.7Z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: left bottom;
   background-size: 0 8px;
 }
-:root[data-theme="dark"] .clean-post h2 span { filter: brightness(1.35); }
 .clean-post > a:is(:hover, :focus-visible) h2 {
   color: color-mix(in srgb, var(--accent) 65%, var(--ink));
 }
+:root[data-theme="dark"] .clean-post > a:is(:hover, :focus-visible) h2 { color: #DDB56B; }
 .clean-post > a:is(:hover, :focus-visible) h2 span { background-size: 100% 8px; }
 @media (prefers-reduced-motion: no-preference) {
   [data-magic-effects="on"] .clean-post h2 { transition: color 180ms ease; }
