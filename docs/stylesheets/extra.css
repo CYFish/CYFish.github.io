@@ -327,6 +327,35 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+.highlight-red {
+  --highlight-fill: light-dark(#E2B9B0, #65413F);
+  --highlight-line: light-dark(#B9685F, #D09A8D);
+}
+.highlight-yellow {
+  --highlight-fill: light-dark(#E6D6A3, #5D512F);
+  --highlight-line: light-dark(#B3811E, #D7BB77);
+}
+.highlight-blue {
+  --highlight-fill: light-dark(#B6CCD7, #354F61);
+  --highlight-line: light-dark(#5A8EAC, #95B9CD);
+}
+.highlight-green {
+  --highlight-fill: light-dark(#C1D0B5, #3F553C);
+  --highlight-line: light-dark(#668F5B, #A9C29A);
+}
+.highlight-purple {
+  --highlight-fill: light-dark(#D7C3DA, #58435F);
+  --highlight-line: light-dark(#9B7AB0, #C9ABD3);
+}
+.highlight-marker {
+  background-color: var(--highlight-fill);
+  border-bottom: 2px solid var(--highlight-line);
+}
+.highlight-underline {
+  text-decoration: underline solid var(--highlight-line) 3px;
+  text-underline-offset: .18em;
+  text-decoration-skip-ink: none;
+}
 .clean-post-page { position: relative; }
 .reading-bookmark-rail {
   position: absolute;
