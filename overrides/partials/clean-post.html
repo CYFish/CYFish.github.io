@@ -10,7 +10,7 @@
     <p class="clean-summary">{{ summary | truncate(180, true, '…') | e }}</p>
   {% endif %}
   <p class="clean-meta">
-    Posted by {% include "partials/signature-fish.html" %} on <time datetime="{{ post.config.date.created.isoformat() }}">{{ post.config.date.created.strftime("%Y-%m-%d") }}</time>
+    {% include "partials/signature-fish.html" %} · 發布於 <time datetime="{{ post.config.date.created.isoformat() }}">{{ post.config.date.created.strftime("%Y-%m-%d") }}</time>
     {% for category in post.categories %}
       · <a href="{{ category.url | url }}">{{ category.title }}</a>
     {% endfor %}

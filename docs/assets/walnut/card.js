@@ -1,25 +1,39 @@
 export function bindCard(books) {
   const card = document.getElementById("walnut-card");
   const field = (name) => card.querySelector(".stamp-" + name);
+  const closeButton = field("close");
   const cover = field("cover");
+  const quote = field("quote");
   const image = cover.querySelector("img");
   const fallback = cover.querySelector("span");
   const date = card.querySelector("time");
   const small = matchMedia("(max-width: 700px)");
   let active, timer, touch;
+  let returningFocus = false;
   let group = [];
 
-  function close() {
+  function focusBook(book) {
+    returningFocus = true;
+    book.focus({ preventScroll: true });
+    returningFocus = false;
+  }
+
+  function close(restoreFocus = false) {
     clearTimeout(timer);
+    const book = active;
     card.hidden = true;
-    for (const book of group) book.classList.remove("is-raised");
-    active?.classList.remove("is-selected");
+    for (const item of group) item.classList.remove("is-raised");
+    book?.classList.remove("is-selected");
+    book?.setAttribute("aria-expanded", "false");
     active = null;
+    if (restoreFocus && book) focusBook(book);
   }
 
   function leave() {
     clearTimeout(timer);
-    timer = setTimeout(close, 300);
+    timer = setTimeout(() => {
+      if (!card.contains(document.activeElement)) close();
+    }, 300);
   }
 
   function position() {
@@ -41,13 +55,14 @@ export function bindCard(books) {
     group = books.filter((item) => item.href === book.href);
     for (const item of group) item.classList.add("is-raised");
     book.classList.add("is-selected");
+    book.setAttribute("aria-expanded", "true");
     const data = book.dataset;
     for (const key of ["series", "author", "genre"])
       field(key).textContent = data[key];
     field("name").textContent = data.title;
     field("text").textContent = data.subtitle;
     date.dateTime = date.textContent = data.date;
-    cover.href = field("quote").href = book.href;
+    cover.href = quote.href = book.href;
     cover.setAttribute("aria-label", "閱讀《" + data.title + "》心得");
     image.hidden = !data.cover;
     fallback.hidden = !!data.cover;
@@ -62,6 +77,7 @@ export function bindCard(books) {
 
   for (const book of books) {
     book.setAttribute("aria-controls", card.id);
+    book.setAttribute("aria-expanded", "false");
     book.onpointerdown = (e) => { touch = e.pointerType !== "mouse"; };
     book.onpointerenter = (e) => {
       if (e.pointerType === "mouse" && !small.matches) show(book, false);
@@ -70,7 +86,7 @@ export function bindCard(books) {
       if (e.pointerType === "mouse" && !small.matches) leave();
     };
     book.onfocus = () => {
-      if (book.matches(":focus-visible")) show(book, small.matches);
+      if (!returningFocus && book !== active && book.matches(":focus-visible")) show(book, small.matches);
     };
     book.onclick = (e) => {
       if (e.detail && (small.matches || touch) && !e.ctrlKey && !e.metaKey) {
@@ -79,7 +95,7 @@ export function bindCard(books) {
       }
     };
   }
-  field("close").onclick = close;
+  closeButton.onclick = () => close(true);
   card.onpointerenter = () => clearTimeout(timer);
   card.onpointerleave = () => {
     if (!card.classList.contains("sheet")) leave();
@@ -90,11 +106,24 @@ export function bindCard(books) {
   document.addEventListener("pointerdown", outside);
   document.addEventListener("focusin", outside);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") close();
+    if (!active || e.defaultPrevented) return;
+    const focused = document.activeElement;
+    if (e.key === "Escape") {
+      close(card.contains(focused));
+    } else if (e.key === "Tab" && focused === active && !e.shiftKey) {
+      e.preventDefault();
+      closeButton.focus();
+    } else if (e.key === "Tab" && focused === closeButton && e.shiftKey) {
+      e.preventDefault();
+      focusBook(active);
+    } else if (e.key === "Tab" && focused === quote && !e.shiftKey) {
+      // Resume native tab order from the book that opened the card.
+      close(true);
+    }
   });
   window.addEventListener("scroll", position, { passive: true });
   window.addEventListener("resize", position);
-  small.addEventListener("change", close);
+  small.addEventListener("change", () => close(card.contains(document.activeElement)));
   new ResizeObserver(position).observe(card);
   return close;
 }

@@ -1,0 +1,19 @@
+{% set sections = page.toc.items %}
+{% if sections and sections[0].level == 1 %}
+  {% set sections = sections[0].children + sections[1:] %}
+{% endif %}
+{% if sections | length > 1 %}
+  <details class="article-toc">
+    <summary>文章目錄</summary>
+    <nav aria-label="文章目錄">
+      <ul>
+        {% for section in sections recursive %}
+          <li>
+            <a href="{{ section.url | e }}">{{ section.title | striptags | e }}</a>
+            {% if section.children %}<ul>{{ loop(section.children) }}</ul>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </details>
+{% endif %}

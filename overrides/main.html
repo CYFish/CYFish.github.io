@@ -20,6 +20,7 @@
       </div>
       <button type="button" id="theme-toggle" aria-label="切換至深色模式" title="Nox · 熄滅魔杖" aria-pressed="false" hidden>
         <span aria-hidden="true" class="theme-sun">{% include ".icons/fontawesome/regular/sun.svg" %}</span><span aria-hidden="true" class="theme-moon">{% include ".icons/fontawesome/solid/moon.svg" %}</span>
+        <span class="theme-toggle-feedback" aria-hidden="true" hidden></span>
       </button>
       {% if 'material/search' in config.plugins %}
         <label class="md-header__button md-icon clean-search-trigger" for="__search" aria-label="{{ lang.t('search.placeholder') }}">
@@ -35,7 +36,8 @@
   <header class="intro-header{% if is_post %} intro-header--post{% elif is_blog_home %} intro-header--home{% endif %}">
     <img class="intro-header__image" src="{{ config.extra.clean_blog.cover | url }}" alt="" fetchpriority="high">
     <div class="intro-header__content">
-      <h1 id="{% if page and page.toc %}{{ (page.toc | first).id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif is_post %}{{ page.title | e }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
+      {% set first_heading = page.toc | first if page and page.toc else none %}
+      <h1 id="{% if first_heading and first_heading.level == 1 %}{{ first_heading.id }}{% else %}page-title{% endif %}">{% if is_blog_home %}{{ config.site_name }}{% elif is_post %}{{ page.title | e }}{% elif page %}{{ page.title | striptags }}{% else %}找不到頁面{% endif %}</h1>
       {% if is_blog_home %}
         <hr class="clean-rule">
         {% if config.extra.clean_blog.subtitle %}
@@ -83,7 +85,7 @@
   {% endmacro %}
   <nav class="clean-browse" aria-label="檔案室與分類">{{ browse_sections(nav.items) }}</nav>
   <footer class="clean-footer">
-    <p>Blog powered by <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+    <p>網站由 <a href="https://www.mkdocs.org/">MkDocs</a> 產生</p>
     <p>&copy; {% include "partials/signature-fish.html" %} · {{ config.site_name }}</p>
   </footer>
 {% endblock %}

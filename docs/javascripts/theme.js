@@ -25,7 +25,16 @@
   system.addEventListener("change", apply);
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("theme-toggle");
-    button.addEventListener("click", () => {
+    if (!button) return;
+    const feedback = button.querySelector(".theme-toggle-feedback");
+    let feedbackTimer;
+    button.addEventListener("click", (event) => {
+      if (feedback && (event.pointerType === "touch" || matchMedia("(hover: none)").matches)) {
+        feedback.textContent = button.title;
+        feedback.hidden = false;
+        clearTimeout(feedbackTimer);
+        feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 1800);
+      }
       preference = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       try { localStorage.setItem(key, preference); } catch { /* Session-only choice. */ }
       apply();

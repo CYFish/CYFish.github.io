@@ -3,6 +3,9 @@
 {% block extrahead %}
   {{ super() }}
   <script src="{{ 'javascripts/reading-bookmark.js' | url }}" defer></script>
+  {% if '<table' in page.content %}
+    <script src="{{ 'javascripts/reading-tables.js' | url }}" defer></script>
+  {% endif %}
 {% endblock %}
 
 {% block container %}
@@ -17,11 +20,15 @@
           {% endfor %}
         </dl>
         <div class="review-dates">
-          {% for label, day in [('Posted on', page.config.date.created), ('Updated on', page.config.date.updated)] %}
-            {% if day and (label == 'Posted on' or day.strftime('%Y-%m-%d') != page.config.date.created.strftime('%Y-%m-%d')) %}<span>{{ label }} <time datetime="{{ day.isoformat() }}">{{ day.strftime('%Y-%m-%d') }}</time></span>{% endif %}
-          {% endfor %}
+          {% set published = page.config.date.created %}
+          {% set updated = page.config.date.updated %}
+          <span>發布於 <time datetime="{{ published.isoformat() }}">{{ published.strftime('%Y-%m-%d') }}</time></span>
+          {% if updated and updated.date() != published.date() %}
+            <span>更新於 <time datetime="{{ updated.isoformat() }}">{{ updated.strftime('%Y-%m-%d') }}</time></span>
+          {% endif %}
         </div>
       </header>
+      {% include "partials/article-toc.html" %}
       {{ page.content | clean_body }}
       <div class="clean-post-tags">
         {% include "partials/tags.html" %}
