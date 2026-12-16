@@ -29,7 +29,11 @@
         </div>
       </header>
       {% include "partials/article-toc.html" %}
-      {{ page.content | clean_body }}
+      {% set categories = page.config.categories %}
+      {% set dividers = config.extra.clean_blog.category_dividers | default({}) %}
+      {% set ornament = dividers.get(categories[0]) if categories else none %}
+      {% set divider %}{% if ornament %}{% include "partials/article-divider.html" %}{% endif %}{% endset %}
+      {{ page.content | clean_body(divider) }}
       <div class="clean-post-tags">
         {% include "partials/tags.html" %}
       </div>

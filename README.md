@@ -193,7 +193,7 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 
 封面使用 `docs/images/blog-cover.png`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
 
-雕花版本、用途與待實作的 Markdown 寫法見[書房雕花使用指南](design/ornaments.md)。
+雕花圖集在 `docs/assets/ornaments.svg`。文章可照常用 Markdown 的 `---` 加入分隔線，分類與花飾的設定方式見[書房雕花使用指南](design/ornaments.md)。
 
 文章頁的書名顯示在封面上，列表擷取第一段非空白文字作摘要。標題和引文使用 Cormorant Garamond 搭配 Noto Serif TC，正文使用 Lato 搭配 Noto Sans TC。文章正文為 20 px，閱讀進度書籤在手機與桌面分別寬 32 px 和 44 px。
 

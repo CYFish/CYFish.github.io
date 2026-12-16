@@ -268,6 +268,20 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   border: 0;
   border-top: 1px solid var(--divider);
 }
+.article-divider {
+  margin-block: 1.75em;
+  color: var(--accent);
+}
+.clean-post-content.md-typeset .article-divider hr {
+  margin: 0;
+  border: 0;
+}
+.article-divider svg {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  margin-inline: auto;
+}
 .clean-post-content.md-typeset table { font-size: 18px; }
 .clean-post-content.md-typeset table:not([class]) {
   border-color: var(--divider);

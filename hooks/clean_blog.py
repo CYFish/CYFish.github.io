@@ -50,9 +50,13 @@ def clean_summary(excerpt):
     return parser.paragraphs[0] if parser.paragraphs else ""
 
 
-def clean_body(content):
+def clean_body(content, divider=""):
     # The original article heading is rendered once, over the cover photo.
-    return Markup(re.sub(r"<h1\b[^>]*>.*?</h1>\s*", "", content, count=1, flags=re.S))
+    body = re.sub(r"<h1\b[^>]*>.*?</h1>\s*", "", content, count=1, flags=re.S)
+    if divider:
+        # Markdown renders a thematic break on its own line.
+        body = re.sub(r"^<hr\s*/?>[ \t]*$", lambda _match: divider, body, flags=re.M)
+    return Markup(body)
 
 
 def on_config(config):

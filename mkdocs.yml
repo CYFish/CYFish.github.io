@@ -17,6 +17,9 @@ extra:
   clean_blog:
     cover: images/blog-cover.png
     subtitle: 看完也不一定會說😌
+    category_dividers:
+      閱讀心得: orn-c4
+      閱讀方法: orn-c4
 
 hooks:
   - hooks/clean_blog.py
