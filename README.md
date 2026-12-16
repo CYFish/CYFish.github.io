@@ -46,13 +46,16 @@ docs/
   blog/
     index.md                  文章列表
     posts/novel/              已完成的閱讀心得
-    posts/travel/             已完成的遊記（需要時建立）
+    posts/reading/            已完成的閱讀方法文章
+  assets/walnut/              書櫃程式、樣式、書背圖集與手寫字型
   images/                     圖片與 favicon
   javascripts/                閱讀模式切換與防雷文字互動
   stylesheets/                Clean Blog 外觀與手機版樣式
   tags.md                     主題索引
 drafts/                       未完成文章，不參與網站建置
-design/ornaments.md            雕花使用指南與 SVG ID 對照表
+design/
+  ornaments.md                雕花設計提案與 SVG ID 對照表
+  reading-highlights.md       螢光筆與底線劃線使用指南
 overrides/                    Clean Blog 外觀、文章列表與首頁導向模板
 hooks/clean_blog.py            摘要與文章標題的顯示處理
 scripts/check_site.py         網站產出檢查
@@ -87,7 +90,7 @@ slug: my-reading-notes
 寫完後：
 
 1. 加上 `date`。可以只填 `2026-12-12`，要保留時間則用 `2026-12-12T16:30:00+08:00`（台北時區）。
-2. 將文章移到 `docs/blog/posts/novel/` 或 `docs/blog/posts/travel/`。
+2. 將閱讀心得移到 `docs/blog/posts/novel/`，閱讀方法文章移到 `docs/blog/posts/reading/`。遊記可在需要時放入 `docs/blog/posts/travel/`。
 3. 修正圖片相對路徑，並在摘要後加上 `<!-- more -->`。
 4. 預覽、提交並推送至 `main`。
 
@@ -125,7 +128,9 @@ slug: my-reading-notes
 /blog/2026/12/12/my-reading-notes/
 ```
 
-日期或 slug 改變，網址也會改變；來源檔案的主題資料夾不會加入網址。首頁自動導向 `/blog/`。首頁列表每頁 10 篇，分類、檔案室與主題索引會依文章資料產生。每篇文章在 YAML 的 `categories` 清單填一項分類，例如「閱讀心得」或「閱讀方法」。分類頁沿用既有網址。
+日期或 slug 改變，網址也會改變。來源檔案的主題資料夾不會加入網址。首頁自動導向 `/blog/`，最新文章每頁 10 篇。分類、檔案室與主題索引會依文章資料產生。列表日期顯示為 `Posted by` 加上魚形 SVG 署名，再接 `on YYYY-MM-DD`。
+
+每篇文章在 YAML 的 `categories` 清單填一項分類，例如「閱讀心得」或「閱讀方法」。中文分類沿用 `reading-reflections` 和 `reading-methods` 網址片段，由 `hooks/clean_blog.py` 對應。
 
 ### 插入圖片
 
@@ -139,6 +144,10 @@ slug: my-reading-notes
 
 檔名大小寫必須完全一致。圖片會自動置中並限制在內容寬度內，不需要 `<center>`。
 
+### 加上閱讀劃線
+
+文章正文和表格都可以使用螢光筆或彩色底線。HTML 寫法和五種顏色的用途見[閱讀劃線使用指南](design/reading-highlights.md)。文章表格統一使用 18 px，寬表格可在手機上橫向捲動。
+
 ## 日常發布
 
 可以使用編輯器的 Git 功能，或在專案目錄執行：
@@ -151,7 +160,7 @@ git commit -m "新增閱讀心得"
 git push origin main
 ```
 
-若也修改設定或套件，記得加入相應檔案；先看 `git status` 確認這次要提交的內容。
+若也修改模板、設定、套件或專案文件，請將相關檔案一併加入提交。用 `git status` 確認這次要發布的內容。
 
 推送後至儲存庫的 [Actions](https://github.com/CYFish/CYFish.github.io/actions) 查看 **Check and publish site**。`build` 與 `deploy` 都成功後，再開網站確認。PR 只檢查，不會發布；不用額外執行 `mkdocs gh-deploy` 或 `uv publish`。
 
@@ -184,9 +193,13 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 
 封面使用 `docs/images/blog-cover.png`，可在 `mkdocs.yml` 的 `extra.clean_blog.cover` 更換圖片路徑。主要版型在 `overrides/`，樣式在 `docs/stylesheets/extra.css`；文章內容不需要配合外觀重寫。
 
-雕花版本、用途與 Markdown 寫法提案見[書房雕花使用指南](design/ornaments.md)。
+雕花版本、用途與待實作的 Markdown 寫法見[書房雕花使用指南](design/ornaments.md)。
 
-文章頁的書名顯示在封面上；列表自動擷取第一段非空白文字作摘要，略過書封圖片，維持單欄文字列表。頁尾提供分類與檔案室，也可以用搜尋和主題索引找文章。頂部房子圖示返回首頁，月亮圖示切換至深色模式，太陽圖示切換至淺色模式；選擇會保存在瀏覽器中，未選擇時跟隨系統設定。兩種模式都有細微紙張質感。
+文章頁的書名顯示在封面上，列表擷取第一段非空白文字作摘要。標題和引文使用 Cormorant Garamond 搭配 Noto Serif TC，正文使用 Lato 搭配 Noto Sans TC。文章正文為 20 px，閱讀進度書籤在手機與桌面分別寬 32 px 和 44 px。
+
+頂部房子圖示返回首頁，也可從導覽前往檔案室、主題索引或搜尋。月亮圖示切換至深色模式並提示「Nox · 熄滅魔杖」，太陽圖示切換至淺色模式並提示「Lumos · 點亮魔杖」。選擇會保存在瀏覽器中，初次造訪時跟隨系統偏好。兩種模式都有細微紙張質感。
+
+共用樣式和書籤等資源透過模板的 `asset_url` 帶上檔案版本，檔案內容更新後瀏覽器會載入新版。
 
 ### 套件更新
 
@@ -241,11 +254,11 @@ volumes:
 - 書背一律等高。沒有專用書背圖時，流式書籍可填正整數 `word_count`，例如 `word_count: 120000`，固定版面書籍可填 `page_count: 280`。兩者都填時優先用字數。兩者都省略時採用中等厚度。單冊可填在文章最上層，套書請在 `volumes` 裡逐冊填寫。
 - 擺飾依藏書來源路徑及冊序固定排列。相同藏書與相同版面會得到相同結果。星塵播放結束後，隨機等待 3～5 秒再嘗試播放下一次。擺飾發光每隔 2.4～3 秒嘗試觸發，只會在完全可見的擺飾上播放。關閉魔法效果的偏好保存在瀏覽器中，系統偏好減少動態時預設關閉。
 - `book_author` 填作者。單冊建議用 `book_cover`，套書建議在各冊填 `cover`。兩者都使用相對於 `docs/` 的路徑，供書櫃卡片顯示。各冊優先使用自己的 `cover`，省略時使用 `book_cover`。沒有圖片時以書名和作者排版。
-- 桌機滑過書背會顯示藏書卡，套書一起抬起。手機點書背展開卡片，再點封面或手寫副標開啟心得。未填副標時顯示「翻閱手札」。
+- 桌機滑過書背或用鍵盤聚焦書背會顯示藏書卡，套書一起抬起。手機點書背展開卡片，再點封面或手寫副標開啟心得。鍵盤可從書背按 Tab 進入卡片，按 Esc 關閉。未填副標時顯示「翻閱手札」。卡片下方有專屬藏書印。
 
 ### 手寫字型
 
-藏書卡以 Google Fonts 載入 Noto Serif TC 和 Noto Sans TC。副標使用[辰宇落雁 2.0 Thin](https://github.com/Chenyu-otf/chenyuluoyan_thin) 的字元子集，改名為 WalnutInk。原作者與 SIL OFL 1.1 授權保留在 [OFL.txt](docs/assets/walnut/fonts/OFL.txt)。
+藏書卡沿用全站字體。手寫副標使用[辰宇落雁 2.0 Thin](https://github.com/Chenyu-otf/chenyuluoyan_thin) 的字元子集，改名為 WalnutInk。原作者與 SIL OFL 1.1 授權保留在 [OFL.txt](docs/assets/walnut/fonts/OFL.txt)。
 
 新增副標後，尚未收錄的字會使用後備字型。可從上游下載原始字型，在專案根目錄執行以下指令，並一併提交更新後的 `walnut-ink.woff`。
 

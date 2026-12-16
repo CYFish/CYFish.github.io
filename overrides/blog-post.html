@@ -22,9 +22,9 @@
         <div class="review-dates">
           {% set published = page.config.date.created %}
           {% set updated = page.config.date.updated %}
-          <span>發布於 <time datetime="{{ published.isoformat() }}">{{ published.strftime('%Y-%m-%d') }}</time></span>
+          <span>Posted on <time datetime="{{ published.isoformat() }}">{{ published.strftime('%Y-%m-%d') }}</time></span>
           {% if updated and updated.date() != published.date() %}
-            <span>更新於 <time datetime="{{ updated.isoformat() }}">{{ updated.strftime('%Y-%m-%d') }}</time></span>
+            <span>Updated on <time datetime="{{ updated.isoformat() }}">{{ updated.strftime('%Y-%m-%d') }}</time></span>
           {% endif %}
         </div>
       </header>

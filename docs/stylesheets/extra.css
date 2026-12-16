@@ -268,10 +268,10 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
   border: 0;
   border-top: 1px solid var(--divider);
 }
+.clean-post-content.md-typeset table { font-size: 18px; }
 .clean-post-content.md-typeset table:not([class]) {
   border-color: var(--divider);
   border-radius: 6px;
-  font-size: 14px;
 }
 .clean-post-content.md-typeset table:not([class]) th { background: var(--panel); }
 .clean-post-content.md-typeset table:not([class]) td { border-top-color: var(--divider); }
