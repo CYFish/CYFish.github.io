@@ -43,11 +43,15 @@ class Paragraphs(HTMLParser):
             self.current = None
 
 
+def first_text_paragraph(html):
+    parser = Paragraphs()
+    parser.feed(html)
+    return parser.paragraphs[0] if parser.paragraphs else ""
+
+
 def clean_summary(excerpt):
     # Image-only opening paragraphs should not become giant list thumbnails.
-    parser = Paragraphs()
-    parser.feed(excerpt.content + (excerpt.more or ""))
-    return parser.paragraphs[0] if parser.paragraphs else ""
+    return first_text_paragraph(excerpt.content + (excerpt.more or ""))
 
 
 def clean_body(content, divider=""):
@@ -84,6 +88,7 @@ def on_env(env, files, **kwargs):
 
     env.filters["asset_url"] = asset_url
     env.filters["clean_summary"] = clean_summary
+    env.filters["first_text_paragraph"] = first_text_paragraph
     env.filters["clean_body"] = clean_body
     return env
 

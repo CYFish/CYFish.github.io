@@ -15,8 +15,29 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if page.canonical_url and config.site_url %}
+    {% set social_title = config.site_name if is_blog_home else (page.meta.title or page.title or config.site_name) | striptags %}
+    {% set post_summary = (page.meta.subtitle or (page.content | first_text_paragraph)) if is_post else '' %}
+    {% set social_description = (page.meta.description or post_summary or config.site_description) | striptags | truncate(120, true, '…', 0) %}
+    {% set social_image = config.site_url.rstrip('/') ~ '/images/social-cover.jpg' %}
+    <meta property="og:type" content="{{ 'article' if is_post else 'website' }}">
+    <meta property="og:site_name" content="{{ config.site_name | e }}">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="{{ social_title | e }}">
+    <meta property="og:description" content="{{ social_description | e }}">
+    <meta property="og:url" content="{{ page.canonical_url | e }}">
+    <meta property="og:image" content="{{ social_image | e }}">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="暖色燈光下攤開的筆記本，周圍擺著書本和古董">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
   <script src="{{ 'javascripts/theme.js' | asset_url }}"></script>
   <script src="{{ 'javascripts/spoiler.js' | url }}" defer></script>
+  {% if 'material/search' in config.plugins %}
+    <script src="{{ 'javascripts/search.js' | asset_url }}" defer></script>
+  {% endif %}
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&amp;family=Lato:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Serif+TC:wght@500;700&amp;display=swap">
 {% endblock %}
@@ -35,9 +56,9 @@
         <span class="theme-toggle-feedback" aria-hidden="true" hidden></span>
       </button>
       {% if 'material/search' in config.plugins %}
-        <label class="md-header__button md-icon clean-search-trigger" for="__search" aria-label="{{ lang.t('search.placeholder') }}">
+        <button type="button" class="md-header__button md-icon clean-search-trigger" aria-label="{{ lang.t('search.placeholder') }}" aria-controls="clean-search" aria-expanded="false">
           {% include ".icons/material/magnify.svg" %}
-        </label>
+        </button>
         {% include "partials/search.html" %}
       {% endif %}
     </nav>
