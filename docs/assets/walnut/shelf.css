@@ -194,7 +194,7 @@
   background-size: var(--sz) 181.54%;
   background-position: var(--pos) 96.22%;
   border-radius: 0.26cqw;
-  transition: transform 0.2s;
+  transition: bottom 0.2s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -214,29 +214,28 @@
   border-radius: inherit;
 }
 .walnut .spine.is-raised {
-  transform: translateY(-1.1cqw);
+  bottom: 0.65cqw;
+  bottom: calc(-0.45cqw + round(nearest, 1.1cqw, var(--spine-device-pixel, 1px)));
   z-index: 1;
-  filter: brightness(1.1);
 }
 .walnut .spine:focus-visible {
   outline: 2px solid #f9d886;
   outline-offset: 1px;
 }
 .walnut .bound {
-  background:
-    linear-gradient(
-      transparent 6%,
-      #cfa863 6% 6.6%,
-      transparent 6.6% 8%,
-      #cfa863 8% 8.5%,
-      transparent 8.5% 91%,
-      #cfa863 91% 92%,
-      transparent 92%
-    ),
-    var(--cloth);
+  background: var(--cloth);
   color: var(--spine-ink, #fce7bb);
   font: 600 1.62cqw/1.1 var(--reading-serif);
 }
+.walnut .spine-trim {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 2px solid var(--spine-trim, #cfa863);
+  pointer-events: none;
+}
+.walnut .spine-trim:first-child { top: 6%; }
+.walnut .spine-trim:nth-child(2) { top: calc(6% + 4px); }
+.walnut .spine-trim:nth-child(3) { bottom: 7%; }
 .walnut .bound[data-cover-cloth]::after {
   background: linear-gradient(90deg, #10030040, transparent 24% 76%, #10030040);
 }

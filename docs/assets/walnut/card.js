@@ -23,7 +23,6 @@ export function bindCard(books) {
     const book = active;
     card.hidden = true;
     for (const item of group) item.classList.remove("is-raised");
-    book?.classList.remove("is-selected");
     book?.setAttribute("aria-expanded", "false");
     active = null;
     if (restoreFocus && book) focusBook(book);
@@ -53,8 +52,11 @@ export function bindCard(books) {
     close();
     active = book;
     group = books.filter((item) => item.href === book.href);
-    for (const item of group) item.classList.add("is-raised");
-    book.classList.add("is-selected");
+    const devicePixel = `${1 / window.devicePixelRatio}px`;
+    for (const item of group) {
+      item.style.setProperty("--spine-device-pixel", devicePixel);
+      item.classList.add("is-raised");
+    }
     book.setAttribute("aria-expanded", "true");
     const data = book.dataset;
     for (const key of ["series", "author", "genre"])
