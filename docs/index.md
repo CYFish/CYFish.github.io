@@ -7,4 +7,4 @@ hide:
 
 # 看完再說
 
-[閱讀最新文章 →](blog/index.md)
+[前往手札 →](blog/index.md)

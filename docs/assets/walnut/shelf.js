@@ -3,6 +3,7 @@ import { setActive } from "./magic.js";
 const library = document.getElementById("walnut-library");
 const frame = document.getElementById("walnut-shelves");
 const tabs = document.getElementById("walnut-switch");
+const homeTitle = document.title;
 const list = library.parentElement.querySelector(".clean-list");
 const books = Array.from(frame.children);
 const closeCard = bindCard(books);
@@ -233,6 +234,7 @@ new ResizeObserver(refresh).observe(library);
 function switchView() {
   closeCard();
   const on = location.hash === "#bookshelf";
+  document.title = on ? tabs.dataset.bookshelfTitle : homeTitle;
   library.hidden = !on;
   list.hidden = on;
   tabs.firstElementChild.setAttribute("aria-pressed", String(!on));

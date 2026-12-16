@@ -1,6 +1,12 @@
 {% extends "base.html" %}
 {% set is_post = page.config is defined and page.config.date is defined %}
 {% set is_blog_home = page.url == 'blog/' or page.is_homepage %}
+{% set title_separator = '  |  ' %}
+
+{% block htmltitle %}
+  {% set page_title = page.meta.title or page.title %}
+  <title>{% if page_title and not is_blog_home %}{{ page_title | striptags | e }}{{ title_separator }}{% endif %}{{ config.site_name | e }}</title>
+{% endblock %}
 
 {% block styles %}
   {{ super() }}

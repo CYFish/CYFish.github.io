@@ -1,7 +1,7 @@
 {% extends "main.html" %}
 
 {% block htmltitle %}
-  <title>404 · 看來樓梯又移動了。 - {{ config.site_name }}</title>
+  <title>404 · 看來樓梯又移動了。{{ title_separator }}{{ config.site_name | e }}</title>
 {% endblock %}
 
 {% block extrahead %}

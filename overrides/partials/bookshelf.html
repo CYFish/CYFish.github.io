@@ -1,7 +1,7 @@
 <link rel="stylesheet" href="{{ 'assets/walnut/shelf.css' | asset_url }}">
 <link rel="stylesheet" href="{{ 'assets/walnut/card.css' | asset_url }}">
-<div id="walnut-switch" hidden role="group" aria-label="瀏覽方式">
-  <button type="button" aria-pressed="true">最新文章</button>
+<div id="walnut-switch" hidden role="group" aria-label="瀏覽方式" data-bookshelf-title="{{ ('書櫃' ~ title_separator ~ config.site_name) | e }}">
+  <button type="button" aria-pressed="true">手札</button>
   <button type="button" aria-pressed="false" aria-controls="walnut-library">書櫃</button>
 </div>
 <section id="walnut-library" hidden aria-label="閱讀心得書櫃">
@@ -52,4 +52,4 @@
     {% include "partials/bookplate.html" %}
   </aside>
 </section>
-<script type="module" src="{{ 'assets/walnut/shelf.js' | url }}"></script>
+<script type="module" src="{{ 'assets/walnut/shelf.js' | asset_url }}"></script>
