@@ -1,9 +1,12 @@
 """Small presentation filters for the Clean Blog layout."""
 
+from functools import cache
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import re
 
+from jinja2 import pass_context
 from markupsafe import Markup
 from material.plugins.blog.structure import Category
 from mkdocs.plugins import event_priority
@@ -65,7 +68,17 @@ def on_config(config):
     blog_config.categories_sort_by = lambda view: CATEGORY_IDENTIFIERS.get(view.name, view.name)
 
 
-def on_env(env, **kwargs):
+def on_env(env, files, **kwargs):
+    @cache
+    def asset_version(path):
+        return sha256(files.get_file_from_path(path).content_bytes).hexdigest()[:12]
+
+    @pass_context
+    def asset_url(context, path):
+        url = env.filters["url"](context, path)
+        return f"{url}?v={asset_version(path)}"
+
+    env.filters["asset_url"] = asset_url
     env.filters["clean_summary"] = clean_summary
     env.filters["clean_body"] = clean_body
     return env

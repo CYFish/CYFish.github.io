@@ -37,9 +37,6 @@ plugins:
       categories_name: 分類
   - tags
 
-extra_css:
-  - stylesheets/extra.css
-
 markdown_extensions:
   - admonition
   - attr_list
