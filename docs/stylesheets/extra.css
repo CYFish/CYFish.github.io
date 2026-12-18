@@ -339,7 +339,7 @@ a:focus-visible, label:focus-visible { outline: 2px solid var(--accent); outline
 }
 .clean-post-content.md-typeset table {
   font-size: 18px;
-  line-height: 1.2;
+  line-height: 1.5;
 }
 .clean-post-content.md-typeset table:not([class]) {
   border-color: var(--divider);
