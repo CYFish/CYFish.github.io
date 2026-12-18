@@ -4,7 +4,7 @@
   {{ super() }}
   <script src="{{ 'javascripts/reading-bookmark.js' | asset_url }}" defer></script>
   {% if '<table' in page.content %}
-    <script src="{{ 'javascripts/reading-tables.js' | url }}" defer></script>
+    <script src="{{ 'javascripts/reading-tables.js' | asset_url }}" defer></script>
   {% endif %}
 {% endblock %}
 
