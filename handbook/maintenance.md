@@ -79,7 +79,7 @@ uv run --locked python scripts/check_site.py
 
 ## 遷移紀錄與復原
 
-2026-12-26 從 MkDocs Material 遷移至 Astro，文章與網址不變。`pre-astro-source-20261226` 保存遷移前的原始碼。若新版上線後要復原，還原（revert）切換用的提交並推送至 `main`，GitHub Actions 就會重新以 MkDocs 建置。
+2026-12-26 從 MkDocs Material 遷移至 Astro，文章與網址不變。`pre-astro-source-20261226` 保存遷移前的原始碼。若新版上線後要復原，在 GitHub 的[切換 PR](https://github.com/CYFish/CYFish.github.io/pull/3) 按 **Revert**，再合併產生的 PR。舊檔案會一併恢復，GitHub Actions 會重新以 MkDocs 建置。
 
 2026-12-12 從 Pelican 遷移；原始碼歷史延續至 `main`，舊文章網址不保留，Atom／RSS 已移除。
 

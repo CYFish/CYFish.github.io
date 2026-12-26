@@ -11,7 +11,6 @@
 | `handbook/` | 書櫃設計、網站維護與驗收紀錄 |
 | `astro/` | 網站設定、版型、搜尋，以及文章和書櫃的建置邏輯 |
 | `pyproject.toml`、`uv.lock`、`.python-version` | 產出檢查使用的 Python 環境 |
-| `mkdocs.yml`、`overrides/`、`hooks/` | 舊版 MkDocs 網站，已不參與發布 |
 | `scripts/check_site.py`、`.github/workflows/pages.yml` | 產出檢查及 GitHub Pages 發布流程 |
 
 ## 新增文章
