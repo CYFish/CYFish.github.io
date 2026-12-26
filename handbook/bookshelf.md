@@ -36,7 +36,7 @@ volumes:
 
 藏書卡沿用全站字體。手寫副標使用辰宇落雁 2.0 Thin 的字元子集，改名為 WalnutInk。
 
-新增副標後，尚未收錄的字會使用後備字型。可從上游下載原始字型，在專案根目錄執行以下指令，並一併提交更新後的 `walnut-ink.woff`。
+新增副標後，尚未收錄的字會使用後備字型。可從上游下載原始字型，安裝 [uv](https://docs.astral.sh/uv/getting-started/installation/)，再於專案根目錄執行以下指令，並一併提交更新後的 `walnut-ink.woff`。
 
 ```sh
 uv run --no-project --with fonttools --with pyyaml python scripts/subset_handwriting.py /path/to/ChenYuluoyan-2.0-Thin.ttf

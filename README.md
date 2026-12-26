@@ -10,8 +10,8 @@
 | `drafts/` | 未完成的文章，不參與網站建置 |
 | `handbook/` | 書櫃設計、網站維護與驗收紀錄 |
 | `astro/` | 網站設定、版型、搜尋，以及文章和書櫃的建置邏輯 |
-| `pyproject.toml`、`uv.lock`、`.python-version` | 產出檢查使用的 Python 環境 |
-| `scripts/check_site.py`、`.github/workflows/pages.yml` | 產出檢查及 GitHub Pages 發布流程 |
+| `astro/scripts/check-site.mjs`、`.github/workflows/pages.yml` | 產出檢查及 GitHub Pages 發布流程 |
+| `scripts/subset_handwriting.py` | 新增書櫃副標後，更新手寫字型的選用工具 |
 
 ## 新增文章
 
@@ -48,7 +48,7 @@ slug: my-reading-notes
 
 ## 本機預覽與檢查
 
-先安裝 Node.js 26（或 22.23.4 以上版本）與 [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.15 以上版本，在儲存庫根目錄執行下列指令。第一次使用，或套件更新後，先安裝套件。
+先安裝 Node.js 26（或 22.23.4 以上版本），在儲存庫根目錄執行下列指令。第一次使用，或套件更新後，先安裝套件。
 
 ```sh
 npm ci --prefix astro
@@ -65,12 +65,10 @@ npm run dev --prefix astro
 發布前執行與 GitHub Actions 相同的檢查。
 
 ```sh
-npm run check --prefix astro
-npm run build --prefix astro
-uv run --locked python scripts/check_site.py
+npm run verify --prefix astro
 ```
 
-檢查涵蓋文章網址、書櫃連結、站內連結與圖片，以及草稿排除。產生的 `astro/dist/` 不要編輯或提交。推送至 `main` 後，GitHub Actions 會自動檢查與發布。
+這個指令會依序檢查型別、建置網站並核對產出。檢查涵蓋文章網址、書櫃連結、站內連結與圖片，以及草稿排除。產生的 `astro/dist/` 不要編輯或提交。推送至 `main` 後，GitHub Actions 會自動檢查與發布。
 
 ## 延伸文件
 

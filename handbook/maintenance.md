@@ -64,9 +64,7 @@ Workflow 使用 GitHub 自動提供的權杖，僅部署工作有 `pages: write`
 ```bash
 npm update --prefix astro
 npm audit --prefix astro
-npm run check --prefix astro
-npm run build --prefix astro
-uv run --locked python scripts/check_site.py
+npm run verify --prefix astro
 ```
 
 確認預覽正常後，提交 `astro/package.json` 與 `astro/package-lock.json`。`package.json` 的 `overrides` 讓 Astro 使用已修補安全問題的底層套件，等 Astro 自行更新後即可移除。
