@@ -1,0 +1,119 @@
+---
+import fish from "../icons/fish.svg?raw";
+import house from "../icons/house.svg?raw";
+import moon from "../icons/moon.svg?raw";
+import sun from "../icons/sun.svg?raw";
+import Search from "../components/Search.astro";
+import magnify from "../icons/magnify.svg?raw";
+import HomeSeal from "../components/HomeSeal.astro";
+import { categoryUrl, getPosts, postYear, truncate } from "../lib/posts";
+import { assetUrl, CATEGORY_SLUGS, SITE, TITLE_SEPARATOR } from "../lib/site";
+import baseCss from "../styles/base.css?url";
+import searchCss from "../styles/search.css?url";
+
+interface Props {
+  kind: "home" | "post" | "page" | "not-found";
+  title?: string;
+  description?: string;
+}
+const { kind, title = SITE.title, description } = Astro.props;
+const isHome = kind === "home";
+// The 404 page answers for any address, so it has no hero, canonical URL, or social card.
+const isPage = kind !== "not-found";
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialDescription = truncate(description || SITE.description, 120);
+const posts = await getPosts();
+const years = [...new Set(posts.map(postYear))];
+const categories = [...new Set(posts.flatMap((post) => post.data.categories))]
+  .sort((a, b) => (CATEGORY_SLUGS[a] < CATEGORY_SLUGS[b] ? -1 : 1));
+---
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{isHome ? SITE.title : `${title}${TITLE_SEPARATOR}${SITE.title}`}</title>
+    <meta name="description" content={SITE.description}>
+    <meta name="author" content={SITE.author}>
+    <link rel="icon" href="/images/favicon/ellipsis-wax.png">
+    {isPage && <Fragment>
+      <link rel="canonical" href={canonical}>
+      <meta property="og:type" content={kind === "post" ? "article" : "website"}>
+      <meta property="og:site_name" content={SITE.title}>
+      <meta property="og:locale" content="zh_TW">
+      <meta property="og:title" content={title}>
+      <meta property="og:description" content={socialDescription}>
+      <meta property="og:url" content={canonical}>
+      <meta property="og:image" content={new URL("/images/social-cover.jpg", Astro.site).href}>
+      <meta property="og:image:type" content="image/jpeg">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="暖色燈光下攤開的筆記本，周圍擺著書本和古董">
+      <meta name="twitter:card" content="summary_large_image">
+    </Fragment>}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+    <link rel="stylesheet" href={baseCss}>
+    <link rel="stylesheet" href={searchCss}>
+    <link rel="stylesheet" href={assetUrl("stylesheets/extra.css")}>
+    <script is:inline src={assetUrl("javascripts/theme.js")}></script>
+    <script is:inline src={assetUrl("javascripts/spoiler.js")} defer></script>
+    <slot name="head" />
+  </head>
+  <body dir="ltr">
+    <a class="skip-link" href="#main">跳轉到內容</a>
+    <input type="checkbox" id="__search" autocomplete="off" hidden>
+    <header class="md-header clean-nav">
+      <nav class="md-header__inner clean-nav__inner" aria-label="主要導覽">
+        <a class="clean-brand" href="/blog/" aria-label="首頁" title="首頁"><Fragment set:html={house} /></a>
+        <div class="clean-links">
+          <a href="/blog/#archives">檔案室</a>
+          <a href="/tags/">主題索引</a>
+        </div>
+        <button type="button" id="theme-toggle" aria-label="切換至深色模式" title="Nox · 熄滅魔杖" aria-pressed="false" hidden>
+          <span aria-hidden="true" class="theme-sun"><Fragment set:html={sun} /></span><span aria-hidden="true" class="theme-moon"><Fragment set:html={moon} /></span>
+          <span class="theme-toggle-glow" aria-hidden="true"></span>
+          <span class="theme-toggle-feedback" aria-hidden="true" hidden></span>
+        </button>
+        <button type="button" class="md-icon clean-search-trigger" aria-label="搜尋藏書與筆記" aria-controls="clean-search" aria-expanded="false"><Fragment set:html={magnify} /></button>
+        <Search />
+      </nav>
+    </header>
+    <div class="md-container">
+      {isPage && (
+        <header class:list={["intro-header", (isHome || kind === "post") && `intro-header--${kind}`]}>
+          <img class="intro-header__image" src={SITE.cover} alt="" fetchpriority="high">
+          <div class="intro-header__content">
+            <h1>{title}</h1>
+            {isHome && (
+              <div class="clean-home-divider">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 320 44">
+                  <use href={`${assetUrl("assets/ornaments.svg")}#orn-d4`}></use>
+                </svg>
+              </div>
+              <p class="clean-subtitle">{SITE.subtitle}</p>
+            )}
+          </div>
+          {isHome && <HomeSeal />}
+        </header>
+      )}
+      <main class="md-main" id="main">
+        <div class="md-main__inner md-grid"><slot /></div>
+      </main>
+      <nav class="clean-browse" aria-label="檔案室與分類">
+        <section id="archives">
+          <h2>檔案室</h2>
+          <div>{years.map((year) => <a href={`/blog/archive/${year}/`}>{year}</a>)}</div>
+        </section>
+        <section>
+          <h2>分類</h2>
+          <div>{categories.map((name) => <a href={categoryUrl(name)}>{name}</a>)}</div>
+        </section>
+      </nav>
+      <footer class="clean-footer">
+        <p>網站由 <a href="https://astro.build/">Astro</a> 產生</p>
+        <p>&copy; <span class="signature-fish" role="img" aria-label="魚"><Fragment set:html={fish} /></span> · {SITE.title}</p>
+      </footer>
+    </div>
+  </body>
+</html>

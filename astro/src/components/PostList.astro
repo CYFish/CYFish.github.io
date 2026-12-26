@@ -1,0 +1,12 @@
+---
+import type { PostPage } from "../lib/posts";
+import Pagination from "./Pagination.astro";
+import PostListEntry from "./PostListEntry.astro";
+
+type Props = PostPage;
+const { posts, base, current, last } = Astro.props;
+---
+<section class="clean-list" aria-label="文章列表">
+  {posts.map((post) => <PostListEntry post={post} />)}
+  <Pagination base={base} current={current} last={last} />
+</section>

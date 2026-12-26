@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import { getPosts, groupPosts, postUrl, tagAnchor } from "../lib/posts";
+
+const byText = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const tags = [...groupPosts(await getPosts(), (post) => post.data.tags)].sort(([a], [b]) => byText(a, b));
+---
+<Base kind="page" title="主題索引">
+  <div class="md-content">
+    <article class="clean-page md-typeset">
+      {tags.map(([tag, posts]) => (
+        <h2 id={tagAnchor(tag)}><span class="md-tag">{tag}</span></h2>
+        <ul>
+          {posts.toSorted((a, b) => byText(a.data.title, b.data.title))
+            .map((post) => <li><a href={postUrl(post)}>{post.data.title}</a></li>)}
+        </ul>
+      ))}
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,14 @@
+---
+import PostList from "../../../components/PostList.astro";
+import Base from "../../../layouts/Base.astro";
+import { getPosts, paginatePosts, type PostPage } from "../../../lib/posts";
+
+export async function getStaticPaths() {
+  return paginatePosts(await getPosts(), "/blog/").slice(1)
+    .map((list) => ({ params: { page: String(list.current) }, props: { list } }));
+}
+interface Props { list: PostPage }
+---
+<Base kind="page" title="手札">
+  <div class="md-content"><PostList {...Astro.props.list} /></div>
+</Base>

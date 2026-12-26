@@ -1,0 +1,15 @@
+---
+import Bookshelf from "../../components/Bookshelf.astro";
+import PostList from "../../components/PostList.astro";
+import Base from "../../layouts/Base.astro";
+import { getPosts, paginatePosts } from "../../lib/posts";
+
+const posts = await getPosts();
+const [firstPage] = paginatePosts(posts, "/blog/");
+---
+<Base kind="home">
+  <div class="md-content">
+    <Bookshelf posts={posts} />
+    <PostList {...firstPage} />
+  </div>
+</Base>

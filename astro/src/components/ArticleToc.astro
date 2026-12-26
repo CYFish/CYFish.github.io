@@ -1,0 +1,29 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props { headings: MarkdownHeading[] }
+const sections: (MarkdownHeading & { children: MarkdownHeading[] })[] = [];
+for (const heading of Astro.props.headings) {
+  if (heading.depth === 1) continue;
+  const parent = sections.at(-1);
+  if (parent && heading.depth > parent.depth) parent.children.push(heading);
+  else sections.push({ ...heading, children: [] });
+}
+---
+{sections.length > 1 && (
+  <details class="article-toc">
+    <summary>文章目錄</summary>
+    <nav aria-label="文章目錄">
+      <ul>
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.slug}`}>{section.text}</a>
+            {section.children.length > 0 && (
+              <ul>{section.children.map((child) => <li><a href={`#${child.slug}`}>{child.text}</a></li>)}</ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+)}

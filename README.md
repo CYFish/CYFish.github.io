@@ -1,6 +1,6 @@
 # 看完再說
 
-閱讀心得與生活記錄。網站使用 MkDocs 與 Material 產生靜態頁面，以 uv 管理 Python 環境。首頁導向 `/blog/`，可以在手札與書櫃之間切換。[正式網站](https://cyfish.github.io/)
+閱讀心得與生活記錄。網站使用 Astro 產生靜態頁面。首頁導向 `/blog/`，可以在手札與書櫃之間切換。[正式網站](https://cyfish.github.io/)
 
 ## 專案架構
 
@@ -9,8 +9,9 @@
 | `docs/` | 網站內容，包含 `blog/posts/` 的文章、`images/` 的圖片及前端資源 |
 | `drafts/` | 未完成的文章，不參與網站建置 |
 | `handbook/` | 書櫃設計、網站維護與驗收紀錄 |
-| `mkdocs.yml`、`overrides/`、`hooks/` | 網站設定、版型，以及文章和書櫃的建置邏輯 |
-| `pyproject.toml`、`uv.lock`、`.python-version` | 套件需求、鎖定版本及 Python 版本 |
+| `astro/` | 網站設定、版型、搜尋，以及文章和書櫃的建置邏輯 |
+| `pyproject.toml`、`uv.lock`、`.python-version` | 產出檢查使用的 Python 環境 |
+| `mkdocs.yml`、`overrides/`、`hooks/` | 舊版 MkDocs 網站，已不參與發布 |
 | `scripts/check_site.py`、`.github/workflows/pages.yml` | 產出檢查及 GitHub Pages 發布流程 |
 
 ## 新增文章
@@ -48,23 +49,29 @@ slug: my-reading-notes
 
 ## 本機預覽與檢查
 
-先安裝 uv 0.13.15 或更新版本，在儲存庫根目錄執行下列指令。uv 會依 `.python-version` 準備 Python 3.15.3，並依 `uv.lock` 安裝套件。[uv 安裝指南](https://docs.astral.sh/uv/getting-started/installation/)
+先安裝 Node.js 26（或 22.23.4 以上版本）與 [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.15 以上版本，在儲存庫根目錄執行下列指令。第一次使用，或套件更新後，先安裝套件。
 
 ```sh
-uv sync --locked
-uv run --locked mkdocs serve
+npm ci --prefix astro
 ```
 
-開啟 <http://127.0.0.1:8000/> 預覽。儲存文章後會自動更新，用 `Ctrl+C` 停止。
+啟動預覽。
+
+```sh
+npm run dev --prefix astro
+```
+
+開啟 <http://localhost:4321/> 預覽。儲存文章後會自動更新，用 `Ctrl+C` 停止。
 
 發布前執行與 GitHub Actions 相同的檢查。
 
 ```sh
-uv run --locked mkdocs build --strict
+npm run check --prefix astro
+npm run build --prefix astro
 uv run --locked python scripts/check_site.py
 ```
 
-檢查涵蓋文章網址、書櫃連結、站內連結與圖片，以及草稿排除。產生的 `site/` 由 MkDocs 管理。推送至 `main` 後，GitHub Actions 會自動檢查與發布。
+檢查涵蓋文章網址、書櫃連結、站內連結與圖片，以及草稿排除。產生的 `astro/dist/` 不要編輯或提交。推送至 `main` 後，GitHub Actions 會自動檢查與發布。
 
 ## 延伸文件
 

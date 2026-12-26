@@ -1,0 +1,14 @@
+---
+import { pageUrl } from "../lib/posts";
+
+interface Props { base: string; current: number; last: number }
+const { base, current, last } = Astro.props;
+const pages = Array.from({ length: last }, (_, index) => index + 1);
+---
+{last > 1 && (
+  <nav class="md-pagination" aria-label="文章分頁">
+    {pages.map((page) => page === current
+      ? <span class="md-pagination__current" aria-current="page">{page}</span>
+      : <a class="md-pagination__link" href={pageUrl(base, page)}>{page}</a>)}
+  </nav>
+)}

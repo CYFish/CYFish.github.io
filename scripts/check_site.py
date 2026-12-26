@@ -11,7 +11,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = ROOT / "astro/dist"
 
 
 def read_metadata(path):
@@ -44,7 +44,7 @@ def check_site():
     errors = []
     posts = sorted((ROOT / "docs/blog/posts").rglob("*.md"))
     if not SITE.joinpath("index.html").is_file() or not posts:
-        raise SystemExit("Build the site first: uv run mkdocs build --strict")
+        raise SystemExit("Build the site first: npm run build --prefix astro")
 
     expected_urls = set()
     expected_spines = Counter()
@@ -65,7 +65,7 @@ def check_site():
             errors.append(f"Duplicate post URL: {url}")
         expected_urls.add(url)
         if "閱讀心得" in meta.get("categories", []) and not meta.get("draft"):
-            expected_spines[url.removeprefix("blog/")] = len(meta.get("volumes") or [None])
+            expected_spines[f"/{url}"] = len(meta.get("volumes") or [None])
         if not SITE.joinpath(url, "index.html").is_file():
             errors.append(f"Missing published post: {url}")
 
@@ -103,7 +103,7 @@ def check_site():
                 if unquote(parsed.fragment) not in html_info[target].ids:
                     errors.append(f"Missing anchor: {page.relative_to(SITE)} → {value}")
 
-    searchable_files = html_files + [SITE / "sitemap.xml", SITE / "search/search_index.json"]
+    searchable_files = html_files + [SITE / "sitemap.xml", SITE / "search-index.json"]
     published_text = "\n".join(p.read_text(encoding="utf-8") for p in searchable_files if p.exists())
     for draft in (ROOT / "drafts").rglob("*.md"):
         meta = read_metadata(draft)
