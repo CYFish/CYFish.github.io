@@ -32,4 +32,4 @@
 
 淺色與深色模式會自動套用各自的配色。每個模式裡，同色的螢光筆下緣和一般底線共用線色。若要調整網站配色，可到 [extra.css](../docs/stylesheets/extra.css) 編輯各顏色的 `--highlight-fill` 和 `--highlight-line`。`light-dark()` 的第一個值用於淺色模式，第二個值用於深色模式。
 
-請用 MkDocs 預覽檢查劃線。一般 Markdown 編輯器的預覽可能只顯示文字，因為它沒有載入部落格的 CSS。
+請用網站的本機預覽檢查劃線。一般 Markdown 編輯器的預覽可能只顯示文字，因為它沒有載入部落格的 CSS。

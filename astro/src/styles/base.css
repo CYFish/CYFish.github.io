@@ -1,0 +1,50 @@
+/* The few base rules that Material for MkDocs used to supply.
+   docs/stylesheets/extra.css provides everything visible on top. */
+html { box-sizing: border-box; height: 100%; overflow-x: hidden; font-size: 125%; text-size-adjust: none; -webkit-text-size-adjust: none; }
+*, ::before, ::after { box-sizing: inherit; }
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+button { margin: 0; padding: 0; border: 0; background: transparent; font-family: inherit; font-size: inherit; }
+hr { box-sizing: initial; height: .05rem; padding: 0; overflow: visible; }
+
+.skip-link { position: fixed; z-index: 10; inset: 10px auto auto 10px; padding: 6px 10px; color: var(--paper); background: var(--ink); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.md-header { z-index: 4; }
+.md-header__inner { display: flex; align-items: center; }
+.md-container { display: flex; flex-direction: column; flex-grow: 1; }
+
+.md-typeset { overflow-wrap: break-word; }
+.md-typeset :is(ul, ol, dl, figure, pre) { margin-block: 1em; }
+.md-typeset h1 { letter-spacing: -.01em; }
+.md-typeset h2 { margin: 1.6em 0 .64em; font-size: 1.5625em; line-height: 1.4; letter-spacing: -.01em; }
+.md-typeset h3 { margin: 1.6em 0 .8em; font-size: 1.25em; line-height: 1.5; letter-spacing: -.01em; }
+.md-typeset h2 + h3 { margin-top: .8em; }
+.md-typeset :is(ul, ol) { display: flow-root; margin-left: .625em; padding: 0; }
+.md-typeset li { margin-left: 1.25em; margin-bottom: .5em; }
+.md-typeset li:last-child { margin-bottom: 0; }
+.md-typeset li :is(p, blockquote, ul, ol) { margin-block: .5em; }
+.md-typeset a { word-break: break-word; }
+.md-typeset__scrollwrap { margin: 1em -.8rem; overflow-x: auto; }
+.md-typeset__table { display: inline-block; margin-bottom: .5em; padding: 0 .8rem; }
+.md-typeset table { width: 100%; border: .05rem solid; border-spacing: 0; overflow: hidden; background: var(--paper); }
+.md-typeset :is(th, td) { padding: .9375em 1.25em; vertical-align: top; text-align: left; }
+.md-typeset th { min-width: 5rem; font-weight: 700; }
+.md-typeset td { border-top: .05rem solid; }
+.md-typeset details { display: flow-root; margin: 1.5625em 0; padding: 0 .6rem; border: .075rem solid; }
+.md-typeset summary { margin: 0 -.6rem; padding: .4rem .6rem; font-weight: 700; cursor: pointer; }
+.md-tags { display: inline-flex; flex-wrap: wrap; gap: .5em; margin-top: -.125em; margin-bottom: .75em; }
+.md-tag { display: inline-flex; align-items: center; padding: .3125em .78125em; border-radius: 2.4rem; font-weight: 700; line-height: 1.6; letter-spacing: normal; }
+.md-typeset a.md-tag[href] { color: inherit; }
+.md-typeset a.md-tag[href]:hover { color: var(--paper); background: var(--accent); }
+.md-pagination { font-weight: 700; }
+.md-pagination > * { border-radius: 4px; text-align: center; }

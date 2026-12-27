@@ -1,0 +1,37 @@
+---
+import back from "../icons/arrow-left.svg?raw";
+import close from "../icons/close.svg?raw";
+import magnify from "../icons/magnify.svg?raw";
+---
+<div id="clean-search" class="md-search" role="dialog" aria-label="搜尋藏書與筆記">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form">
+      <input type="text" class="md-search__input" name="query" aria-label="搜尋藏書與筆記" placeholder="搜尋藏書與筆記" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search" required>
+      <label class="md-search__icon md-icon" for="__search"><Fragment set:html={magnify} /><Fragment set:html={back} /></label>
+      <div class="md-search__options">
+        <button type="reset" class="md-search__icon md-icon" title="清除" aria-label="清除" tabindex="-1"><Fragment set:html={close} /></button>
+      </div>
+    </form>
+    <div class="md-search__output" inert>
+      <div class="md-search__scrollwrap">
+        <div class="md-search-result">
+          <div class="md-search-result__meta" role="status" aria-atomic="true"><span class="search-initializer">
+            <svg viewBox="48 4 84 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M90 17v41M60 17q-1 30 30 41m30-41q1 30-30 41M60 17q30-16 60 0M73 58h34l9 7H64Z"/>
+              <g class="search-initializer__orbit">
+                <ellipse cx="90" cy="25" rx="36" ry="8" transform="rotate(-30 90 25)"/>
+                <ellipse cx="90" cy="25" rx="36" ry="8" transform="rotate(30 90 25)"/>
+              </g>
+            </svg>
+            正在翻閱魔法書⋯⋯
+          </span></div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  import "../scripts/search";
+</script>

@@ -1,0 +1,17 @@
+---
+// Adapts the rendered Markdown passed as the slot to the reading layout.
+import { assetUrl } from "../lib/site";
+
+interface Props { ornament?: string }
+const { ornament } = Astro.props;
+const divider = ornament && `<div class="article-divider"><hr><svg aria-hidden="true" focusable="false" viewBox="0 0 320 60"><use href="${assetUrl("assets/ornaments.svg")}#${ornament}"></use></svg></div>`;
+
+let html = await Astro.slots.render("default");
+// The title is already shown over the cover photo.
+html = html.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>\s*/, "");
+if (divider) html = html.replace(/<hr\s*\/?>/g, divider);
+html = html
+  .replace(/<table>/g, '<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table>')
+  .replace(/<\/table>/g, "</table></div></div>");
+---
+<Fragment set:html={html} />

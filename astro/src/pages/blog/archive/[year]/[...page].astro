@@ -1,0 +1,16 @@
+---
+import PostList from "../../../../components/PostList.astro";
+import Base from "../../../../layouts/Base.astro";
+import { getPosts, groupPosts, pageParam, paginatePosts, postYear, type PostPage } from "../../../../lib/posts";
+
+export async function getStaticPaths() {
+  const years = groupPosts(await getPosts(), (post) => [postYear(post)]);
+  return [...years].flatMap(([year, posts]) => paginatePosts(posts, `/blog/archive/${year}/`)
+    .map((list) => ({ params: { year, page: pageParam(list) }, props: { year, list } })));
+}
+interface Props { year: string; list: PostPage }
+const { year, list } = Astro.props;
+---
+<Base kind="page" title={year}>
+  <div class="md-content"><PostList {...list} /></div>
+</Base>

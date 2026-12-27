@@ -1,0 +1,68 @@
+/* Search dialog, following the layout Material for MkDocs used.
+   Its colors over the cover photo are in docs/stylesheets/extra.css. */
+.md-icon { cursor: pointer; }
+.md-icon svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+.clean-search-trigger { color: inherit; }
+.md-search { position: relative; }
+.md-search__overlay { z-index: 1; opacity: 0; }
+.md-search__inner { backface-visibility: hidden; }
+.md-search__form { position: relative; z-index: 2; height: 48px; background: var(--paper); transition: color .25s, background-color .25s; }
+.md-search__input {
+  position: relative; z-index: 2; width: 100%; height: 100%; padding: 0 44px 0 72px;
+  border: 0; border-radius: 0; outline: none; background: transparent; color: inherit; font: 400 18px var(--reading-sans); text-overflow: ellipsis;
+}
+.md-search__input::placeholder { opacity: 1; transition: color .25s; }
+.md-search__icon { display: inline-block; width: 24px; height: 24px; color: var(--muted); transition: color .25s, opacity .25s; }
+.md-search__icon:hover { opacity: .7; }
+.md-search__icon[for="__search"] { position: absolute; z-index: 2; top: 12px; left: 16px; }
+.md-search__options { position: absolute; z-index: 2; top: 12px; right: 16px; pointer-events: none; }
+.md-search__options > .md-icon { opacity: 0; transform: scale(.75); transition: transform .15s, opacity .15s; }
+#__search:checked ~ .md-header .md-search__input:valid ~ .md-search__options > .md-icon { pointer-events: auto; opacity: 1; transform: none; }
+.md-search__output { position: absolute; z-index: 1; width: 100%; overflow: hidden; border-radius: 0 0 2px 2px; }
+.md-search__scrollwrap { height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); scrollbar-width: thin; }
+.md-search-result { color: var(--ink); word-break: break-word; }
+.md-search-result__meta { padding: 0 16px; font-size: 14px; line-height: 36px; }
+.md-search-result__list { margin: 0; padding: 0; list-style: none; }
+.md-search-result__item + .md-search-result__item { border-top: 1px solid var(--divider); }
+.md-search-result__link { display: grid; gap: 4px; padding: 12px 16px; color: var(--muted); font-size: 14px; line-height: 1.6; outline: none; }
+.md-search-result__link:is(:hover, :focus) { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.clean-nav .md-search-result__link:hover { color: var(--muted); }
+.md-search-result__link strong { color: var(--ink); font-size: 16px; }
+.md-search-result mark { color: var(--accent); background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+.clean-post-content mark { color: inherit; background: color-mix(in srgb, var(--accent) 28%, transparent); border-radius: 2px; }
+
+@media (width < 60em) {
+  /* The panel covers the whole screen, so it needs no backdrop. */
+  .md-search__overlay { display: none; }
+  .md-search__inner {
+    position: fixed; z-index: 2; top: 0; left: 0; width: 0; height: 0; overflow: hidden; opacity: 0; background: var(--paper);
+    transition: width 0s .15s, height 0s .15s, opacity .15s;
+  }
+  #__search:checked ~ .md-header .md-search__inner { width: 100%; height: 100%; opacity: 1; transition: width 0s, height 0s, opacity .15s; }
+  .md-search__icon[for="__search"] svg:first-child { display: none; }
+  .md-search__output { top: 48px; bottom: 0; }
+}
+@media (width >= 60em) {
+  .md-search { padding: 4px 0; }
+  .md-search__overlay { position: fixed; top: 0; left: 0; width: 0; height: 0; background: #0000008a; transition: width 0s .25s, height 0s .25s, opacity .25s; }
+  #__search:checked ~ .md-header .md-search__overlay { width: 100%; height: 200vh; opacity: 1; transition: width 0s, height 0s, opacity .25s; }
+  .md-search__inner { position: relative; width: 234px; padding: 2px 0; transition: width .25s cubic-bezier(.1, .7, .1, 1); }
+  #__search:checked ~ .md-header .md-search__inner { width: 468px; }
+  .md-search__form { height: 36px; border-radius: 2px; }
+  #__search:checked ~ .md-header .md-search__form { border-radius: 2px 2px 0 0; }
+  .md-search__input { padding: 0 44px; font-size: 16px; }
+  .md-search__icon[for="__search"] { top: 6px; left: 10px; pointer-events: none; color: inherit; }
+  .md-search__icon[for="__search"] svg:last-child { display: none; }
+  .md-search__options { top: 6px; right: 10px; }
+  .md-search__output { top: 38px; opacity: 0; transition: opacity .4s; }
+  #__search:checked ~ .md-header .md-search__output { opacity: 1; box-shadow: 0 4px 16px #0003; }
+  .md-search__scrollwrap { max-height: 0; }
+  #__search:checked ~ .md-header .md-search__scrollwrap { max-height: 75vh; }
+  .md-search-result__meta, .md-search-result__link { padding-inline: 44px; }
+}
+@media (width >= 76.25em) {
+  #__search:checked ~ .md-header .md-search__inner { width: 688px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-search :is(.md-search__overlay, .md-search__inner, .md-search__output, .md-icon) { transition: none !important; }
+}

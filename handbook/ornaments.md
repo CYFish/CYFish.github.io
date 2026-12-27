@@ -2,7 +2,7 @@
 
 ## 寫文章時怎麼用
 
-在兩個段落之間留空白行，照常寫 Markdown 的 `---`。MkDocs 會依文章 YAML `categories` 清單的第一項選擇分隔線。閱讀心得與閱讀方法目前使用 C4 翻開的書。未指定雕花的分類及沒有分類的文章使用一般細線。藏書卡上方由版型套用 C2 月桂枝葉。
+在兩個段落之間留空白行，照常寫 Markdown 的 `---`。Astro 會依文章 YAML `categories` 清單的第一項選擇分隔線。閱讀心得與閱讀方法目前使用 C4 翻開的書。未指定雕花的分類及沒有分類的文章使用一般細線。藏書卡上方由版型套用 C2 月桂枝葉。
 
 ```markdown
 這裡是上一節的最後一段。
@@ -12,7 +12,7 @@
 ## 下一節
 ```
 
-要調整分類與花飾的對應，請編輯 [mkdocs.yml](../mkdocs.yml) 中的 `extra.clean_blog.category_dividers`。分類名稱須與文章 YAML 一致，設定值使用下方對照表的 SVG ID。移除該分類的設定即可恢復一般分隔線。
+要調整分類與花飾的對應，請編輯 [site.ts](../astro/src/lib/site.ts) 中的 `CATEGORY_DIVIDERS`。分類名稱須與文章 YAML 一致，設定值使用下方對照表的 SVG ID。移除該分類的設定即可恢復一般分隔線。
 
 ```yaml
 category_dividers:
@@ -59,4 +59,4 @@ category_dividers:
 - 章節花飾放在有意義的段落轉場，文末挑一款小花飾即可。框角適合 404、專題或序頁。藏書卡沿用現有的鋼筆筆跡和藏書印。
 - 用 SVG 保留原始比例，以 `currentColor` 接到現有的 `--accent` 等設計變數，分別檢查淺色、深色與實際顯示尺寸。純裝飾性的 SVG 使用 `aria-hidden="true"`。有分段意義的分隔線保留 `<hr>` 語意。
 - E 系列若套用到不同尺寸的版面，從原圖取一個角，鏡射到其他三角並獨立定位。框角維持固定比例，留白隨容器大小調整。
-- MkDocs 模板使用 `{{ 'assets/ornaments.svg' | asset_url }}#orn-c4` 產生相對網址與資源版本，再用 SVG 的 `<use>` 引用對應圖案。
+- Astro 版型使用 `assetUrl("assets/ornaments.svg")` 加上 `#orn-c4` 產生網址與資源版本，再用 SVG 的 `<use>` 引用對應圖案。

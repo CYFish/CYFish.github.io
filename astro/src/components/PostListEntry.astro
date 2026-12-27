@@ -1,0 +1,21 @@
+---
+import { categoryUrl, firstTextParagraph, formatDate, postUrl, truncate, type Post } from "../lib/posts";
+import { REVIEW_CATEGORY } from "../lib/site";
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, subtitle, categories, date } = post.data;
+const published = formatDate(date.created);
+const summary = truncate(firstTextParagraph(post.rendered?.html), 180);
+---
+<article class="clean-post">
+  <a href={postUrl(post)} rel="bookmark">
+    <h2><span>{categories.includes(REVIEW_CATEGORY) ? `《${title}》` : title}</span></h2>
+    {subtitle && <p class="post-deck">{subtitle}</p>}
+  </a>
+  {summary && <p class="clean-summary">{summary}</p>}
+  <p class="clean-meta">
+    <time datetime={published}>{published}</time>
+    {categories.map((category) => <Fragment> · <a href={categoryUrl(category)}>{category}</a></Fragment>)}
+  </p>
+</article>

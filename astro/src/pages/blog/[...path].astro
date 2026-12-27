@@ -1,0 +1,54 @@
+---
+import { render } from "astro:content";
+import ArticleBody from "../../components/ArticleBody.astro";
+import ArticleToc from "../../components/ArticleToc.astro";
+import ReadingBookmark from "../../components/ReadingBookmark.astro";
+import Base from "../../layouts/Base.astro";
+import { firstTextParagraph, formatDate, getPosts, postPath, tagAnchor, type Post } from "../../lib/posts";
+import { assetUrl, CATEGORY_DIVIDERS } from "../../lib/site";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { path: postPath(post) }, props: { post } }));
+}
+interface Props { post: Post }
+const { post } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+const published = formatDate(data.date.created);
+const updated = data.date.updated && formatDate(data.date.updated);
+const facts = [["作者", data.book_author], ["譯者", data.book_translator], ["出版社", data.book_publisher]]
+  .filter(([, value]) => value);
+const hasTable = post.rendered?.html.includes("<table");
+---
+<Base kind="post" title={data.title}
+  description={data.description || data.subtitle || firstTextParagraph(post.rendered?.html)}>
+  <Fragment slot="head">
+    <script is:inline src={assetUrl("javascripts/reading-bookmark.js")} defer></script>
+    {hasTable && <script is:inline src={assetUrl("javascripts/reading-tables.js")} defer></script>}
+  </Fragment>
+  <div class="md-content clean-post-page">
+    <ReadingBookmark />
+    <article class="clean-post-content md-typeset">
+      <header class="review-opening">
+        {data.subtitle && <h2>{data.subtitle}</h2>}
+        <dl class="book-facts">
+          {facts.map(([label, value]) => <div><dt>{label}：</dt><dd>{value}</dd></div>)}
+        </dl>
+        <div class="review-dates">
+          <span>Posted on <time datetime={published}>{published}</time></span>
+          {updated && updated !== published && <span>Updated on <time datetime={updated}>{updated}</time></span>}
+        </div>
+      </header>
+      <ArticleToc headings={headings} />
+      <ArticleBody ornament={CATEGORY_DIVIDERS[data.categories[0]]}><Content /></ArticleBody>
+      <div class="clean-post-tags">
+        <nav class="md-tags" aria-label="標籤">
+          {data.tags.toSorted().map((tag) => <a class="md-tag" href={`/tags/#${tagAnchor(tag)}`}>{tag}</a>)}
+        </nav>
+      </div>
+    </article>
+    <nav class="clean-back" aria-label="文章導覽">
+      <a href="/blog/">← 返回文章列表</a>
+    </nav>
+  </div>
+</Base>

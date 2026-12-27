@@ -1,0 +1,17 @@
+---
+import PostList from "../../../../components/PostList.astro";
+import Base from "../../../../layouts/Base.astro";
+import { categoryUrl, getPosts, groupPosts, pageParam, paginatePosts, type PostPage } from "../../../../lib/posts";
+import { CATEGORY_SLUGS } from "../../../../lib/site";
+
+export async function getStaticPaths() {
+  const categories = groupPosts(await getPosts(), (post) => post.data.categories);
+  return [...categories].flatMap(([name, posts]) => paginatePosts(posts, categoryUrl(name))
+    .map((list) => ({ params: { slug: CATEGORY_SLUGS[name], page: pageParam(list) }, props: { name, list } })));
+}
+interface Props { name: string; list: PostPage }
+const { name, list } = Astro.props;
+---
+<Base kind="page" title={name}>
+  <div class="md-content"><PostList {...list} /></div>
+</Base>

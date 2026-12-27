@@ -1,8 +1,8 @@
 # 閱讀心得書櫃
 
-進入 `/blog/` 後可從「手札」切換至「書櫃」，或直接開啟 `/blog/#bookshelf`。瀏覽器分頁標題會在「看完再說」和「書櫃 | 看完再說」之間切換。未啟用 JavaScript 時仍能瀏覽文章列表。書櫃從 Material 的完整文章集合產生，收錄分類包含 `閱讀心得` 的已發布心得。每冊都連到原文。
+進入 `/blog/` 後可從「手札」切換至「書櫃」，或直接開啟 `/blog/#bookshelf`。瀏覽器分頁標題會在「看完再說」和「書櫃 | 看完再說」之間切換。未啟用 JavaScript 時仍能瀏覽文章列表。書櫃從全部文章產生，收錄分類包含 `閱讀心得` 的已發布心得。每冊都連到原文。
 
-建置時由 hook 整理書籍資料，再交給版型和前端程式呈現。[建置 hook](../hooks/bookshelf.py) · [書櫃版型](../overrides/partials/bookshelf.html) · [書櫃資源](../docs/assets/walnut/)
+建置時先整理書籍資料，再交給版型和前端程式呈現。[資料整理](../astro/src/lib/bookshelf.ts) · [書櫃版型](../astro/src/components/Bookshelf.astro) · [書櫃資源](../docs/assets/walnut/)
 
 ## 書櫃 YAML
 
@@ -36,7 +36,7 @@ volumes:
 
 藏書卡沿用全站字體。手寫副標使用辰宇落雁 2.0 Thin 的字元子集，改名為 WalnutInk。
 
-新增副標後，尚未收錄的字會使用後備字型。可從上游下載原始字型，在專案根目錄執行以下指令，並一併提交更新後的 `walnut-ink.woff`。
+新增副標後，尚未收錄的字會使用後備字型。可從上游下載原始字型，安裝 [uv](https://docs.astral.sh/uv/getting-started/installation/)，再於專案根目錄執行以下指令，並一併提交更新後的 `walnut-ink.woff`。
 
 ```sh
 uv run --no-project --with fonttools --with pyyaml python scripts/subset_handwriting.py /path/to/ChenYuluoyan-2.0-Thin.ttf
